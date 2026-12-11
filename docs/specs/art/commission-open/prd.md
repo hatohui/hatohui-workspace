@@ -10,6 +10,26 @@ There is no connected flow from "I'm open for commissions" to "these are my
 confirmed slots," and no way for interested clients to hear that an opening
 started.
 
+## Decision log (2026-12-11)
+
+Settled with the site owner after comparing both flow diagrams with the code.
+Where a section below disagrees with this log, the log wins.
+
+| #   | Topic     | Decision                                                                                                                           | Spec                                                                                                   |
+| --- | --------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| 1   | Scope     | Built for one artist now; the backend stays artist-scoped so more artists can come later.                                          | [single-artist](../single-artist/README.md)                                                            |
+| 2   | Payments  | Each artist's own policy, as payment steps tied to stages. Paid status is marked by hand; steps don't hold work back.              | [stages-and-payments](../stages-and-payments/README.md)                                                |
+| 3   | Stages    | Each artist defines their own stages. Bedrock suggests them per type, from the artist's history and per order.                     | [stages-and-payments](../stages-and-payments/README.md), [ai-suggestions](../ai-suggestions/README.md) |
+| 4   | Quotes    | The AI drafts; the artist always reviews before anything is sent. Auto-accept only accepts the request.                            | [ai-suggestions](../ai-suggestions/README.md)                                                          |
+| 5   | Accept    | No email on accept. One email goes out when the artist sends the reviewed quote.                                                   | [Use case 3](#3-artist-manages-accepted-slots)                                                         |
+| 6   | Close     | Requests still pending when an opening closes are declined. A setting decides whether declined clients are emailed.                | [Use case 4](#4-closing-vs-deleting)                                                                   |
+| 7   | Openings  | Every open and close mode: scheduled or by hand; slot cap, time limit, whichever first, by hand, or never. Manual override always. | [Use case 1](#1-artist-opens-a-commission-window)                                                      |
+| 8   | Followers | Emailed when an opening starts.                                                                                                    | [Use case 5](#5-notifications)                                                                         |
+| 9   | Form      | A builder replaces the fixed form. Fields carry prices. It must be easy for non-technical artists.                                 | [form-builder](../form-builder/README.md)                                                              |
+| 10  | Terms     | Issue #10 in full: rich text, versions, and the accepted version recorded on each order.                                           | [artist-terms](../artist-terms/README.md)                                                              |
+| 11  | Friends   | Profiles created from orders stay hidden until the client claims them.                                                             | [order-a-commission](../order-a-commission/prd.md#visibility-until-claimed)                            |
+| 12  | Purge     | Retention per status (completed, cancelled, declined) from `SystemParameters`.                                                     | [commission-purge](../commission-purge/README.md#retention-per-status)                                 |
+
 ## Scope
 
 - `apps/art` (artist-facing admin UI, client-facing submission form)
@@ -60,6 +80,10 @@ pre-production values ahead of the existing pipeline:
 PENDING → ACCEPTED → DECLINED → NOT_YET_STARTED → QUEUED → SKETCH
         → CONFIRMED → ONGOING → COMPLETED → CANCELLED
 ```
+
+> **Superseded in part (2026-12-11):** the production statuses
+> (`NOT_YET_STARTED` … `ONGOING`) are replaced by `IN_PROGRESS` plus the
+> artist's own stages. See [stages-and-payments](../stages-and-payments/README.md).
 
 A client submission creates a `Commission` directly at `PENDING`. Accepting
 moves it to `ACCEPTED`; confirming moves it into the production pipeline at
@@ -508,10 +532,10 @@ trust.
    deadline, so that I can triage the way that fits how I work.
 3. As an **artist**, I want to accept or decline a request with an undo option
    so that I can move quickly without fear of an irreversible mistake.
-4. As an **artist**, I want to manage accepted slots — editing price/status,
-   replacing a slot from the pending/declined pool, and sending a confirmation
-   email (with a required note if I changed the price) — so that I can finalize
-   who I'm actually working with.
+4. As an **artist**, I want to review the AI-drafted quote for each accepted
+   slot, edit it, and send it as the one email the client gets, and replace a
+   slot from the pending/declined pool, so that I can finalize who I'm
+   actually working with without anything going out unchecked.
 5. As an **artist**, I want to delete a submission and have its uploaded S3
    reference image deleted with it, so that declined work doesn't leave
    orphaned files in storage.
@@ -534,17 +558,34 @@ trust.
 
 ### 1. Artist opens a commission window
 
-Configure an opening: open now or scheduled; end mode of manual toggle, slot
-cap (closes once N accepted, with optional duration), or indefinite; plus the
-announcement post content.
+Each opening has its own open and close settings; nothing is fixed globally.
+
+| Setting  | Choices                                                                                                                         |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Open     | **Now**, or **at a scheduled time** (opens on its own)                                                                          |
+| Close    | **By hand**, **when N slots are taken**, **at a set time**, **slots or time, whichever comes first**, or **never** (indefinite) |
+| Override | The artist can always open early or close early by hand                                                                         |
+
+- Data: `endMode` becomes `MANUAL | SLOT_CAP | TIME_LIMIT | SLOT_CAP_OR_TIME |
+INDEFINITE`, and `slotCapEndsAt` is renamed `closesAt` and used by
+  `TIME_LIMIT` and `SLOT_CAP_OR_TIME`.
+- A scheduler tick (`POST /cron/openings/tick`, every 5 minutes through the
+  existing `infra/modules/scheduler`) opens due `SCHEDULED` openings and closes
+  `OPEN` ones past `closesAt`. The slot-cap close stays where it is, after
+  each status change.
+- Opening, by tick or by hand, triggers the follower email (use case 5).
+  Closing, by any route, triggers decline-at-close (use case 4).
+- The announcement post content stays the artist's to write; posting to other
+  sites is still out of scope.
 
 Indefinite mode gets a different review UI — no slot countdown, no forced end
 date.
 
 ### 2. Artist triages incoming submissions
 
-Card view (name, contact handle, reference image, idea, price, actions) or
-table view (name, contact method, deadline, price, idea, reference, actions).
+Card view (name, contact handle, reference image, idea, estimate, actions) or
+table view (name, contact method, deadline, estimate, idea, reference,
+actions). Both are needed; only the table exists today.
 
 A reference image falls back to a linked URL with a tooltip when the client
 supplied a URL instead of uploading.
@@ -554,49 +595,83 @@ Three sort modes: first-come-first-serve, custom priority (artist-defined, via
 time). Three tabs — Pending, Accepted, Declined — driven by `status`.
 
 Accept/decline take effect immediately with **no confirmation dialog**; an undo
-button is the safety net.
+button is the safety net. A decline email (when the setting in use case 4 is
+on) is queued, not sent, so an undo before the job runs cancels it.
+
+With **auto-accept** on, a submission lands at `ACCEPTED` instead of
+`PENDING`. That only accepts the request: the quote is still drafted by the
+AI and reviewed by the artist before it is sent.
 
 ### 3. Artist manages accepted slots
 
-An accepted-slots table where name, contact method, deadline and idea are
-read-only, and price and status are editable. Actions: Confirm, Replace, Send
-Confirmation Email, Delete.
+Accepting sends **no email**. On accept, the AI drafts this order's stages,
+quote and deadline ([ai-suggestions](../ai-suggestions/README.md)); the draft
+waits on the order detail.
 
-- **Confirm** moves the commission into production (`NOT_YET_STARTED`).
-- **Replace** swaps this slot for someone from the pending/declined pool.
-- **Editing the price sends nothing on its own.** If the artist then sends the
-  confirmation email and the price changed since accepting, a modal requires a
-  note explaining why before sending.
-- **Send Confirmation Email** is disabled once confirmed (its purpose is to
-  *ask* for confirmation), but Replace and Delete stay enabled.
+The artist reviews the quote (price, stages, payment steps from their policy,
+deadline, an optional note), edits anything, and presses **Send quote**. That
+is the one email the client gets about acceptance. Sending moves nothing
+forward on its own; the order goes to `IN_PROGRESS` and its first stage when
+the client agrees (by replying on the order page) or when the artist marks it
+agreed after a DM.
 
-Artists commonly confirm over DM instead. Both paths are supported; the app
-does not force the email.
+- **Replace** swaps an accepted slot for someone from the pending or declined
+  pool.
+- **Editing a quote after it was sent** requires a note, and sends an updated
+  quote email.
+- The separate "Send Confirmation Email" action and the unused accepted-slots
+  table are retired; the quote email replaces them.
+
+Artists commonly agree terms over DM. Both paths are supported; the app does
+not force the client to reply on the order page.
 
 ### 4. Closing vs deleting
 
-**Closing an opening only locks it** — `status: CLOSED` stops new public
-submissions. It has no side effects on any commission. Everything stays exactly
-where it is, in whatever tab it is in; the artist keeps full control of the
-data.
+**Closing an opening declines what was not picked.** When an opening moves to
+`CLOSED` (by hand, slot cap, time limit or tick), every commission of that
+opening still at `PENDING` moves to `DECLINED`, with a status-history note
+"Declined when the opening closed".
+
+- Setting `art.commission.declineemail` (per artist, default off) decides
+  whether declined clients get an email. It applies to every decline, by hand
+  or at close. This setting covering manual declines too is an
+  interpretation; the decision was made for the close case.
+- Accepted and in-progress commissions are untouched by closing.
+- Declined commissions are purged on their own retention timer
+  ([commission-purge](../commission-purge/README.md#retention-per-status)).
 
 **Deletion is always a deliberate per-item action.** Deleting a submission
-removes the record *and* its uploaded S3 reference image via
+removes the record _and_ its uploaded S3 reference image via
 `storage.deleteObject`, so no orphaned objects are left in the bucket.
 
 ### 5. Notifications
 
-- Opening starts → notify that artist's followers.
-- Accept → notify the client, then the artist.
-- The `auto-accept-commission` setting (per-artist, in `UserSetting`) skips the
-  manual accept/decline step and its notifications.
+| Event                            | Who                                                     | Email                                            |
+| -------------------------------- | ------------------------------------------------------- | ------------------------------------------------ |
+| Opening starts (tick or by hand) | the artist's followers                                  | "Commissions are open", with an unsubscribe link |
+| Request submitted                | the artist (notification email setting)                 | existing                                         |
+| Request accepted                 | nobody                                                  | none                                             |
+| Quote sent                       | the client                                              | the reviewed quote                               |
+| Request declined                 | the client, only if `art.commission.declineemail` is on | polite decline                                   |
+| Delivered                        | the client                                              | existing                                         |
+
+- Follower emails go through the process queue in batches, at most
+  `art.followers.batchsize` (system parameter) per run, and only once per
+  opening (`CommissionOpening.followersNotifiedAt`).
+- Unsubscribing uses the existing `CommissionFollower.unsubscribeToken`.
 
 ### 6. Client submits a request
 
-During an open window: idea, reference image upload or URL, contact details,
-preferred payment method, optional deadline. No account required. A returning
+During an open window the client picks a commission type, then fills that
+type's form, built by the artist in the
+[form builder](../form-builder/README.md), and accepts the artist's current
+[terms](../artist-terms/README.md) version. No account required. A returning
 client identified by email gets their details prefilled and only fills in
 what's new.
+
+When no opening is open, the commission page says so, shows the next
+scheduled opening if there is one, and offers the follow-by-email box instead
+of the form. The submit endpoint already refuses with 403 in that state.
 
 ### 7. Artist takes a private commission
 
@@ -725,6 +800,8 @@ No new external integrations.
 
 ## Open items
 
+- 2026-12-11 decisions are tracked as GitHub issues under roadmap milestone M4;
+  each issue links back to the spec section it builds.
 - Rename this spec folder to `commission-opening/` to match the model name.
 - `Commission.artistId` is required, but the current public `POST /commissions`
   has no artist in scope. The submission route must become artist-scoped

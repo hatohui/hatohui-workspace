@@ -1,24 +1,51 @@
-# Commission purge after completion
+# Commission purge
 
-A `COMPLETED` commission is scrubbed after a per-artist retention window
-(`art.commission.retentiondays`, default 30 days, 1-365). Cancelled and declined
-commissions are not purged yet.
+A `COMPLETED`, `CANCELLED` or `DECLINED` commission is scrubbed after a
+retention window for its status. Before 2026-12-11 only completed commissions
+were purged (`art.commission.retentiondays`, default 30 days, 1-365).
+
+## Retention per status
+
+Decided 2026-12-11: the windows come from `SystemParameters` (AppConfig), not
+hard-coded values.
+
+| System parameter                                      | Meaning                 | Suggested value |
+| ----------------------------------------------------- | ----------------------- | --------------- |
+| `art.commission.retention.completed.default` / `.max` | days after completion   | 30 / 365        |
+| `art.commission.retention.cancelled.default` / `.max` | days after cancellation | 30 / 365        |
+| `art.commission.retention.declined.default` / `.max`  | days after decline      | 7 / 90          |
+
+- Each artist may set their own value per status in Commission settings,
+  between 1 and that status's `.max`. With no artist value, `.default` applies.
+  The artist setting working inside the system limits is an interpretation of
+  the decision.
+- The existing `art.commission.retentiondays` setting is migrated to the
+  artist's `completed` value.
+- Changing a system parameter reschedules nothing; only new completions,
+  cancellations and declines use it. Changing an artist value reschedules that
+  artist's queued purges for that status, as below.
+- Cancelled and declined commissions keep the same "Kept" set as completed
+  ones, minus result images (they have none to keep).
 
 ## Scheduling
 
-- `CommissionsService.updateStatus` to `COMPLETED` schedules a `COMMISSION_PURGE`
-  process-queue job at now + retention; leaving `COMPLETED` cancels it.
+- `CommissionsService.updateStatus` to `COMPLETED`, `CANCELLED` or `DECLINED`
+  schedules a `COMMISSION_PURGE` process-queue job at now + that status's
+  retention; leaving the status cancels it. Decline-at-close schedules them
+  the same way.
 - Retention changes apply to commissions completed afterwards, not to jobs
   already queued.
 - The `commission_purge_backfill` migration queues existing completed
   commissions at their completion time + 30 days, not immediately.
 - `CommissionPurgeExecutor` runs from `POST /cron/queue/process`; failures retry
   with the normal backoff. It no-ops if the commission is gone, already purged,
-  or no longer `COMPLETED`.
+  or no longer in the status it was scheduled for.
 
 ## Kept
 
 - `Client` (customer details).
+- The accepted terms version and acceptance time (`termsVersionId`,
+  `termsAcceptedAt`), as the record of the agreement.
 - `Commission` row and `CommissionStatusHistory` (the log) - history `note`s are
   nulled because they can carry conversation.
 - `CommissionDetail`: type, option key, add-on keys, currency, quote, payment
@@ -71,4 +98,5 @@ commissions are not purged yet.
   fee when it is unchecked.
 - Order settings (client, via access code): gallery consent switch.
 - Commission detail (artist): allow/disallow gallery post button.
-- Settings: retention days, gallery default, private fee.
+- Settings: retention days per status (within the system limits), gallery
+  default, private fee.

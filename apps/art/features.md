@@ -37,11 +37,23 @@ A single artist's site: about page, gallery and commission tracker. Public at `/
 
 ## Planned
 
-| Feature                 | Sub-features                                                                                |
-| ----------------------- | ------------------------------------------------------------------------------------------- |
-| Art onboarding steps    | • Art-specific steps after the shared identity steps                                        |
-| Commissions             | • Private commission<br>• Priority<br>• Delete a commission<br>• Confirmation email         |
-| Passcodes               | • View current passcode                                                                     |
-| Commission type catalog | • Create, edit and delete types                                                             |
-| Clients                 | • Look up a client by email                                                                 |
-| Follow an artist        | • Subscribe<br>• Unsubscribe<br>• Follower list<br>• Email followers when an opening starts |
+Decided 2026-12-11. Each row links to its spec; GitHub issues are tracked under roadmap milestone M4.
+
+| Feature                 | Sub-features                                                                                                                                                                     | Spec                                                       |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Openings                | • Open at a scheduled time on its own<br>• Close at a set time<br>• Close by slots or time, whichever first<br>• Decline unpicked requests at close<br>• Closed-commissions page | [spec](../../docs/specs/art/commission-open/prd.md)        |
+| Requests                | • Card view<br>• Auto-accept<br>• Optional decline email                                                                                                                         | [spec](../../docs/specs/art/commission-open/prd.md)        |
+| Stages                  | • Artist-defined stages<br>• Per-type stages<br>• Stage tracker on the order                                                                                                     | [spec](../../docs/specs/art/stages-and-payments/README.md) |
+| Payment policy          | • Payment steps tied to stages<br>• Per-type policy<br>• Mark a step paid<br>• Payment steps on the client order page                                                            | [spec](../../docs/specs/art/stages-and-payments/README.md) |
+| AI suggestions          | • Stages and payment steps per type<br>• Insights from history<br>• Order draft: stages, quote, deadline<br>• Review before sending                                              | [spec](../../docs/specs/art/ai-suggestions/README.md)      |
+| Quotes                  | • Quote review<br>• Quote email as the only acceptance email<br>• Updated quote with a note                                                                                      | [spec](../../docs/specs/art/commission-open/prd.md)        |
+| Order form builder      | • Form per commission type<br>• Ready-made blocks<br>• Prices on choices<br>• Live preview<br>• Publish and versions                                                             | [spec](../../docs/specs/art/form-builder/README.md)        |
+| Artist terms            | • Rich-text sections<br>• Version history<br>• Preview<br>• Per-type terms<br>• Accepted version on each order                                                                   | [spec](../../docs/specs/art/artist-terms/README.md)        |
+| Follow an artist        | • Subscribe<br>• Unsubscribe<br>• Email followers when an opening starts                                                                                                         | [spec](../../docs/specs/art/commission-open/prd.md)        |
+| Profiles                | • Hidden in Friends until claimed                                                                                                                                                | [spec](../../docs/specs/art/order-a-commission/prd.md)     |
+| Purge                   | • Retention per status from system parameters<br>• Purge cancelled and declined orders                                                                                           | [spec](../../docs/specs/art/commission-purge/README.md)    |
+| Art onboarding steps    | • Art-specific steps after the shared identity steps                                                                                                                             |                                                            |
+| Commissions             | • Private commission<br>• Priority<br>• Delete a commission                                                                                                                      |                                                            |
+| Passcodes               | • View current passcode                                                                                                                                                          |                                                            |
+| Commission type catalog | • Create, edit and delete types                                                                                                                                                  |                                                            |
+| Clients                 | • Look up a client by email                                                                                                                                                      |                                                            |
