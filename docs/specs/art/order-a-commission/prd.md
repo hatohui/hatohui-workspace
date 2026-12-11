@@ -40,12 +40,12 @@ profile's socials were invisible to the artist.
 
 ## Identity resolution on submit
 
-| Situation | Identity used |
-| --- | --- |
-| Logged in, has a profile | Their own profile |
-| Logged in, no profile (skipped onboarding) | None — they opted out of a public persona; contact goes on the snapshot only |
-| Anonymous, confirmed a suggested match | The matched profile. Its existing fields are never overwritten; a new contact is added only to an **unclaimed** profile, and only for a platform it has no value for |
-| Anonymous, no match / said "not me" | A new unclaimed profile (`addedById` null), handle from the typed handle or name via the platform's `generateUniqueHandle` |
+| Situation                                  | Identity used                                                                                                                                                                                                                  |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Logged in, has a profile                   | Their own profile                                                                                                                                                                                                              |
+| Logged in, no profile (skipped onboarding) | None — they opted out of a public persona; contact goes on the snapshot only. The form skips the "pick a saved contact point" step and asks for a contact directly, as for a new identity, but nothing is written to a profile |
+| Anonymous, confirmed a suggested match     | The matched profile. Its existing fields are never overwritten; a new contact is added only to an **unclaimed** profile, and only for a platform it has no value for                                                           |
+| Anonymous, no match / said "not me"        | A new unclaimed profile (`addedById` null), handle from the typed handle or name via the platform's `generateUniqueHandle`                                                                                                     |
 
 The handle suffix follows the platform's existing generator (`luke`, `luke_2`)
 rather than the diagram's `luke1`, so handles look the same whichever app
@@ -85,7 +85,40 @@ profile is claimed:
 
 Name or handle matches never claim anything; only a verified email does.
 
+## Before the form: is the artist open?
+
+The flow starts with a check the diagram did not have. With no `OPEN`
+opening, `/commission` shows "Commissions are closed", the next scheduled
+opening if any, and the follow-by-email box. The identity and form steps are
+not shown, and `POST /commissions` refuses with 403 as it does today.
+
+## The form itself
+
+From 2026-12-11 the fields after "select commission type" come from the
+artist's published form for that type
+([form-builder](../form-builder/README.md)). The identity and contact steps in
+this spec become the builder's required **Contact** block, and the order also
+records the accepted [terms](../artist-terms/README.md) version.
+
+## Visibility until claimed
+
+Decided 2026-12-11. A profile created from an order (unclaimed, `addedById`
+null, made by the art app) is **hidden** until a Google sign-in claims it:
+
+- not listed or searchable in the Friends directory, and not in the social
+  graph;
+- not offered by similar-identity detection on a name or handle match. Only an
+  exact email match (the profile behind an existing `Client` with that email)
+  is still suggested, which closes the "anyone can pick that's me" risk for
+  name and handle matches;
+- shown as soon as it is claimed, under the owner's normal Friends visibility
+  settings.
+
+Data: `Profile.hiddenUntilClaimed Boolean @default(false)`, set to true on
+profiles the art app creates, cleared on claim. Existing unclaimed
+art-created profiles are backfilled to hidden.
+
 ## Consequences
 
-- Commissioners now appear in the friends directory, which lists every profile.
-  That is intended — the platform is one identity space.
+- Commissioners appear in the friends directory only after they claim their
+  profile. (Before 2026-12-11 every commissioner was listed automatically.)
