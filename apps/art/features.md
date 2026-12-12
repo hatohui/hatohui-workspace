@@ -2,6 +2,8 @@
 
 A single artist's site: about page, gallery and commission tracker. Public at `/`; the artist workspace is at `/app`.
 
+Screens: [Figma file and page guide](../../docs/specs/art/design/README.md).
+
 ## Visitors and clients
 
 | Feature            | Sub-features                                                                                                                                                                                                                                                    | Spec                                                   |
