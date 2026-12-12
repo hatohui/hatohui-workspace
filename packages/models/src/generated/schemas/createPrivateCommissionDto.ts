@@ -7,6 +7,7 @@
  */
 import type { CreatePrivateCommissionDtoIdea } from './createPrivateCommissionDtoIdea';
 import type { CreatePrivateCommissionDtoPreferredContactMethod } from './createPrivateCommissionDtoPreferredContactMethod';
+import type { OrderFormAnswerDto } from './orderFormAnswerDto';
 
 export interface CreatePrivateCommissionDto {
   /** Id of the artist being commissioned */
@@ -19,6 +20,9 @@ export interface CreatePrivateCommissionDto {
   /** Key of a CommissionOption */
   optionKey?: string;
   addonKeys?: string[];
+  /** Published order form the client filled; answers are checked and priced against it */
+  formId?: string;
+  answers?: OrderFormAnswerDto[];
   preferredContactMethod?: CreatePrivateCommissionDtoPreferredContactMethod;
   contactHandle?: string;
   /** Object keys returned by POST /images/sign */

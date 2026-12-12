@@ -12,7 +12,9 @@ import {
   IsString,
   IsUrl,
   Min,
+  ValidateNested,
 } from 'class-validator';
+import { Type } from 'class-transformer';
 import {
   CommissionStatus,
   PasscodeSource,
@@ -27,6 +29,11 @@ import {
   REFERENCE_URL_OPTIONS,
 } from '@/modules/commissions/commissions.constants';
 import { IsTiptapDocument } from '@/common/validators/tiptap-document.validator';
+import {
+  OrderAnswerDto,
+  OrderFormAnswerDto,
+} from '@/modules/order-forms/dto/order-form.dto';
+import { ORDER_FORM_LIMITS } from '@/modules/order-forms/order-forms.constants';
 
 export {
   CommissionStatus,
@@ -140,6 +147,19 @@ export class CommissionDto {
     description: 'Keys of selected CommissionAddon rows',
   })
   addonKeys: string[];
+
+  @ApiProperty({
+    nullable: true,
+    type: Number,
+    description: 'Version of the order form the client filled',
+  })
+  formVersion: number | null;
+
+  @ApiProperty({
+    type: [OrderAnswerDto],
+    description: 'Answers with the labels and prices the client saw',
+  })
+  answers: OrderAnswerDto[];
 
   @ApiProperty({ example: 'USD' })
   currency: string;
@@ -356,6 +376,23 @@ class CommissionRequestBaseDto {
   @IsArray()
   @IsString({ each: true })
   addonKeys?: string[];
+
+  @ApiProperty({
+    required: false,
+    description:
+      'Published order form the client filled; answers are checked and priced against it',
+  })
+  @IsOptional()
+  @IsString()
+  formId?: string;
+
+  @ApiProperty({ type: [OrderFormAnswerDto], required: false })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(ORDER_FORM_LIMITS.fields)
+  @ValidateNested({ each: true })
+  @Type(() => OrderFormAnswerDto)
+  answers?: OrderFormAnswerDto[];
 
   @ApiProperty({
     enum: PreferredContactMethod,

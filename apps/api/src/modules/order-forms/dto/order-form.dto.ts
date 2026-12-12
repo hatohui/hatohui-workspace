@@ -4,6 +4,7 @@ import {
   ArrayMaxSize,
   IsArray,
   IsBoolean,
+  IsDateString,
   IsEnum,
   IsIn,
   IsInt,
@@ -271,4 +272,129 @@ export class SaveOrderFormDto {
   @ValidateNested({ each: true })
   @Type(() => SaveOrderFormFieldDto)
   fields: SaveOrderFormFieldDto[];
+}
+
+export class OrderFormAnswerDto {
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  fieldId: string;
+
+  @ApiProperty({
+    type: [String],
+    required: false,
+    description: 'Chosen choices, or the ticked checkbox',
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(ORDER_FORM_LIMITS.choices)
+  @IsString({ each: true })
+  choiceIds?: string[];
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsString()
+  @MaxLength(ORDER_FORM_LIMITS.maxLength)
+  text?: string;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(ORDER_FORM_LIMITS.amount)
+  number?: number;
+
+  @ApiProperty({ required: false, example: '2027-01-15' })
+  @IsOptional()
+  @IsDateString()
+  date?: string;
+}
+
+export class EstimateOrderFormDto {
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  formId: string;
+
+  @ApiProperty({ type: [OrderFormAnswerDto] })
+  @IsArray()
+  @ArrayMaxSize(ORDER_FORM_LIMITS.fields)
+  @ValidateNested({ each: true })
+  @Type(() => OrderFormAnswerDto)
+  answers: OrderFormAnswerDto[];
+
+  @ApiProperty({
+    required: false,
+    description: 'False when the client keeps the piece out of the gallery',
+  })
+  @IsOptional()
+  @IsBoolean()
+  allowGalleryPost?: boolean;
+}
+
+export class OrderFormEstimateDto {
+  @ApiProperty({ description: "In the currency's smallest unit" })
+  low: number;
+
+  @ApiProperty({
+    nullable: true,
+    type: Number,
+    description: 'Null when a choice is priced "from"',
+  })
+  high: number | null;
+
+  @ApiProperty({ example: 'USD' })
+  currency: string;
+}
+
+export class OrderAnswerChoiceDto {
+  @ApiProperty()
+  label: string;
+
+  @ApiProperty({ enum: PriceMode })
+  priceMode: PriceMode;
+
+  @ApiProperty()
+  amount: number;
+
+  @ApiProperty({ nullable: true, type: Number })
+  maxAmount: number | null;
+}
+
+/** One answer as the client saw the question, kept with the order. */
+export class OrderAnswerDto {
+  @ApiProperty()
+  fieldId: string;
+
+  @ApiProperty({ enum: OrderFormFieldKind })
+  kind: OrderFormFieldKind;
+
+  @ApiProperty()
+  label: string;
+
+  @ApiProperty({ type: [OrderAnswerChoiceDto] })
+  choices: OrderAnswerChoiceDto[];
+
+  @ApiProperty({ nullable: true, type: String })
+  text: string | null;
+
+  @ApiProperty({ nullable: true, type: Number })
+  number: number | null;
+
+  @ApiProperty({
+    nullable: true,
+    type: Number,
+    description: 'Price per unit of a number answer, as it was',
+  })
+  unitAmount: number | null;
+
+  @ApiProperty({ nullable: true, type: String })
+  date: string | null;
+
+  @ApiProperty({
+    nullable: true,
+    type: Number,
+    description: 'Rush fee added because the date was soon',
+  })
+  rushAmount: number | null;
 }

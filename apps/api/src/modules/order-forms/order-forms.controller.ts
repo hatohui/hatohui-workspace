@@ -22,7 +22,9 @@ import { CurrentUser } from '@/modules/auth/decorators/current-user.decorator';
 import { AuthService } from '@/modules/auth/services/auth.service';
 import { OrderFormsService } from '@/modules/order-forms/services/order-forms.service';
 import {
+  EstimateOrderFormDto,
   OrderFormDto,
+  OrderFormEstimateDto,
   OrderFormSummaryDto,
   SaveOrderFormDto,
 } from '@/modules/order-forms/dto/order-form.dto';
@@ -56,6 +58,21 @@ export class OrderFormsController {
     @Query('commissionTypeId') commissionTypeId?: string,
   ): Promise<OrderFormDto> {
     return this.forms.getPublished(artistId, commissionTypeId || null);
+  }
+
+  @Post('estimate')
+  @HttpCode(200)
+  @ApiOperation({
+    operationId: 'estimateOrderForm',
+    summary: "Price range of a client's answers to a published form",
+  })
+  @ApiQuery({ name: 'artistId', required: true, type: String })
+  @ApiOkResponse({ type: OrderFormEstimateDto })
+  estimate(
+    @Query('artistId') artistId: string,
+    @Body() dto: EstimateOrderFormDto,
+  ): Promise<OrderFormEstimateDto> {
+    return this.forms.estimate(artistId, dto);
   }
 
   @Get('mine')

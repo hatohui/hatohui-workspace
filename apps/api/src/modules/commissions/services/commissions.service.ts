@@ -1,3 +1,5 @@
+import { OrderFormsService } from '@/modules/order-forms/services/order-forms.service';
+import type { OrderAnswerDto } from '@/modules/order-forms/dto/order-form.dto';
 import {
   BadRequestException,
   ForbiddenException,
@@ -110,21 +112,34 @@ export class CommissionsService {
     private readonly clientIdentity: ClientIdentityService,
     private readonly attachments: CommissionAttachmentsService,
     private readonly purge: CommissionPurgeService,
+    private readonly orderForms: OrderFormsService,
   ) {}
 
   async submit(
     dto: SubmitCommissionDto,
     submitter: User | null,
   ): Promise<SubmittedCommissionDto> {
-    assertDeadlineFarEnough(dto.deadline);
     const allowGalleryPost = await this.galleryPostFor(
       dto.artistId,
       dto.allowGalleryPost,
     );
+    const form = dto.formId
+      ? await this.orderForms.prepareOrder(
+          dto.artistId,
+          dto.commissionTypeId ?? null,
+          dto.formId,
+          dto.answers ?? [],
+          { allowGalleryPost },
+        )
+      : null;
+    const deadline = form?.deadline ?? dto.deadline;
+    assertDeadlineFarEnough(deadline);
     const [currency, commissionOpeningId, estimate] = await Promise.all([
       this.currencyFor(dto.artistId),
       this.commissionOpenings.openIdFor(dto.artistId),
-      this.pricing.estimate(dto.artistId, { ...dto, allowGalleryPost }),
+      form
+        ? form.estimate
+        : this.pricing.estimate(dto.artistId, { ...dto, allowGalleryPost }),
     ]);
     if (!commissionOpeningId) {
       throw new ForbiddenException(
@@ -146,10 +161,15 @@ export class CommissionsService {
         detail: {
           create: {
             idea: dto.idea,
-            deadline: dto.deadline ? new Date(dto.deadline) : null,
+            deadline: deadline ? new Date(deadline) : null,
             commissionTypeId: dto.commissionTypeId ?? null,
             optionKey: dto.optionKey ?? null,
             addonKeys: dto.addonKeys ?? [],
+            formId: form?.formId ?? null,
+            formVersion: form?.formVersion ?? null,
+            answers: form
+              ? (form.answers as unknown as Prisma.InputJsonArray)
+              : undefined,
             currency,
             estimateLow: estimate?.low ?? null,
             estimateHigh: estimate?.high ?? null,
@@ -1057,6 +1077,8 @@ function toCommissionDto(commission: CommissionWithRelations): CommissionDto {
     commissionTypeLabel: detail.commissionType?.label ?? null,
     optionKey: detail.optionKey,
     addonKeys: detail.addonKeys,
+    formVersion: detail.formVersion,
+    answers: (detail.answers ?? []) as unknown as OrderAnswerDto[],
     currency: detail.currency,
     quote: detail.quote,
     originalQuote: detail.originalQuote,

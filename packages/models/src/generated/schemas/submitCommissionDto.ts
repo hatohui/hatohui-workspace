@@ -5,6 +5,7 @@
  * OpenAPI specification for the Hatohui workspace API
  * OpenAPI spec version: 0.1.0
  */
+import type { OrderFormAnswerDto } from './orderFormAnswerDto';
 import type { SubmitCommissionDtoIdea } from './submitCommissionDtoIdea';
 import type { SubmitCommissionDtoPreferredContactMethod } from './submitCommissionDtoPreferredContactMethod';
 
@@ -19,6 +20,9 @@ export interface SubmitCommissionDto {
   /** Key of a CommissionOption */
   optionKey?: string;
   addonKeys?: string[];
+  /** Published order form the client filled; answers are checked and priced against it */
+  formId?: string;
+  answers?: OrderFormAnswerDto[];
   preferredContactMethod?: SubmitCommissionDtoPreferredContactMethod;
   contactHandle?: string;
   /** Object keys returned by POST /images/sign */

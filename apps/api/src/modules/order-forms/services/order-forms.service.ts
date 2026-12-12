@@ -7,10 +7,19 @@ import { OrderFormStatus, Prisma } from '@prisma/client';
 import { Database } from '@/infra/db';
 import { CommissionPricingService } from '@/modules/commission-pricing/services/commission-pricing.service';
 import {
+  EstimateOrderFormDto,
+  OrderAnswerDto,
+  OrderFormAnswerDto,
   OrderFormDto,
+  OrderFormEstimateDto,
   OrderFormSummaryDto,
   SaveOrderFormFieldDto,
 } from '@/modules/order-forms/dto/order-form.dto';
+import {
+  estimateOrderForm,
+  type FormEstimate,
+} from '@/modules/order-forms/utils/estimate-order-form';
+import { snapshotAnswers } from '@/modules/order-forms/utils/order-form-answers';
 import { buildDefaultOrderForm } from '@/modules/order-forms/utils/default-order-form';
 import { validateOrderForm } from '@/modules/order-forms/utils/validate-order-form';
 import {
@@ -30,6 +39,15 @@ export type OrderFormRecord = Prisma.OrderFormGetPayload<{
 }>;
 
 type Tx = Prisma.TransactionClient;
+
+export interface PreparedOrder {
+  formId: string;
+  formVersion: number;
+  answers: OrderAnswerDto[];
+  estimate: FormEstimate | null;
+  /** The first date question's answer, used as the order's deadline. */
+  deadline: string | null;
+}
 
 function fieldCreates(
   fields: SaveOrderFormFieldDto[],
@@ -73,6 +91,66 @@ export class OrderFormsService {
     const form = own ?? (await this.latestPublished(this.db, artistId, null));
     if (!form) throw new NotFoundException('This artist has no order form');
     return toOrderFormDto(form);
+  }
+
+  async estimate(
+    artistId: string,
+    dto: EstimateOrderFormDto,
+  ): Promise<OrderFormEstimateDto> {
+    const [prepared, currency] = await Promise.all([
+      this.prepareOrder(artistId, null, dto.formId, dto.answers, {
+        allowGalleryPost: dto.allowGalleryPost ?? true,
+        partial: true,
+      }),
+      this.pricing.getCurrency(artistId),
+    ]);
+    return {
+      low: prepared.estimate?.low ?? 0,
+      high: prepared.estimate ? prepared.estimate.high : 0,
+      currency,
+    };
+  }
+
+  /**
+   * Checks answers against a published form of the artist and prices them,
+   * keeping each answer with its label and prices as they are now. A partial
+   * check (the live estimate) skips unanswered required questions.
+   */
+  async prepareOrder(
+    artistId: string,
+    commissionTypeId: string | null,
+    formId: string,
+    answers: OrderFormAnswerDto[],
+    options: { allowGalleryPost: boolean; partial?: boolean },
+  ): Promise<PreparedOrder> {
+    const record = await this.db.orderForm.findFirst({
+      where: { id: formId, artistId, status: OrderFormStatus.PUBLISHED },
+      include: FORM_INCLUDE,
+    });
+    const fitsType =
+      options.partial ||
+      !record?.commissionTypeId ||
+      record.commissionTypeId === commissionTypeId;
+    if (!record || !fitsType) {
+      throw new BadRequestException(
+        'This form changed. Reload the page to see the latest questions.',
+      );
+    }
+    const form = toOrderFormDto(record);
+    const checked = snapshotAnswers(form, answers, new Date(), options.partial);
+    if ('problem' in checked) throw new BadRequestException(checked.problem);
+    return {
+      formId: form.id,
+      formVersion: form.version,
+      answers: checked.answers,
+      estimate: estimateOrderForm(
+        form,
+        checked.answers,
+        options.allowGalleryPost,
+      ),
+      deadline:
+        checked.answers.find((answer) => answer.kind === 'DATE')?.date ?? null,
+    };
   }
 
   async listMine(artistId: string): Promise<OrderFormSummaryDto[]> {
