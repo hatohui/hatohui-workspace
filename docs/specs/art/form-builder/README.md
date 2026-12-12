@@ -75,13 +75,22 @@ estimate = type base price
 ## Data model
 
 ```text
-OrderForm         id, artistId, commissionTypeId?, status (DRAFT|PUBLISHED), version
+OrderForm         id, artistId, commissionTypeId?, status (DRAFT|PUBLISHED), version,
+                  publishedAt?
 OrderFormField    id, formId, kind, label, help, required, position, config Json,
-                  systemKey? (CONTACT|REFERENCES|GALLERY_CONSENT|TERMS)
-OrderFormChoice   id, fieldId, label, imageUrl?, priceMode, amount?, position
+                  systemKey? (IDEA|CONTACT|REFERENCES|GALLERY_CONSENT|TERMS)
+OrderFormChoice   id, fieldId, label, imageUrl?, priceMode, amount, maxAmount?,
+                  position
 CommissionDetail  + formId, formVersion, answers Json (snapshot of labels and prices)
 ```
 
+- Each scope (a type, or the default form) has at most one DRAFT. Publishing
+  copies the draft into a new PUBLISHED row with the next `version`, so old
+  rows stay as orders placed against them.
+- "Your idea" is a system block too (IDEA), since every order needs one.
+- A new draft starts from the live form, or, before the first publish, from
+  today's form built from the artist's options, add-ons, rush fee and
+  private fee.
 - Publishing bumps `version`. An order stores the answers with the labels and
   prices as they were, so editing a form never rewrites old orders.
 - `CommissionOption`, `CommissionAddon` and the rush fee setting are migrated

@@ -1,0 +1,274 @@
+import { ApiProperty } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import {
+  ArrayMaxSize,
+  IsArray,
+  IsBoolean,
+  IsEnum,
+  IsIn,
+  IsInt,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  IsUrl,
+  Max,
+  MaxLength,
+  Min,
+  ValidateNested,
+} from 'class-validator';
+import {
+  OrderFormFieldKind,
+  OrderFormStatus,
+  OrderFormSystemKey,
+  PriceMode,
+} from '@prisma/client';
+import { ORDER_FORM_LIMITS } from '@/modules/order-forms/order-forms.constants';
+
+export const CHOICE_DISPLAYS = ['CARDS', 'DROPDOWN'] as const;
+export type ChoiceDisplay = (typeof CHOICE_DISPLAYS)[number];
+
+export class OrderFormFieldConfigDto {
+  @ApiProperty({ required: false, description: 'Longest answer allowed' })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(ORDER_FORM_LIMITS.maxLength)
+  maxLength?: number;
+
+  @ApiProperty({ required: false, description: 'Most images allowed' })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(ORDER_FORM_LIMITS.maxFiles)
+  maxFiles?: number;
+
+  @ApiProperty({ required: false, description: 'Smallest number allowed' })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  min?: number;
+
+  @ApiProperty({ required: false, description: 'Largest number allowed' })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  max?: number;
+
+  @ApiProperty({
+    required: false,
+    description: 'Price added for each unit of a number answer',
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(ORDER_FORM_LIMITS.amount)
+  unitAmount?: number;
+
+  @ApiProperty({
+    required: false,
+    description: 'A date sooner than this many days from now adds rushAmount',
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(ORDER_FORM_LIMITS.rushDays)
+  rushDays?: number;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(ORDER_FORM_LIMITS.amount)
+  rushAmount?: number;
+
+  @ApiProperty({
+    required: false,
+    description: 'Added when the client keeps the piece out of the gallery',
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(ORDER_FORM_LIMITS.amount)
+  privateFee?: number;
+
+  @ApiProperty({ required: false, enum: CHOICE_DISPLAYS })
+  @IsOptional()
+  @IsIn(CHOICE_DISPLAYS)
+  display?: ChoiceDisplay;
+}
+
+export class OrderFormChoiceDto {
+  @ApiProperty()
+  id: string;
+
+  @ApiProperty()
+  label: string;
+
+  @ApiProperty({ nullable: true, type: String })
+  imageUrl: string | null;
+
+  @ApiProperty({ enum: PriceMode })
+  priceMode: PriceMode;
+
+  @ApiProperty({
+    description:
+      "In the currency's smallest unit, or a whole percent when priceMode is PERCENTAGE",
+  })
+  amount: number;
+
+  @ApiProperty({ nullable: true, type: Number })
+  maxAmount: number | null;
+}
+
+export class OrderFormFieldDto {
+  @ApiProperty()
+  id: string;
+
+  @ApiProperty({ enum: OrderFormFieldKind })
+  kind: OrderFormFieldKind;
+
+  @ApiProperty({ enum: OrderFormSystemKey, nullable: true })
+  systemKey: OrderFormSystemKey | null;
+
+  @ApiProperty()
+  label: string;
+
+  @ApiProperty({ nullable: true, type: String })
+  help: string | null;
+
+  @ApiProperty()
+  required: boolean;
+
+  @ApiProperty({ type: OrderFormFieldConfigDto })
+  config: OrderFormFieldConfigDto;
+
+  @ApiProperty({ type: [OrderFormChoiceDto] })
+  choices: OrderFormChoiceDto[];
+}
+
+export class OrderFormDto {
+  @ApiProperty()
+  id: string;
+
+  @ApiProperty()
+  artistId: string;
+
+  @ApiProperty({
+    nullable: true,
+    type: String,
+    description: 'Null for the default form',
+  })
+  commissionTypeId: string | null;
+
+  @ApiProperty({ enum: OrderFormStatus })
+  status: OrderFormStatus;
+
+  @ApiProperty({ description: '0 until the first publish' })
+  version: number;
+
+  @ApiProperty({ nullable: true, type: String })
+  publishedAt: string | null;
+
+  @ApiProperty()
+  updatedAt: string;
+
+  @ApiProperty({ type: [OrderFormFieldDto] })
+  fields: OrderFormFieldDto[];
+}
+
+export class OrderFormSummaryDto {
+  @ApiProperty({ nullable: true, type: String })
+  commissionTypeId: string | null;
+
+  @ApiProperty({ nullable: true, type: Number })
+  publishedVersion: number | null;
+
+  @ApiProperty({ description: 'The draft differs from what clients see' })
+  hasUnpublishedChanges: boolean;
+
+  @ApiProperty()
+  updatedAt: string;
+}
+
+export class SaveOrderFormChoiceDto {
+  @ApiProperty({ example: 'Half body' })
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(ORDER_FORM_LIMITS.label)
+  label: string;
+
+  @ApiProperty({ required: false, nullable: true, type: String })
+  @IsOptional()
+  @IsUrl({ protocols: ['https'], require_protocol: true })
+  imageUrl?: string | null;
+
+  @ApiProperty({ enum: PriceMode, default: PriceMode.FIXED })
+  @IsEnum(PriceMode)
+  priceMode: PriceMode;
+
+  @ApiProperty({ example: 1000 })
+  @IsInt()
+  @Min(0)
+  @Max(ORDER_FORM_LIMITS.amount)
+  amount: number;
+
+  @ApiProperty({ required: false, nullable: true, type: Number })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(ORDER_FORM_LIMITS.amount)
+  maxAmount?: number | null;
+}
+
+export class SaveOrderFormFieldDto {
+  @ApiProperty({ enum: OrderFormFieldKind })
+  @IsEnum(OrderFormFieldKind)
+  kind: OrderFormFieldKind;
+
+  @ApiProperty({ enum: OrderFormSystemKey, required: false, nullable: true })
+  @IsOptional()
+  @IsEnum(OrderFormSystemKey)
+  systemKey?: OrderFormSystemKey | null;
+
+  @ApiProperty({ example: 'Background' })
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(ORDER_FORM_LIMITS.label)
+  label: string;
+
+  @ApiProperty({ required: false, nullable: true, type: String })
+  @IsOptional()
+  @IsString()
+  @MaxLength(ORDER_FORM_LIMITS.help)
+  help?: string | null;
+
+  @ApiProperty({ default: false })
+  @IsBoolean()
+  required: boolean;
+
+  @ApiProperty({ type: OrderFormFieldConfigDto, required: false })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => OrderFormFieldConfigDto)
+  config?: OrderFormFieldConfigDto;
+
+  @ApiProperty({ type: [SaveOrderFormChoiceDto], required: false })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(ORDER_FORM_LIMITS.choices)
+  @ValidateNested({ each: true })
+  @Type(() => SaveOrderFormChoiceDto)
+  choices?: SaveOrderFormChoiceDto[];
+}
+
+export class SaveOrderFormDto {
+  @ApiProperty({
+    type: [SaveOrderFormFieldDto],
+    description: 'Every question in the order clients see them',
+  })
+  @IsArray()
+  @ArrayMaxSize(ORDER_FORM_LIMITS.fields)
+  @ValidateNested({ each: true })
+  @Type(() => SaveOrderFormFieldDto)
+  fields: SaveOrderFormFieldDto[];
+}
