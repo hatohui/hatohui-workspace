@@ -779,7 +779,6 @@
     },
     "order": {
       "status": {
-        "open": "Đang mở",
         "slotsLeft": "Còn {{left}}/{{cap}} suất",
         "closes": "đóng {{date}}"
       },

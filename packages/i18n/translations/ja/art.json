@@ -778,7 +778,6 @@
     },
     "order": {
       "status": {
-        "open": "受付中",
         "slotsLeft": "残り{{left}}/{{cap}}枠",
         "closes": "{{date}}締切"
       },

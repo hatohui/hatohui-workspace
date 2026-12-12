@@ -661,7 +661,6 @@
     },
     "order": {
       "status": {
-        "open": "开放中",
         "slotsLeft": "剩余 {{left}}/{{cap}} 个名额",
         "closes": "{{date}} 截止"
       },

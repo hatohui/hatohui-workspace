@@ -793,7 +793,6 @@
     },
     "order": {
       "status": {
-        "open": "Open",
         "slotsLeft": "{{left}} of {{cap}} slots left",
         "closes": "closes {{date}}"
       },
