@@ -28,7 +28,7 @@ export function OrderStepActions({
           aria-label={compactBack ? t('commission.order.back') : undefined}
           className={cn(
             OUTLINE_BUTTON_CLASS,
-            compactBack ? 'w-11 px-0 has-[>svg]:px-0' : 'flex-1',
+            compactBack ? 'w-11 px-0 has-[>svg]:px-0' : 'w-32 flex-none',
           )}
           onClick={steps.back}
         >
@@ -56,7 +56,7 @@ export function OrderStepActions({
         ) : (
           <>
             {t('commission.order.continue')}
-            {!steps.isFirst && <ArrowRight />}
+            {(!compactBack || !steps.isFirst) && <ArrowRight />}
           </>
         )}
       </Button>

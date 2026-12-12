@@ -4,7 +4,7 @@ import { useTranslation } from '@hatohui/i18n';
 import type { useCommissionForm } from '@/hooks/useCommissionForm';
 import type { useCommissionPriceLabels } from '@/hooks/useCommissionPriceLabels';
 import { OrderCard } from './OrderCard';
-import { OrderChoiceRow } from './OrderChoiceRow';
+import { OrderOptionChoices } from './OrderOptionChoices';
 
 export function OrderOptionCard({
   form,
@@ -14,23 +14,13 @@ export function OrderOptionCard({
   labels: ReturnType<typeof useCommissionPriceLabels>;
 }) {
   const { t } = useTranslation('art');
-  const { optionsForType, selectedOption } = form.pricing;
+  const { optionsForType } = form.pricing;
 
   if (optionsForType.length <= 1) return null;
 
   return (
     <OrderCard as="fieldset" title={t('commission.form.optionLabel')}>
-      {optionsForType.map((option) => (
-        <OrderChoiceRow
-          key={option.key}
-          type="radio"
-          name="commissionOption"
-          checked={selectedOption?.key === option.key}
-          label={option.label}
-          price={labels.optionPrice(option)}
-          onChange={() => form.update('optionKey', option.key)}
-        />
-      ))}
+      <OrderOptionChoices form={form} labels={labels} />
     </OrderCard>
   );
 }

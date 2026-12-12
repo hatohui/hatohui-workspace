@@ -4,7 +4,7 @@ import { useTranslation } from '@hatohui/i18n';
 import type { useCommissionForm } from '@/hooks/useCommissionForm';
 import type { useCommissionPriceLabels } from '@/hooks/useCommissionPriceLabels';
 import { OrderCard } from './OrderCard';
-import { OrderChoiceRow } from './OrderChoiceRow';
+import { OrderTypeChoices } from './OrderTypeChoices';
 
 export function OrderTypeCard({
   form,
@@ -20,23 +20,7 @@ export function OrderTypeCard({
 
   return (
     <OrderCard as="fieldset" title={t('commission.form.commissionTypeLabel')}>
-      {types.map((type) => (
-        <OrderChoiceRow
-          key={type.id}
-          type="radio"
-          name="commissionType"
-          checked={form.state.commissionTypeId === type.id}
-          label={labels.typeName(type)}
-          price={labels.typePrice(type)}
-          note={t(`commission.type.${type.key}.description`, {
-            defaultValue: '',
-          })}
-          onChange={() => {
-            form.update('commissionTypeId', type.id);
-            form.update('optionKey', '');
-          }}
-        />
-      ))}
+      <OrderTypeChoices form={form} labels={labels} />
     </OrderCard>
   );
 }

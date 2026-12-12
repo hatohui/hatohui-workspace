@@ -10,6 +10,7 @@ type Form = ReturnType<typeof useCommissionForm>;
 type Labels = ReturnType<typeof useCommissionPriceLabels>;
 
 export interface OrderReviewRow {
+  key: string;
   label: string;
   value: string;
 }
@@ -39,14 +40,18 @@ export function useOrderReview(form: Form, labels: Labels) {
       `${state.contactPlatform} ${state.contactValue.trim()}`,
   ].filter(Boolean);
 
+  const ideaText = tiptapToPlainText(state.idea);
+
   const choices: OrderReviewRow[] = [
     {
+      key: 'type',
       label: t('commission.order.rows.type'),
       value: type ? labels.typeName(type) : none,
     },
     ...(pricing.optionsForType.length > 1
       ? [
           {
+            key: 'option',
             label: t('commission.order.rows.option'),
             value: pricing.selectedOption?.label ?? none,
           },
@@ -55,23 +60,29 @@ export function useOrderReview(form: Form, labels: Labels) {
     ...(pricing.addons.length > 0
       ? [
           {
+            key: 'addons',
             label: t('commission.order.rows.addons'),
             value: addons.join(', ') || none,
           },
         ]
       : []),
-    {
-      label: t('commission.order.rows.idea'),
-      value: tiptapToPlainText(state.idea) || none,
-    },
   ];
+
+  const ideaRow: OrderReviewRow = {
+    key: 'idea',
+    label: t('commission.order.rows.idea'),
+    value: ideaText || none,
+  };
+
+  const referencesRow: OrderReviewRow = {
+    key: 'references',
+    label: t('commission.order.rows.references'),
+    value: references.join(' · ') || none,
+  };
 
   const details: OrderReviewRow[] = [
     {
-      label: t('commission.order.rows.references'),
-      value: references.join(' · ') || none,
-    },
-    {
+      key: 'neededBy',
       label: t('commission.order.rows.neededBy'),
       value: state.deadline
         ? new Date(`${state.deadline}T00:00:00`).toLocaleDateString(
@@ -81,6 +92,7 @@ export function useOrderReview(form: Form, labels: Labels) {
         : t('commission.order.noRush'),
     },
     {
+      key: 'visibility',
       label: t('commission.order.rows.visibility'),
       value: [
         state.isPublic
@@ -92,10 +104,27 @@ export function useOrderReview(form: Form, labels: Labels) {
       ].join(' · '),
     },
     {
+      key: 'contact',
       label: t('commission.order.rows.contact'),
       value: contact.join(' · ') || none,
     },
   ];
 
-  return { choices, details };
+  return {
+    choices,
+    details,
+    idea: [
+      {
+        ...ideaRow,
+        label: t('commission.order.rows.description'),
+        value: ideaText
+          ? t('commission.order.quoted', { text: ideaText })
+          : none,
+      },
+      referencesRow,
+    ],
+    hasReferences: form.files.length + state.referenceLinks.length > 0,
+    phoneChoices: [...choices, ideaRow],
+    phoneDetails: [referencesRow, ...details],
+  };
 }

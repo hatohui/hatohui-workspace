@@ -9,11 +9,11 @@ import { useCommissionPriceLabels } from './useCommissionPriceLabels';
 import { useCommissionExampleGallery } from './useCommissionExampleGallery';
 import { useOrderSummary } from './useOrderSummary';
 
-export function useCommissionOrder(artistId: string) {
+export function useCommissionOrder(artistId: string, isDesktop: boolean) {
   const form = useCommissionForm(artistId);
   const contact = useCommissionContact(form);
   const validation = useCommissionValidation(form, contact);
-  const steps = useCommissionSteps(validation);
+  const steps = useCommissionSteps(validation, isDesktop);
   const labels = useCommissionPriceLabels(form.pricing);
   const summary = useOrderSummary(form, labels);
   const examples = useCommissionExampleGallery(

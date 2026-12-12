@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
+import { useObjectUrls } from '@/hooks/useObjectUrls';
 
 export function ImagePreviewGrid({
   files,
@@ -14,14 +14,7 @@ export function ImagePreviewGrid({
   isLocked?: boolean;
 }) {
   const { t } = useTranslation('art');
-  const [previewUrls, setPreviewUrls] = useState<string[]>([]);
-
-  useEffect(() => {
-    const urls = files.map((file) => URL.createObjectURL(file));
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- object URLs are created and revoked together in this effect
-    setPreviewUrls(urls);
-    return () => urls.forEach((url) => URL.revokeObjectURL(url));
-  }, [files]);
+  const previewUrls = useObjectUrls(files);
 
   if (files.length === 0) return null;
 

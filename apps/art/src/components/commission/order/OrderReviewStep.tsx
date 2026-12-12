@@ -31,12 +31,12 @@ export function OrderReviewStep({
         <div className="divide-y divide-edge">
           <OrderReviewSection
             title={t('commission.order.steps.choices')}
-            rows={review.choices}
+            rows={review.phoneChoices}
             onEdit={() => onEdit('choices')}
           />
           <OrderReviewSection
             title={t('commission.order.steps.details')}
-            rows={review.details}
+            rows={review.phoneDetails}
             onEdit={() => onEdit('details')}
           />
         </div>
