@@ -30,16 +30,18 @@ export function GalleryGrid({
   galleryBasePath,
   projectBasePath,
   initialSection = 'assets',
+  initialTags,
 }: {
   artistId?: string;
   initialData: GalleryInitialData;
   galleryBasePath: string;
   projectBasePath: string;
   initialSection?: GallerySection;
+  initialTags?: string[];
 }) {
   const { t } = useTranslation('art');
   const { user } = useAuth();
-  const gallery = useGalleryAssets(artistId, initialData);
+  const gallery = useGalleryAssets(artistId, initialData, initialTags);
   const selection = useGallerySelection(gallery.items);
   const viewer = useImageViewer();
   const [isUploadOpen, setIsUploadOpen] = useState(false);

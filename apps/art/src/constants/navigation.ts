@@ -14,6 +14,7 @@ export const SITE_LOGO_SRC = '/icon.png';
 
 export const HOME_ROUTE = '/';
 export const GALLERY_ROUTE = '/gallery';
+export const QUEUE_ROUTE = '/queue';
 export const PROJECTS_ROUTE = '/projects';
 export const COMMISSION_ROUTE = '/commission';
 export const FAQ_ROUTE = '/faq';

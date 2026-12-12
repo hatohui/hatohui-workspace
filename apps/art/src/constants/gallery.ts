@@ -25,6 +25,7 @@ export const GALLERY_MOSAIC_LEVEL_TOLERANCE = 0.2;
 export const ARTWORK_FALLBACK_DIMENSION_PX = 1200;
 export const WORKSPACE_GALLERY_ROUTE = '/app/gallery';
 export const GALLERY_SECTION_PARAM = 'section';
+export const GALLERY_TAG_PARAM = 'tag';
 export const GALLERY_PROJECTS_SECTION = 'projects';
 export const GALLERY_PROJECTS_SECTION_QUERY = `${GALLERY_SECTION_PARAM}=${GALLERY_PROJECTS_SECTION}`;
 export const UPLOAD_CONCURRENCY = 4;

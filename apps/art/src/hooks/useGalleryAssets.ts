@@ -20,9 +20,10 @@ export interface GalleryInitialData {
 export function useGalleryAssets(
   artistId: string | undefined,
   initialData?: GalleryInitialData,
+  initialTags: string[] = [],
 ) {
   const [query, setQuery] = useState('');
-  const [tags, setTags] = useState<string[]>([]);
+  const [tags, setTags] = useState<string[]>(initialTags);
   const [hidePrivate, setHidePrivate] = useState(false);
   const [sort, setSort] = useState<GalleryArtSort>(GALLERY_DEFAULT_ART_SORT);
 

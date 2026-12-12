@@ -5,6 +5,7 @@ import { Skeleton, cn } from '@hatohui/ui';
 import { ORDER_STRIP_SKELETON_COUNT } from '@/constants/commission';
 import type { useCommissionExampleGallery } from '@/hooks/useCommissionExampleGallery';
 import { OrderExampleTile } from './OrderExampleTile';
+import { OrderExamplesHeader } from './OrderExamplesHeader';
 
 export function OrderExampleStrip({
   gallery,
@@ -15,12 +16,7 @@ export function OrderExampleStrip({
 
   return (
     <section aria-labelledby="order-strip-title" className="space-y-2">
-      <div>
-        <p id="order-strip-title" className="text-[15px] font-semibold">
-          {t('commission.order.examples')}
-        </p>
-        <p className="text-[13px] text-text-2">{gallery.title}</p>
-      </div>
+      <OrderExamplesHeader id="order-strip-title" gallery={gallery} stacked />
       {gallery.isEmpty ? (
         <p className="flex h-[260px] items-center justify-center rounded-xl bg-sunken px-6 text-center text-[13px] text-text-2">
           {t('commission.gallery.empty')}
