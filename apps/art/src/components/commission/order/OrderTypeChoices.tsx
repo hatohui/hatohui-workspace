@@ -19,9 +19,10 @@ export function OrderTypeChoices({
 
   return (
     <>
-      {types.map((type) => (
+      {types.map((type, index) => (
         <OrderChoiceRow
           key={type.id}
+          id={index === 0 ? 'commissionType' : undefined}
           type="radio"
           name="commissionType"
           checked={form.state.commissionTypeId === type.id}
@@ -30,10 +31,7 @@ export function OrderTypeChoices({
           note={t(`commission.type.${type.key}.description`, {
             defaultValue: '',
           })}
-          onChange={() => {
-            form.update('commissionTypeId', type.id);
-            form.update('optionKey', '');
-          }}
+          onChange={() => form.update('commissionTypeId', type.id)}
         />
       ))}
     </>

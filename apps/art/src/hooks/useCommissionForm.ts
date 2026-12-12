@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { JSONContent } from '@tiptap/react';
 import {
   useMyCommissionIdentity,
@@ -15,15 +15,22 @@ import {
   EMPTY_COMMISSION_IDEA,
   LEADING_AT_PATTERN,
 } from '@/constants/commission';
+import {
+  buildAnswers,
+  daysUntil,
+  type FormAnswer,
+  type FormAnswers,
+} from '@/lib/order-form';
 import { useCommissionPricingEstimate } from './useCommissionPricingEstimate';
 import { useIdentityMatch } from './useIdentityMatch';
+import { useOrderFormSchema } from './useOrderFormSchema';
+import { useOrderFormEstimate } from './useOrderFormEstimate';
 
 export interface CommissionFormState {
   idea: JSONContent;
   deadline: string;
   commissionTypeId: string;
-  optionKey: string;
-  addonKeys: string[];
+  answers: FormAnswers;
   clientName: string;
   clientEmail: string;
   matchedIdentity: CommissionIdentityDto | null;
@@ -41,8 +48,7 @@ const INITIAL_STATE: CommissionFormState = {
   idea: EMPTY_COMMISSION_IDEA,
   deadline: '',
   commissionTypeId: '',
-  optionKey: '',
-  addonKeys: [],
+  answers: {},
   clientName: '',
   clientEmail: '',
   matchedIdentity: null,
@@ -64,7 +70,7 @@ function hasDraftContent(state: CommissionFormState): boolean {
     Boolean(
       state.deadline ||
       state.commissionTypeId ||
-      state.addonKeys.length > 0 ||
+      Object.keys(state.answers).length > 0 ||
       state.referenceLinks.length > 0 ||
       state.clientName.trim() ||
       state.clientEmail.trim() ||
@@ -92,9 +98,10 @@ function loadDraft(): CommissionFormState | null {
     const raw = window.localStorage.getItem(DRAFT_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<CommissionFormState>;
-    const draft = {
+    const draft: CommissionFormState = {
       ...INITIAL_STATE,
       ...parsed,
+      answers: parsed.answers ?? {},
       contactPlatform: parsed.contactPlatform || EMAIL_CONTACT_PLATFORM,
     };
     return hasDraftContent(draft) ? draft : null;
@@ -130,14 +137,56 @@ export function useCommissionForm(artistId: string) {
   const myIdentity = mine?.data.identity ?? null;
   const submitCommission = useSubmitCommission();
   const { uploadImage, isUploading } = useImageUpload();
-  const pricing = useCommissionPricingEstimate(
+  const catalog = useCommissionPricingEstimate(
     artistId,
     state.commissionTypeId || undefined,
-    state.optionKey || undefined,
-    state.addonKeys,
-    state.deadline || undefined,
+    undefined,
+    [],
+    undefined,
     state.allowGalleryPost,
   );
+  const needsType = catalog.types.length > 0;
+  const schema = useOrderFormSchema(
+    artistId,
+    state.commissionTypeId,
+    !catalog.isLoading && (!needsType || Boolean(state.commissionTypeId)),
+  );
+  const { layout } = schema;
+  const answers = useMemo(
+    () => buildAnswers(layout, state.answers, state.deadline),
+    [layout, state.answers, state.deadline],
+  );
+  const estimate = useOrderFormEstimate(
+    artistId,
+    layout.form?.id ?? null,
+    answers,
+    catalog.allowGalleryPost,
+  );
+  const rushConfig = layout.deadline?.config;
+  const rush =
+    rushConfig?.rushDays && rushConfig.rushAmount
+      ? { days: rushConfig.rushDays, amount: rushConfig.rushAmount }
+      : null;
+  const privateFee = layout.gallery?.config.privateFee || null;
+  const pricing = {
+    types: catalog.types,
+    currency: catalog.currency,
+    needsType,
+    isLoading: catalog.isLoading || schema.isLoading,
+    isError: schema.isError,
+    retry: schema.refetch,
+    rush,
+    isRush: Boolean(
+      rush && state.deadline && daysUntil(state.deadline) < rush.days,
+    ),
+    allowGalleryPost: catalog.allowGalleryPost,
+    privateFee,
+    isPrivateFee: !catalog.allowGalleryPost && privateFee !== null,
+    estimate: estimate.low,
+    estimateHigh: estimate.high,
+    estimateMode: estimate.mode,
+    isEstimating: estimate.isUpdating,
+  };
 
   const isIdeaEmpty = isTiptapDocEmpty(state.idea);
   const contactHandle = contactHandleOf(state);
@@ -156,14 +205,26 @@ export function useCommissionForm(artistId: string) {
     value: CommissionFormState[K],
   ) => setState((prev) => ({ ...prev, [key]: value }));
 
+  const setAnswer = (fieldId: string, answer: FormAnswer) =>
+    setState((prev) => ({
+      ...prev,
+      answers: { ...prev.answers, [fieldId]: answer },
+    }));
+
   const submit = async () => {
     if (isIdeaEmpty) return;
+    if (!layout.form) {
+      setHasSubmitError(true);
+      schema.refetch();
+      return;
+    }
     setHasSubmitError(false);
 
     try {
-      setOrderAccessCode(await submitWithUploads());
+      setOrderAccessCode(await submitWithUploads(layout.form.id));
     } catch {
       setHasSubmitError(true);
+      schema.refetch();
       return;
     }
 
@@ -171,7 +232,7 @@ export function useCommissionForm(artistId: string) {
     setIsSubmitted(true);
   };
 
-  const submitWithUploads = async () => {
+  const submitWithUploads = async (formId: string) => {
     const uploaderName = state.clientName.trim() || user?.name || undefined;
     const uploaded = await Promise.all(
       files.map((file) => uploadImage(file, uploaderName)),
@@ -183,8 +244,8 @@ export function useCommissionForm(artistId: string) {
         idea: state.idea,
         deadline: state.deadline || undefined,
         commissionTypeId: state.commissionTypeId || undefined,
-        optionKey: pricing.selectedOption?.key ?? state.optionKey ?? undefined,
-        addonKeys: state.addonKeys,
+        formId,
+        answers,
         ...(user
           ? {}
           : {
@@ -203,7 +264,7 @@ export function useCommissionForm(artistId: string) {
         referenceAssets: uploaded.map((asset) => asset.key),
         referenceUrls: state.referenceLinks,
         isPublic: state.isPublic,
-        allowGalleryPost: pricing.allowGalleryPost,
+        allowGalleryPost: catalog.allowGalleryPost,
       },
     });
     return response.data.accessCode;
@@ -244,6 +305,9 @@ export function useCommissionForm(artistId: string) {
   return {
     state,
     update,
+    setAnswer,
+    layout,
+    catalog,
     files,
     setFiles,
     submit,

@@ -867,7 +867,32 @@
       "keep": "Keep it",
       "seeAll_one": "See all {{count}}",
       "seeAll_other": "See all {{count}}",
-      "quoted": "“{{text}}”"
+      "quoted": "“{{text}}”",
+      "limits": {
+        "between": "From {{min}} to {{max}}",
+        "atLeast": "At least {{min}}",
+        "atMost": "Up to {{max}}",
+        "each": "{{price}} each",
+        "characters_one": "Up to {{count}} character",
+        "characters_other": "Up to {{count}} characters",
+        "images_one": "Up to {{count}} image",
+        "images_other": "Up to {{count}} images"
+      },
+      "errors": {
+        "pick": "Pick an answer.",
+        "tick": "Tick this to go on.",
+        "between": "Pick a number from {{min}} to {{max}}.",
+        "atLeast": "Pick {{min}} or more.",
+        "atMost": "Pick {{max}} or fewer."
+      },
+      "referencesLimits": "Optional · up to {{images}} images and {{links}} links",
+      "yes": "Yes",
+      "pickOne": "Pick one",
+      "less": "Fewer: {{label}}",
+      "more": "More: {{label}}",
+      "times": "{{label}} × {{count}}",
+      "formLoadError": "The questions for this type didn't load.",
+      "answers": "Answers"
     },
     "sent": {
       "title": "Thank you, {{name}}!",

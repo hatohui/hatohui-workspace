@@ -8,6 +8,7 @@ import { OrderReferencesCard } from './OrderReferencesCard';
 import { OrderDeadlineCard } from './OrderDeadlineCard';
 import { OrderVisibilityCard } from './OrderVisibilityCard';
 import { OrderAboutYouCard } from './OrderAboutYouCard';
+import { OrderFieldCard } from './OrderFieldCard';
 
 export function OrderDetailsStep({
   form,
@@ -24,6 +25,15 @@ export function OrderDetailsStep({
     <>
       <OrderReferencesCard form={form} />
       <OrderDeadlineCard form={form} labels={labels} validation={validation} />
+      {form.layout.dates.map((field) => (
+        <OrderFieldCard
+          key={field.id}
+          field={field}
+          form={form}
+          labels={labels}
+          validation={validation}
+        />
+      ))}
       <OrderVisibilityCard form={form} labels={labels} />
       <OrderAboutYouCard
         form={form}

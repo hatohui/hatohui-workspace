@@ -850,7 +850,32 @@
       "draftRestored": "Mình đã giữ bản nháp chưa gửi lần trước của bạn.",
       "keep": "Giữ lại",
       "seeAll_other": "Xem tất cả {{count}}",
-      "quoted": "“{{text}}”"
+      "quoted": "“{{text}}”",
+      "limits": {
+        "between": "Từ {{min}} đến {{max}}",
+        "atLeast": "Ít nhất {{min}}",
+        "atMost": "Tối đa {{max}}",
+        "each": "{{price}} mỗi cái",
+        "characters_one": "Tối đa {{count}} ký tự",
+        "characters_other": "Tối đa {{count}} ký tự",
+        "images_one": "Tối đa {{count}} ảnh",
+        "images_other": "Tối đa {{count}} ảnh"
+      },
+      "errors": {
+        "pick": "Hãy chọn một câu trả lời.",
+        "tick": "Hãy đánh dấu ô này để tiếp tục.",
+        "between": "Hãy chọn số từ {{min}} đến {{max}}.",
+        "atLeast": "Hãy chọn {{min}} trở lên.",
+        "atMost": "Hãy chọn {{max}} trở xuống."
+      },
+      "referencesLimits": "Không bắt buộc · tối đa {{images}} ảnh và {{links}} liên kết",
+      "yes": "Có",
+      "pickOne": "Chọn một",
+      "less": "Bớt: {{label}}",
+      "more": "Thêm: {{label}}",
+      "times": "{{label}} × {{count}}",
+      "formLoadError": "Không tải được câu hỏi cho loại này.",
+      "answers": "Câu trả lời"
     },
     "sent": {
       "title": "Cảm ơn {{name}}!",

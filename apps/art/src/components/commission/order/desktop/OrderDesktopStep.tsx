@@ -8,6 +8,8 @@ import { OrderReferencesCard } from '../OrderReferencesCard';
 import { OrderDeadlineCard } from '../OrderDeadlineCard';
 import { OrderVisibilityCard } from '../OrderVisibilityCard';
 import { OrderAboutYouCard } from '../OrderAboutYouCard';
+import { OrderFieldCard } from '../OrderFieldCard';
+import { OrderFormLoadError } from '../OrderFormLoadError';
 import { OrderChoicesPanel } from './OrderChoicesPanel';
 import { OrderExamplesCard } from './OrderExamplesCard';
 import { OrderDesktopReview } from './OrderDesktopReview';
@@ -21,12 +23,30 @@ export function OrderDesktopStep({
   order: ReturnType<typeof useCommissionOrder>;
 }) {
   const { form, labels, validation, contact, steps, examples } = order;
+  const fieldCard = (field: (typeof form.layout.dates)[number]) => (
+    <OrderFieldCard
+      key={field.id}
+      field={field}
+      form={form}
+      labels={labels}
+      validation={validation}
+    />
+  );
 
   if (steps.step === 'choices') {
     if (form.pricing.isLoading) return <OrderFormSkeleton />;
     return (
       <div className={cn(order.hasExamples ? SPLIT_CLASS : 'max-w-[760px]')}>
-        <OrderChoicesPanel form={form} labels={labels} />
+        <div className="space-y-6">
+          <OrderChoicesPanel
+            form={form}
+            labels={labels}
+            validation={validation}
+          />
+          {form.pricing.isError && (
+            <OrderFormLoadError onRetry={form.pricing.retry} />
+          )}
+        </div>
         {order.hasExamples && <OrderExamplesCard gallery={examples} />}
       </div>
     );
@@ -35,7 +55,10 @@ export function OrderDesktopStep({
   if (steps.step === 'idea') {
     return (
       <div className={SPLIT_CLASS}>
-        <OrderIdeaCard form={form} validation={validation} />
+        <div className="space-y-6">
+          <OrderIdeaCard form={form} validation={validation} />
+          {form.layout.questions.map(fieldCard)}
+        </div>
         <OrderReferencesCard form={form} />
       </div>
     );
@@ -50,6 +73,7 @@ export function OrderDesktopStep({
           validation={validation}
         />
         <OrderVisibilityCard form={form} labels={labels} />
+        {form.layout.dates.map(fieldCard)}
         <div className="col-span-2">
           <OrderAboutYouCard
             form={form}

@@ -4,6 +4,7 @@ import { Check } from 'lucide-react';
 import { cn } from '@hatohui/ui';
 
 export function OrderChoiceRow({
+  id,
   type,
   name,
   checked,
@@ -12,6 +13,7 @@ export function OrderChoiceRow({
   price,
   note,
 }: {
+  id?: string;
   type: 'radio' | 'checkbox';
   name: string;
   checked: boolean;
@@ -30,6 +32,7 @@ export function OrderChoiceRow({
       )}
     >
       <input
+        id={id}
         type={type}
         name={name}
         checked={checked}

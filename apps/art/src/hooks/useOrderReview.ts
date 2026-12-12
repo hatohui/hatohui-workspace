@@ -1,10 +1,12 @@
 'use client';
 
 import { useTranslation } from '@hatohui/i18n';
+import type { OrderFormFieldDto } from '@hatohui/models';
 import { EMAIL_CONTACT_PLATFORM } from '@/constants/commission';
 import { tiptapToPlainText } from '@/lib/tiptap';
 import type { useCommissionForm } from './useCommissionForm';
 import type { useCommissionPriceLabels } from './useCommissionPriceLabels';
+import { useOrderFieldText } from './useOrderFieldText';
 
 type Form = ReturnType<typeof useCommissionForm>;
 type Labels = ReturnType<typeof useCommissionPriceLabels>;
@@ -16,13 +18,11 @@ export interface OrderReviewRow {
 }
 
 export function useOrderReview(form: Form, labels: Labels) {
-  const { t, i18n } = useTranslation('art');
-  const { state, pricing } = form;
+  const { t } = useTranslation('art');
+  const text = useOrderFieldText(labels);
+  const { state, pricing, layout } = form;
   const none = t('commission.order.none');
   const type = pricing.types.find((row) => row.id === state.commissionTypeId);
-  const addons = pricing.addons
-    .filter((addon) => state.addonKeys.includes(addon.key))
-    .map((addon) => addon.label);
   const references = [
     form.files.length > 0 &&
       t('commission.order.images', { count: form.files.length }),
@@ -41,56 +41,55 @@ export function useOrderReview(form: Form, labels: Labels) {
   ].filter(Boolean);
 
   const ideaText = tiptapToPlainText(state.idea);
+  const answerRow = (field: OrderFormFieldDto): OrderReviewRow => ({
+    key: field.id,
+    label: text.label(field),
+    value: text.answer(field, state.answers[field.id]) ?? none,
+  });
 
   const choices: OrderReviewRow[] = [
-    {
-      key: 'type',
-      label: t('commission.order.rows.type'),
-      value: type ? labels.typeName(type) : none,
-    },
-    ...(pricing.optionsForType.length > 1
+    ...(pricing.needsType
       ? [
           {
-            key: 'option',
-            label: t('commission.order.rows.option'),
-            value: pricing.selectedOption?.label ?? none,
+            key: 'type',
+            label: t('commission.order.rows.type'),
+            value: type ? labels.typeName(type) : none,
           },
         ]
       : []),
-    ...(pricing.addons.length > 0
-      ? [
-          {
-            key: 'addons',
-            label: t('commission.order.rows.addons'),
-            value: addons.join(', ') || none,
-          },
-        ]
-      : []),
+    ...layout.priced.map(answerRow),
   ];
 
   const ideaRow: OrderReviewRow = {
     key: 'idea',
-    label: t('commission.order.rows.idea'),
+    label: layout.idea
+      ? text.label(layout.idea)
+      : t('commission.order.rows.idea'),
     value: ideaText || none,
   };
+  const questionRows = layout.questions.map(answerRow);
 
   const referencesRow: OrderReviewRow = {
     key: 'references',
-    label: t('commission.order.rows.references'),
+    label: layout.references
+      ? text.label(layout.references)
+      : t('commission.order.rows.references'),
     value: references.join(' · ') || none,
   };
 
   const details: OrderReviewRow[] = [
-    {
-      key: 'neededBy',
-      label: t('commission.order.rows.neededBy'),
-      value: state.deadline
-        ? new Date(`${state.deadline}T00:00:00`).toLocaleDateString(
-            i18n.language,
-            { weekday: 'short', month: 'short', day: 'numeric' },
-          )
-        : t('commission.order.noRush'),
-    },
+    ...(layout.deadline
+      ? [
+          {
+            key: 'neededBy',
+            label: t('commission.order.rows.neededBy'),
+            value: state.deadline
+              ? text.date(state.deadline)
+              : t('commission.order.noRush'),
+          },
+        ]
+      : []),
+    ...layout.dates.map(answerRow),
     {
       key: 'visibility',
       label: t('commission.order.rows.visibility'),
@@ -121,10 +120,11 @@ export function useOrderReview(form: Form, labels: Labels) {
           ? t('commission.order.quoted', { text: ideaText })
           : none,
       },
+      ...questionRows,
       referencesRow,
     ],
     hasReferences: form.files.length + state.referenceLinks.length > 0,
-    phoneChoices: [...choices, ideaRow],
+    phoneChoices: [...choices, ideaRow, ...questionRows],
     phoneDetails: [referencesRow, ...details],
   };
 }

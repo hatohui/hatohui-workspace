@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslation } from '@hatohui/i18n';
+import { useOrderFieldLabel } from '@/hooks/useOrderFieldText';
 import type { useCommissionOrder } from '@/hooks/useCommissionOrder';
 import { CommissionTermsCheckbox } from '../../CommissionTermsCheckbox';
 import { OrderCard } from '../OrderCard';
@@ -12,11 +13,14 @@ export function OrderTermsCard({
   order: ReturnType<typeof useCommissionOrder>;
 }) {
   const { t } = useTranslation('art');
+  const fieldLabel = useOrderFieldLabel();
   const { form, validation } = order;
 
   return (
     <div className="sticky top-24 space-y-6 self-start">
-      <OrderCard title={t('commission.order.terms')}>
+      <OrderCard
+        title={fieldLabel(form.layout.terms, t('commission.order.terms'))}
+      >
         <CommissionTermsCheckbox
           accepted={form.state.acceptedTerms}
           error={validation.errorFor('acceptTerms')}
