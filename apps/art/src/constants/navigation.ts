@@ -2,9 +2,13 @@ import {
   CircleHelp,
   Images,
   ListOrdered,
+  Monitor,
+  Moon,
   Palette,
+  Sun,
   type LucideIcon,
 } from 'lucide-react';
+import type { ThemeMode } from '@hatohui/libs';
 
 export const TAB_SEARCH_PARAM = 'tab';
 
@@ -53,3 +57,9 @@ export const SITE_NAV_ITEMS: SiteNavItem[] = [
     icon: CircleHelp,
   },
 ];
+
+export const SITE_MENU_THEME_ICONS: Record<ThemeMode, LucideIcon> = {
+  light: Sun,
+  dark: Moon,
+  system: Monitor,
+};
