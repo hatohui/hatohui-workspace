@@ -21,7 +21,6 @@ export function OrderVisibilityCard({
       <div className="divide-y divide-edge">
         <OrderSwitchRow
           label={t('commission.order.queue')}
-          note={t('commission.order.queueNote')}
           checked={form.state.isPublic}
           onChange={(value) => form.update('isPublic', value)}
         />

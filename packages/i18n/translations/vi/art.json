@@ -22,6 +22,13 @@
       "faq": "Hỏi đáp",
       "projects": "Dự án",
       "workspace": "Không gian làm việc"
+    },
+    "menu": {
+      "label": "Menu",
+      "signIn": "Đăng nhập bằng Google",
+      "signOut": "Đăng xuất",
+      "home": "Trang chủ Hatohui",
+      "language": "Ngôn ngữ: {{language}}"
     }
   },
   "projects": {
@@ -799,8 +806,7 @@
       "rushNote": "+{{amount}} nếu dưới {{days}} ngày",
       "rushApplied": "Phí gấp {{amount}}, vì ngày này còn dưới {{days}} ngày.",
       "visibility": "Ai có thể xem?",
-      "queue": "Hiện trong hàng chờ công khai",
-      "queueNote": "Chỉ loại và giai đoạn, không bao giờ hiện tên bạn.",
+      "queue": "Hiện chi tiết đơn của tôi trong hàng chờ công khai",
       "gallery": "Đăng tác phẩm hoàn thành lên thư viện",
       "galleryFeeNote": "Giữ riêng tư với +{{amount}}.",
       "aboutYou": "Về bạn",

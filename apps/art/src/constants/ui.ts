@@ -14,3 +14,6 @@ export const MENU_ITEM_CLASS =
 export const FIELD_SCOPE_CLASS =
   '[&_[data-slot=input]]:h-11 [&_[data-slot=input]]:rounded-lg [&_[data-slot=input]]:border-control [&_[data-slot=input]]:bg-field [&_[data-slot=input]]:text-[15px] [&_[data-slot=input]]:shadow-none [&_[data-slot=select-trigger]]:h-11 [&_[data-slot=select-trigger]]:w-full [&_[data-slot=select-trigger]]:rounded-lg [&_[data-slot=select-trigger]]:border-control [&_[data-slot=select-trigger]]:bg-field [&_[data-slot=select-trigger]]:text-[15px] [&_[data-slot=select-trigger]]:shadow-none [&_[data-slot=rich-text-field]]:rounded-lg [&_[data-slot=rich-text-field]]:border-control [&_[data-slot=rich-text-field]]:bg-field [&_[data-slot=checkbox]]:size-5 [&_[data-slot=checkbox]]:border-control';
 export const CARD_TITLE_CLASS = 'text-[15px] font-semibold text-foreground';
+
+export const SITE_MENU_ROW_CLASS =
+  'flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-2 text-left text-[15px] transition-colors hover:bg-sunken focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';

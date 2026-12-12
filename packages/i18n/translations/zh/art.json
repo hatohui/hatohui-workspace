@@ -22,6 +22,13 @@
       "faq": "问答",
       "projects": "项目",
       "workspace": "工作区"
+    },
+    "menu": {
+      "label": "菜单",
+      "signIn": "使用 Google 登录",
+      "signOut": "退出登录",
+      "home": "Hatohui 首页",
+      "language": "语言：{{language}}"
     }
   },
   "projects": {
@@ -681,8 +688,7 @@
       "rushNote": "{{days}} 天内加 {{amount}}",
       "rushApplied": "此日期不足 {{days}} 天，需加急费 {{amount}}。",
       "visibility": "谁可以看到？",
-      "queue": "在公开队列中显示",
-      "queueNote": "只显示类型和阶段，不会显示你的名字。",
+      "queue": "在公开队列中显示我的订单详情",
       "gallery": "将完成的作品发布到作品集",
       "galleryFeeNote": "保持私密需加 {{amount}}。",
       "aboutYou": "关于你",
