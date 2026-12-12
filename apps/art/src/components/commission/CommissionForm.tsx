@@ -1,6 +1,5 @@
 'use client';
 
-import type { CommissionOpeningDto } from '@hatohui/models';
 import { useCommissionOrder } from '@/hooks/useCommissionOrder';
 import { useIsDesktop } from '@/hooks/useIsDesktop';
 import { ImageViewer } from '@/components/shared/ImageViewer';
@@ -9,13 +8,7 @@ import { OrderDesktopLayout } from './order/desktop/OrderDesktopLayout';
 import { OrderPhoneLayout } from './OrderPhoneLayout';
 import { OrderSent } from './sent/OrderSent';
 
-export function CommissionForm({
-  artistId,
-  opening,
-}: {
-  artistId: string;
-  opening: CommissionOpeningDto | undefined;
-}) {
+export function CommissionForm({ artistId }: { artistId: string }) {
   const isDesktop = useIsDesktop();
   const order = useCommissionOrder(artistId, isDesktop === true);
   const { form, examples } = order;
@@ -28,7 +21,7 @@ export function CommissionForm({
       {isDesktop ? (
         <OrderDesktopLayout order={order} />
       ) : (
-        <OrderPhoneLayout order={order} opening={opening} />
+        <OrderPhoneLayout order={order} />
       )}
       <OrderClearDialog
         open={order.isClearOpen}
