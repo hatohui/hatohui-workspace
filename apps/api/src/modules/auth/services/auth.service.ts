@@ -164,21 +164,57 @@ export class AuthService {
       throw new UnauthorizedException('Invalid Google ID token');
     }
 
-    const user = await this.db.user.upsert({
-      where: { googleId: payload.sub },
-      create: {
-        googleId: payload.sub,
-        email: payload.email,
-        name: payload.name ?? payload.email,
-        avatarUrl: payload.picture ?? null,
-      },
-      update: {
-        email: payload.email,
-        name: payload.name ?? payload.email,
-        avatarUrl: payload.picture ?? null,
-      },
+    const user = await this.upsertGoogleUser({
+      googleId: payload.sub,
+      email: payload.email,
+      emailVerified: payload.email_verified === true,
+      name: payload.name ?? payload.email,
+      avatarUrl: payload.picture ?? null,
     });
     await this.identityClaim.claimFor(user);
     return user;
+  }
+
+  private async upsertGoogleUser(google: {
+    googleId: string;
+    email: string;
+    emailVerified: boolean;
+    name: string;
+    avatarUrl: string | null;
+  }): Promise<User> {
+    const details = {
+      email: google.email,
+      name: google.name,
+      avatarUrl: google.avatarUrl,
+    };
+    const byGoogleId = await this.db.user.findUnique({
+      where: { googleId: google.googleId },
+    });
+    if (byGoogleId) {
+      return this.db.user.update({
+        where: { id: byGoogleId.id },
+        data: details,
+      });
+    }
+
+    const byEmail = await this.db.user.findFirst({
+      where: {
+        email: { equals: google.email, mode: 'insensitive' },
+        googleId: null,
+      },
+    });
+    if (byEmail) {
+      if (!google.emailVerified) {
+        throw new UnauthorizedException('Google email is not verified');
+      }
+      return this.db.user.update({
+        where: { id: byEmail.id },
+        data: { ...details, googleId: google.googleId },
+      });
+    }
+
+    return this.db.user.create({
+      data: { ...details, googleId: google.googleId },
+    });
   }
 }

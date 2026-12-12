@@ -735,7 +735,6 @@
       "google": "使用 Google 继续",
       "homeTitle": "你的作品有了归处",
       "homeBody": "随时回来看看。",
-      "openOrders": "打开我的订单",
       "comingTitle": "接下来",
       "steps": {
         "quote": {
@@ -753,7 +752,8 @@
       },
       "request": "你的委托：{{details}}",
       "about": "约 {{total}}",
-      "browse": "浏览更多作品"
+      "browse": "浏览更多作品",
+      "openOrder": "打开我的订单"
     }
   },
   "app": {
@@ -919,5 +919,25 @@
     "attach": "添加图片",
     "removeAttachment": "移除图片",
     "sendFailed": "发送失败，请检查图片后重试。"
+  },
+  "signIn": {
+    "emailLink": "通过邮件发送登录链接",
+    "sentTitle": "请查看你的邮箱",
+    "sentBody": "我已将登录链接发送到 {{email}}，{{minutes}} 分钟后失效。",
+    "sentBodyNoEmail": "我已将登录链接发送到你委托时填写的邮箱，{{minutes}} 分钟后失效。",
+    "resend": "重新发送链接",
+    "resendIn": "{{time}} 后可重新发送",
+    "wrongEmail": "邮箱不对？",
+    "useAnother": "换一个邮箱",
+    "verifying": "正在登录…",
+    "expiredTitle": "此链接已失效",
+    "expiredBody": "链接只能使用一次，有效期 {{minutes}} 分钟。",
+    "failedTitle": "无法登录",
+    "failedBody": "出了点问题。请给自己发送一个新链接。",
+    "emailLabel": "邮箱",
+    "emailPlaceholder": "you@example.com",
+    "sendNew": "发送新链接",
+    "sendFailed": "链接没有发出，请重试。",
+    "tooMany": "发送的链接太多了，请几分钟后再试。"
   }
 }

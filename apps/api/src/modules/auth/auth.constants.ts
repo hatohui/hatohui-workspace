@@ -10,3 +10,19 @@ export const ROLE_KEYS = {
   admin: 'admin',
 } as const;
 export type RoleKey = (typeof ROLE_KEYS)[keyof typeof ROLE_KEYS];
+
+export const EMAIL_SIGN_IN_TTL_SECONDS = 15 * 60;
+export const EMAIL_SIGN_IN_TOKEN_BYTES = 32;
+export const EMAIL_SIGN_IN_PATH = '/auth/email';
+export const EMAIL_SIGN_IN_DEFAULT_REDIRECT = '/';
+export const EMAIL_SIGN_IN_RATE_LIMIT = {
+  keyPrefix: 'auth:email-link',
+  windowSeconds: 15 * 60,
+  perEmail: 5,
+  perIp: 20,
+} as const;
+export const EMAIL_SIGN_IN_SENDER_CONFIG_TYPES = {
+  senderEmail: 'art.signin.senderemail',
+  senderName: 'art.signin.sendername',
+} as const;
+export const ORDER_PATH_PREFIX = '/queue/';

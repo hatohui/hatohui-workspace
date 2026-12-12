@@ -4,16 +4,25 @@ import {
   Get,
   HttpCode,
   Post,
+  Req,
   Res,
   UseGuards,
 } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
-import type { Response } from 'express';
+import type { Request, Response } from 'express';
 import { AuthGuard } from '@/modules/auth/guards/auth.guard';
 import { AuthService } from '@/modules/auth/services/auth.service';
 import { CurrentUser } from '@/modules/auth/decorators/current-user.decorator';
-import { GoogleLoginDto, UserDto } from '@/modules/auth/dto/auth.dto';
+import {
+  EmailSignInRequestDto,
+  EmailSignInResultDto,
+  EmailSignInVerifyDto,
+  GoogleLoginDto,
+  UserDto,
+} from '@/modules/auth/dto/auth.dto';
 import { SessionService } from '@/modules/auth/services/session.service';
+import { EmailSignInService } from '@/modules/auth/services/email-sign-in.service';
+import { clientIpOf } from '@/common/utils/client-ip';
 import { SESSION_COOKIE_NAME } from '@/modules/auth/auth.constants';
 import type { User } from '@prisma/client';
 
@@ -23,6 +32,7 @@ export class AuthController {
   constructor(
     private readonly authService: AuthService,
     private readonly session: SessionService,
+    private readonly emailSignIn: EmailSignInService,
   ) {}
 
   @Post('google')
@@ -42,6 +52,46 @@ export class AuthController {
       this.session.cookieOptions(),
     );
     return this.authService.toUserDto(user);
+  }
+
+  @Post('email-link')
+  @HttpCode(204)
+  @ApiOperation({
+    operationId: 'requestEmailSignInLink',
+    summary:
+      'Email a one-time sign-in link. Answers the same whether or not the email has an account',
+  })
+  async requestEmailSignInLink(
+    @Body() dto: EmailSignInRequestDto,
+    @Req() request: Request,
+  ): Promise<void> {
+    await this.emailSignIn.request({
+      email: dto.email,
+      accessCode: dto.accessCode,
+      redirectPath: dto.redirectPath,
+      origin: request.headers.origin,
+      ip: clientIpOf(request),
+    });
+  }
+
+  @Post('email-link/verify')
+  @HttpCode(200)
+  @ApiOperation({
+    operationId: 'verifyEmailSignInLink',
+    summary: 'Exchange a one-time sign-in link token for a session',
+  })
+  @ApiOkResponse({ type: EmailSignInResultDto })
+  async verifyEmailSignInLink(
+    @Body() dto: EmailSignInVerifyDto,
+    @Res({ passthrough: true }) response: Response,
+  ): Promise<EmailSignInResultDto> {
+    const { user, redirectPath } = await this.emailSignIn.verify(dto.token);
+    response.cookie(
+      SESSION_COOKIE_NAME,
+      this.session.sign(user.id),
+      this.session.cookieOptions(),
+    );
+    return { user: await this.authService.toUserDto(user), redirectPath };
   }
 
   @Get('me')

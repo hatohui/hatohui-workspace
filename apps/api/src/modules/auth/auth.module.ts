@@ -7,6 +7,7 @@ import { AuthService } from '@/modules/auth/services/auth.service';
 import { OptionalAuthGuard } from '@/modules/auth/guards/optional-auth.guard';
 import { SessionService } from '@/modules/auth/services/session.service';
 import { IdentityClaimService } from '@/modules/auth/services/identity-claim.service';
+import { EmailSignInService } from '@/modules/auth/services/email-sign-in.service';
 
 @Module({
   imports: [UserSettingsModule, BirthdayConfigModule],
@@ -15,6 +16,7 @@ import { IdentityClaimService } from '@/modules/auth/services/identity-claim.ser
     AuthService,
     SessionService,
     IdentityClaimService,
+    EmailSignInService,
     AuthGuard,
     OptionalAuthGuard,
   ],

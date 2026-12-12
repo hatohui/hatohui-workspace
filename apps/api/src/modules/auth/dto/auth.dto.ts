@@ -1,5 +1,12 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, MinLength } from 'class-validator';
+import {
+  IsEmail,
+  IsOptional,
+  IsString,
+  MaxLength,
+  MinLength,
+  ValidateIf,
+} from 'class-validator';
 import { OnboardingStatus } from '@prisma/client';
 
 export { OnboardingStatus };
@@ -92,4 +99,52 @@ export class UserDto {
       'Weeks before a birthday for the weekly reminder; 0 means no weekly reminder. Derived from birthdayReminderLeadDays.',
   })
   birthdayReminderWeeksBefore!: number;
+}
+
+export class EmailSignInRequestDto {
+  @ApiProperty({
+    required: false,
+    example: 'mira@example.com',
+    description: 'Email to send the link to. Give this or accessCode',
+  })
+  @ValidateIf((dto: EmailSignInRequestDto) => !dto.accessCode)
+  @IsEmail()
+  @MaxLength(320)
+  email?: string;
+
+  @ApiProperty({
+    required: false,
+    description:
+      "Private order code; the link goes to that order's email, which is never returned",
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  accessCode?: string;
+
+  @ApiProperty({
+    required: false,
+    description:
+      'Path on the requesting site to open after signing in, e.g. /queue/abc',
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(512)
+  redirectPath?: string;
+}
+
+export class EmailSignInVerifyDto {
+  @ApiProperty({ description: 'Token from the emailed sign-in link' })
+  @IsString()
+  @MinLength(1)
+  @MaxLength(256)
+  token!: string;
+}
+
+export class EmailSignInResultDto {
+  @ApiProperty({ type: () => UserDto })
+  user!: UserDto;
+
+  @ApiProperty({ description: 'Path to open now that the user is signed in' })
+  redirectPath!: string;
 }

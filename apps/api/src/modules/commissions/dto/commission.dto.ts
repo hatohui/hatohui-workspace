@@ -225,6 +225,14 @@ export class CommissionDto {
   updatedAt: string;
 }
 
+export class SubmittedCommissionDto extends CommissionDto {
+  @ApiProperty({
+    description:
+      'Private code that opens this order at /queue/[code]; only returned to the submitter',
+  })
+  accessCode!: string;
+}
+
 export class CommissionPublicDto {
   @ApiProperty({ example: 'clx1234567890' })
   id: string;

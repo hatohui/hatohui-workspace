@@ -12,6 +12,11 @@ const TRAVEL_DEFAULTS: [type: string, value: string][] = [
   ['travel.admin.emails', ''],
 ];
 
+const ART_DEFAULTS: [type: string, value: string][] = [
+  ['art.signin.senderemail', 'noreply@hatohui.com'],
+  ['art.signin.sendername', 'Art - Hatohui'],
+];
+
 const FRIENDS_DEFAULTS: [type: string, value: string][] = [
   ['friends.birthday.reminderdays', '7'],
   ['friends.birthday.dailysendcap', '250'],
@@ -48,6 +53,14 @@ export async function seedSystemParameters(prisma: PrismaClient) {
       where: { type_scope: { type, scope: AppScope.FRIENDS } },
       update: {},
       create: { type, scope: AppScope.FRIENDS, value },
+    });
+  }
+
+  for (const [type, value] of ART_DEFAULTS) {
+    await prisma.systemParameters.upsert({
+      where: { type_scope: { type, scope: AppScope.ART } },
+      update: {},
+      create: { type, scope: AppScope.ART, value },
     });
   }
 

@@ -20,9 +20,12 @@ export function OrderSent({
 
   return (
     <div className="mx-auto max-w-[720px] space-y-8 px-4 py-10 sm:px-6 sm:py-16">
-      <div role="status" className="flex items-start gap-5 sm:gap-7">
+      <div
+        role="status"
+        className="flex flex-col items-start gap-5 sm:flex-row sm:gap-7"
+      >
         {sent.picture && (
-          <div className="relative hidden aspect-[4/5] w-24 shrink-0 overflow-hidden rounded-lg bg-sunken sm:block">
+          <div className="relative aspect-[4/5] w-[72px] shrink-0 overflow-hidden rounded-lg bg-sunken sm:w-24">
             <Image
               src={sent.picture.thumbnailUrl ?? sent.picture.publicUrl}
               alt=""
@@ -39,7 +42,12 @@ export function OrderSent({
           <p className="text-[17px] text-text-2">{t('commission.sent.lead')}</p>
         </div>
       </div>
-      <OrderSentAccountCard email={sent.email} isSignedIn={sent.isSignedIn} />
+      <OrderSentAccountCard
+        email={sent.email}
+        accessCode={sent.accessCode}
+        orderHref={sent.orderHref}
+        isSignedIn={sent.isSignedIn}
+      />
       <OrderSentSteps />
       <div className="flex flex-col gap-3 border-t border-edge pt-6 sm:flex-row sm:items-center sm:justify-between">
         {sent.request && (
