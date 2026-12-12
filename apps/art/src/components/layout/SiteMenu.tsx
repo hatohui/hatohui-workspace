@@ -35,20 +35,24 @@ export function SiteMenu({ className }: { className?: string }) {
                 ? tCommon('auth.loggedInAs', { name: user.name })
                 : t('site.menu.label')
             }
-            className={cn(
-              'flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-edge bg-field shadow-card transition-shadow focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
-              menu.isOpen && 'ring-2 ring-primary',
-            )}
+            className="group -mr-1 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none"
           >
-            {user ? (
-              <Avatar
-                src={user.avatarUrl}
-                alt={user.name}
-                className="size-full bg-tint-coral text-[15px] text-accent-foreground"
-              />
-            ) : (
-              <MoreHorizontal className="size-5" aria-hidden />
-            )}
+            <span
+              className={cn(
+                'flex size-9 items-center justify-center overflow-hidden rounded-full border-2 bg-field transition-[border-color,box-shadow] group-focus-visible:ring-[3px] group-focus-visible:ring-ring/50',
+                menu.isOpen ? 'border-primary' : 'border-control/50',
+              )}
+            >
+              {user ? (
+                <Avatar
+                  src={user.avatarUrl}
+                  alt={user.name}
+                  className="size-full bg-tint-coral text-[13px] text-accent-foreground"
+                />
+              ) : (
+                <MoreHorizontal className="size-[18px]" aria-hidden />
+              )}
+            </span>
           </button>
         </PopoverTrigger>
         <PopoverContent

@@ -17,7 +17,7 @@ export function SiteHeader() {
   const { user, isLoading } = useAuth();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-[color-mix(in_oklab,var(--canvas)_94%,transparent)] backdrop-blur-xl backdrop-saturate-50 supports-[backdrop-filter]:bg-[color-mix(in_oklab,var(--canvas)_88%,transparent)]">
+    <header className="sticky top-0 z-40 border-b border-edge shadow-[0_1px_3px_rgb(31_26_22/0.08)] dark:shadow-[0_1px_3px_rgb(0_0_0/0.4)] bg-[color-mix(in_oklab,var(--canvas)_94%,transparent)] backdrop-blur-xl backdrop-saturate-50 supports-[backdrop-filter]:bg-[color-mix(in_oklab,var(--canvas)_88%,transparent)]">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2 md:gap-4 md:px-6 md:py-3">
         <Link
           href={HOME_ROUTE}

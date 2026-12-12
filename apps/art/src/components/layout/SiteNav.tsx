@@ -9,12 +9,7 @@ export function SiteNav({ className }: { className?: string }) {
   const items = useSiteNav();
 
   return (
-    <nav
-      className={cn(
-        'grid grid-cols-4 gap-1 text-sm md:flex md:items-center',
-        className,
-      )}
-    >
+    <nav className={cn('flex gap-1 text-sm md:items-center', className)}>
       {items.map(
         ({ key, icon: Icon, href, label, isActive, isPending, onNavigate }) => (
           <Link
@@ -24,7 +19,7 @@ export function SiteNav({ className }: { className?: string }) {
             aria-busy={isPending || undefined}
             aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-md px-1 text-xs transition-colors duration-200 md:min-h-9 md:flex-row md:gap-2 md:px-3 md:text-sm',
+              'flex min-h-12 min-w-0 flex-auto flex-col items-center justify-center gap-0.5 rounded-lg px-2.5 text-xs whitespace-nowrap transition-colors duration-200 md:min-h-9 md:flex-none md:flex-row md:gap-2 md:rounded-md md:px-3 md:text-sm',
               'font-medium',
               isActive
                 ? 'bg-primary text-primary-foreground shadow-soft'
