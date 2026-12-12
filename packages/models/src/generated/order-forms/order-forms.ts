@@ -26,8 +26,11 @@ import type {
 
 import type {
   DiscardOrderFormDraftParams,
+  EstimateOrderFormDto,
+  EstimateOrderFormParams,
   MyOrderFormDraftParams,
   OrderFormDto,
+  OrderFormEstimateDto,
   OrderFormSummaryDto,
   PublishOrderFormParams,
   PublishedOrderFormParams,
@@ -176,7 +179,97 @@ export function usePublishedOrderForm<TData = Awaited<ReturnType<typeof publishe
 
 
 
-export type myOrderFormsResponse200 = {
+export type estimateOrderFormResponse200 = {
+  data: OrderFormEstimateDto
+  status: 200
+}
+
+export type estimateOrderFormResponseSuccess = (estimateOrderFormResponse200) & {
+  headers: Headers;
+};
+;
+
+export type estimateOrderFormResponse = (estimateOrderFormResponseSuccess)
+
+export const getEstimateOrderFormUrl = (params: EstimateOrderFormParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/order-forms/estimate?${stringifiedParams}` : `/order-forms/estimate`
+}
+
+/**
+ * @summary Price range of a client's answers to a published form
+ */
+export const estimateOrderForm = async (estimateOrderFormDto: EstimateOrderFormDto,
+    params: EstimateOrderFormParams, options?: RequestInit): Promise<estimateOrderFormResponse> => {
+
+  return customFetch<estimateOrderFormResponse>(getEstimateOrderFormUrl(params),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(estimateOrderFormDto)
+  }
+);}
+
+
+
+
+
+export const getEstimateOrderFormMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof estimateOrderForm>>, TError,{data: EstimateOrderFormDto;params: EstimateOrderFormParams}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof estimateOrderForm>>, TError,{data: EstimateOrderFormDto;params: EstimateOrderFormParams}, TContext> => {
+
+const mutationKey = ['estimateOrderForm'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof estimateOrderForm>>, {data: EstimateOrderFormDto;params: EstimateOrderFormParams}> = (props) => {
+          const {data,params} = props ?? {};
+
+          return  estimateOrderForm(data,params,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type EstimateOrderFormMutationResult = NonNullable<Awaited<ReturnType<typeof estimateOrderForm>>>
+    export type EstimateOrderFormMutationBody = EstimateOrderFormDto
+    export type EstimateOrderFormMutationError = unknown
+
+    /**
+ * @summary Price range of a client's answers to a published form
+ */
+export const useEstimateOrderForm = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof estimateOrderForm>>, TError,{data: EstimateOrderFormDto;params: EstimateOrderFormParams}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof estimateOrderForm>>,
+        TError,
+        {data: EstimateOrderFormDto;params: EstimateOrderFormParams},
+        TContext
+      > => {
+      return useMutation(getEstimateOrderFormMutationOptions(options), queryClient);
+    }
+    export type myOrderFormsResponse200 = {
   data: OrderFormSummaryDto[]
   status: 200
 }

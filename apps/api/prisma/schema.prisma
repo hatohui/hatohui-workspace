@@ -631,7 +631,8 @@ model OrderForm {
   createdAt   DateTime        @default(now())
   updatedAt   DateTime        @updatedAt
 
-  fields OrderFormField[]
+  fields  OrderFormField[]
+  details CommissionDetail[]
 
   @@index([artistId, commissionTypeId, status])
 }
@@ -809,6 +810,13 @@ model CommissionDetail {
   commissionType   CommissionType? @relation(fields: [commissionTypeId], references: [id], onDelete: SetNull)
   optionKey        String?
   addonKeys        String[]        @default([])
+
+  /// The published form the client filled, and their answers with the
+  /// labels and prices as they were then.
+  formId      String?
+  form        OrderForm? @relation(fields: [formId], references: [id], onDelete: SetNull)
+  formVersion Int?
+  answers     Json?
 
   currency      String    @default("USD")
   quote         Int?

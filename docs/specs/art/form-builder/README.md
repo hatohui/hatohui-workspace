@@ -67,6 +67,9 @@ estimate = type base price
          + percent amounts, applied last to the subtotal
 ```
 
+- The live estimate (`POST /order-forms/estimate`) prices a half-filled
+  form; the submit checks every required answer and stores the same estimate.
+- The first date question's answer is the order's deadline.
 - A choice may be "from $X" (a floor) instead of a fixed amount. The estimate
   then shows a range, as add-ons do today.
 - The AI order draft and the artist's quote start from this estimate

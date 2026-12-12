@@ -6562,6 +6562,239 @@
         ]
       }
     },
+    "/order-forms": {
+      "get": {
+        "operationId": "publishedOrderForm",
+        "parameters": [
+          {
+            "name": "artistId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the artist's default form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderFormDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The form clients fill for a commission type, or the artist's default form when the type has none",
+        "tags": [
+          "order-forms"
+        ]
+      }
+    },
+    "/order-forms/estimate": {
+      "post": {
+        "operationId": "estimateOrderForm",
+        "parameters": [
+          {
+            "name": "artistId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstimateOrderFormDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderFormEstimateDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Price range of a client's answers to a published form",
+        "tags": [
+          "order-forms"
+        ]
+      }
+    },
+    "/order-forms/mine": {
+      "get": {
+        "operationId": "myOrderForms",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrderFormSummaryDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Your forms, one row per commission type plus the default form",
+        "tags": [
+          "order-forms"
+        ]
+      }
+    },
+    "/order-forms/mine/draft": {
+      "get": {
+        "operationId": "myOrderFormDraft",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the artist's default form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderFormDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Your working copy of a form, started from the live one",
+        "tags": [
+          "order-forms"
+        ]
+      },
+      "put": {
+        "operationId": "saveOrderFormDraft",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the artist's default form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveOrderFormDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderFormDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Save every question of your working copy, in order",
+        "tags": [
+          "order-forms"
+        ]
+      },
+      "delete": {
+        "operationId": "discardOrderFormDraft",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the artist's default form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Throw away unpublished edits",
+        "tags": [
+          "order-forms"
+        ]
+      }
+    },
+    "/order-forms/mine/publish": {
+      "post": {
+        "operationId": "publishOrderForm",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the artist's default form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderFormDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Show your working copy to clients as the next version",
+        "tags": [
+          "order-forms"
+        ]
+      }
+    },
     "/commission-types": {
       "get": {
         "operationId": "commissionTypes",
@@ -6786,198 +7019,6 @@
         "summary": "Remove a commission type from the platform catalog",
         "tags": [
           "commission-types"
-        ]
-      }
-    },
-    "/order-forms": {
-      "get": {
-        "operationId": "publishedOrderForm",
-        "parameters": [
-          {
-            "name": "artistId",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "commissionTypeId",
-            "required": false,
-            "in": "query",
-            "description": "Leave out for the artist's default form",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderFormDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "The form clients fill for a commission type, or the artist's default form when the type has none",
-        "tags": [
-          "order-forms"
-        ]
-      }
-    },
-    "/order-forms/mine": {
-      "get": {
-        "operationId": "myOrderForms",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/OrderFormSummaryDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "summary": "Your forms, one row per commission type plus the default form",
-        "tags": [
-          "order-forms"
-        ]
-      }
-    },
-    "/order-forms/mine/draft": {
-      "get": {
-        "operationId": "myOrderFormDraft",
-        "parameters": [
-          {
-            "name": "commissionTypeId",
-            "required": false,
-            "in": "query",
-            "description": "Leave out for the artist's default form",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderFormDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Your working copy of a form, started from the live one",
-        "tags": [
-          "order-forms"
-        ]
-      },
-      "put": {
-        "operationId": "saveOrderFormDraft",
-        "parameters": [
-          {
-            "name": "commissionTypeId",
-            "required": false,
-            "in": "query",
-            "description": "Leave out for the artist's default form",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SaveOrderFormDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderFormDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Save every question of your working copy, in order",
-        "tags": [
-          "order-forms"
-        ]
-      },
-      "delete": {
-        "operationId": "discardOrderFormDraft",
-        "parameters": [
-          {
-            "name": "commissionTypeId",
-            "required": false,
-            "in": "query",
-            "description": "Leave out for the artist's default form",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "summary": "Throw away unpublished edits",
-        "tags": [
-          "order-forms"
-        ]
-      }
-    },
-    "/order-forms/mine/publish": {
-      "post": {
-        "operationId": "publishOrderForm",
-        "parameters": [
-          {
-            "name": "commissionTypeId",
-            "required": false,
-            "in": "query",
-            "description": "Leave out for the artist's default form",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderFormDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Show your working copy to clients as the next version",
-        "tags": [
-          "order-forms"
         ]
       }
     },
@@ -14331,6 +14372,34 @@
           "steps"
         ]
       },
+      "OrderFormAnswerDto": {
+        "type": "object",
+        "properties": {
+          "fieldId": {
+            "type": "string"
+          },
+          "choiceIds": {
+            "description": "Chosen choices, or the ticked checkbox",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "text": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number"
+          },
+          "date": {
+            "type": "string",
+            "example": "2027-01-15"
+          }
+        },
+        "required": [
+          "fieldId"
+        ]
+      },
       "SubmitCommissionDto": {
         "type": "object",
         "properties": {
@@ -14359,6 +14428,16 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "formId": {
+            "type": "string",
+            "description": "Published order form the client filled; answers are checked and priced against it"
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderFormAnswerDto"
             }
           },
           "preferredContactMethod": {
@@ -14430,6 +14509,102 @@
         "required": [
           "artistId",
           "idea"
+        ]
+      },
+      "OrderAnswerChoiceDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "priceMode": {
+            "type": "string",
+            "enum": [
+              "FIXED",
+              "STARTING_FROM",
+              "RANGE",
+              "PERCENTAGE"
+            ]
+          },
+          "amount": {
+            "type": "number"
+          },
+          "maxAmount": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "label",
+          "priceMode",
+          "amount",
+          "maxAmount"
+        ]
+      },
+      "OrderAnswerDto": {
+        "type": "object",
+        "properties": {
+          "fieldId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "SHORT_TEXT",
+              "LONG_TEXT",
+              "SINGLE_CHOICE",
+              "MULTI_CHOICE",
+              "CHECKBOX",
+              "NUMBER",
+              "DATE",
+              "IMAGES",
+              "CONTACT",
+              "GALLERY_CONSENT",
+              "TERMS"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderAnswerChoiceDto"
+            }
+          },
+          "text": {
+            "type": "string",
+            "nullable": true
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "unitAmount": {
+            "type": "number",
+            "nullable": true,
+            "description": "Price per unit of a number answer, as it was"
+          },
+          "date": {
+            "type": "string",
+            "nullable": true
+          },
+          "rushAmount": {
+            "type": "number",
+            "nullable": true,
+            "description": "Rush fee added because the date was soon"
+          }
+        },
+        "required": [
+          "fieldId",
+          "kind",
+          "label",
+          "choices",
+          "text",
+          "number",
+          "unitAmount",
+          "date",
+          "rushAmount"
         ]
       },
       "CommissionStepsDto": {
@@ -14583,6 +14758,18 @@
               "type": "string"
             }
           },
+          "formVersion": {
+            "type": "number",
+            "nullable": true,
+            "description": "Version of the order form the client filled"
+          },
+          "answers": {
+            "description": "Answers with the labels and prices the client saw",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderAnswerDto"
+            }
+          },
           "currency": {
             "type": "string",
             "example": "USD"
@@ -14698,6 +14885,8 @@
           "commissionTypeLabel",
           "optionKey",
           "addonKeys",
+          "formVersion",
+          "answers",
           "currency",
           "quote",
           "originalQuote",
@@ -14747,6 +14936,16 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "formId": {
+            "type": "string",
+            "description": "Published order form the client filled; answers are checked and priced against it"
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderFormAnswerDto"
             }
           },
           "preferredContactMethod": {
@@ -14907,6 +15106,18 @@
               "type": "string"
             }
           },
+          "formVersion": {
+            "type": "number",
+            "nullable": true,
+            "description": "Version of the order form the client filled"
+          },
+          "answers": {
+            "description": "Answers with the labels and prices the client saw",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderAnswerDto"
+            }
+          },
           "currency": {
             "type": "string",
             "example": "USD"
@@ -15018,6 +15229,8 @@
           "commissionTypeLabel",
           "optionKey",
           "addonKeys",
+          "formVersion",
+          "answers",
           "currency",
           "quote",
           "originalQuote",
@@ -15812,6 +16025,18 @@
               "type": "string"
             }
           },
+          "formVersion": {
+            "type": "number",
+            "nullable": true,
+            "description": "Version of the order form the client filled"
+          },
+          "answers": {
+            "description": "Answers with the labels and prices the client saw",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderAnswerDto"
+            }
+          },
           "currency": {
             "type": "string",
             "example": "USD"
@@ -15940,6 +16165,8 @@
           "commissionTypeLabel",
           "optionKey",
           "addonKeys",
+          "formVersion",
+          "answers",
           "currency",
           "quote",
           "originalQuote",
@@ -16999,145 +17226,6 @@
           "commissions"
         ]
       },
-      "CommissionTypeDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "key": {
-            "type": "string",
-            "example": "ICON",
-            "description": "Internal slug, derived from label at creation"
-          },
-          "label": {
-            "type": "string",
-            "example": "Icon"
-          },
-          "no": {
-            "type": "number",
-            "description": "Display order, ascending"
-          },
-          "active": {
-            "type": "boolean",
-            "description": "Whether this type exists in the platform catalog at all"
-          },
-          "tagId": {
-            "type": "string",
-            "nullable": true
-          },
-          "tagName": {
-            "type": "string",
-            "nullable": true,
-            "description": "Name of the linked Tag, used for gallery filtering"
-          },
-          "createdAt": {
-            "type": "string"
-          },
-          "updatedAt": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "key",
-          "label",
-          "no",
-          "active",
-          "tagId",
-          "tagName",
-          "createdAt",
-          "updatedAt"
-        ]
-      },
-      "ArtistCommissionTypeDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "nullable": true,
-            "description": "Id of the ArtistCommissionType row, null if never enabled"
-          },
-          "commissionTypeId": {
-            "type": "string"
-          },
-          "key": {
-            "type": "string",
-            "example": "ICON"
-          },
-          "label": {
-            "type": "string",
-            "example": "Icon"
-          },
-          "no": {
-            "type": "number",
-            "description": "Display order, ascending"
-          },
-          "enabled": {
-            "type": "boolean",
-            "description": "Whether the artist has this type turned on"
-          },
-          "optionCount": {
-            "type": "number",
-            "description": "How many options the artist has configured under this type"
-          },
-          "startingPrice": {
-            "type": "number",
-            "nullable": true,
-            "description": "Lowest priced option's price in the artist's currency's smallest unit; null when nothing under this type is priced yet"
-          },
-          "tagName": {
-            "type": "string",
-            "nullable": true,
-            "description": "Gallery tag whose images show as examples for this type on the request form"
-          }
-        },
-        "required": [
-          "id",
-          "commissionTypeId",
-          "key",
-          "label",
-          "no",
-          "enabled",
-          "optionCount",
-          "startingPrice",
-          "tagName"
-        ]
-      },
-      "UpsertArtistCommissionTypeDto": {
-        "type": "object",
-        "properties": {
-          "active": {
-            "type": "boolean"
-          },
-          "no": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "active"
-        ]
-      },
-      "UpsertCommissionTypeDto": {
-        "type": "object",
-        "properties": {
-          "label": {
-            "type": "string",
-            "example": "Icon"
-          },
-          "no": {
-            "type": "number",
-            "default": 0
-          },
-          "active": {
-            "type": "boolean",
-            "default": true
-          }
-        },
-        "required": [
-          "label"
-        ]
-      },
       "OrderFormFieldConfigDto": {
         "type": "object",
         "properties": {
@@ -17335,6 +17423,51 @@
           "fields"
         ]
       },
+      "EstimateOrderFormDto": {
+        "type": "object",
+        "properties": {
+          "formId": {
+            "type": "string"
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderFormAnswerDto"
+            }
+          },
+          "allowGalleryPost": {
+            "type": "boolean",
+            "description": "False when the client keeps the piece out of the gallery"
+          }
+        },
+        "required": [
+          "formId",
+          "answers"
+        ]
+      },
+      "OrderFormEstimateDto": {
+        "type": "object",
+        "properties": {
+          "low": {
+            "type": "number",
+            "description": "In the currency's smallest unit"
+          },
+          "high": {
+            "type": "number",
+            "nullable": true,
+            "description": "Null when a choice is priced \"from\""
+          },
+          "currency": {
+            "type": "string",
+            "example": "USD"
+          }
+        },
+        "required": [
+          "low",
+          "high",
+          "currency"
+        ]
+      },
       "OrderFormSummaryDto": {
         "type": "object",
         "properties": {
@@ -17468,6 +17601,145 @@
         },
         "required": [
           "fields"
+        ]
+      },
+      "CommissionTypeDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "example": "ICON",
+            "description": "Internal slug, derived from label at creation"
+          },
+          "label": {
+            "type": "string",
+            "example": "Icon"
+          },
+          "no": {
+            "type": "number",
+            "description": "Display order, ascending"
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether this type exists in the platform catalog at all"
+          },
+          "tagId": {
+            "type": "string",
+            "nullable": true
+          },
+          "tagName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Name of the linked Tag, used for gallery filtering"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "label",
+          "no",
+          "active",
+          "tagId",
+          "tagName",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "ArtistCommissionTypeDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true,
+            "description": "Id of the ArtistCommissionType row, null if never enabled"
+          },
+          "commissionTypeId": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "example": "ICON"
+          },
+          "label": {
+            "type": "string",
+            "example": "Icon"
+          },
+          "no": {
+            "type": "number",
+            "description": "Display order, ascending"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the artist has this type turned on"
+          },
+          "optionCount": {
+            "type": "number",
+            "description": "How many options the artist has configured under this type"
+          },
+          "startingPrice": {
+            "type": "number",
+            "nullable": true,
+            "description": "Lowest priced option's price in the artist's currency's smallest unit; null when nothing under this type is priced yet"
+          },
+          "tagName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Gallery tag whose images show as examples for this type on the request form"
+          }
+        },
+        "required": [
+          "id",
+          "commissionTypeId",
+          "key",
+          "label",
+          "no",
+          "enabled",
+          "optionCount",
+          "startingPrice",
+          "tagName"
+        ]
+      },
+      "UpsertArtistCommissionTypeDto": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "no": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "active"
+        ]
+      },
+      "UpsertCommissionTypeDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "example": "Icon"
+          },
+          "no": {
+            "type": "number",
+            "default": 0
+          },
+          "active": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "label"
         ]
       },
       "ProjectArtworkDto": {

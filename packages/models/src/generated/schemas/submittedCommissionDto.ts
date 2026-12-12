@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { CommissionStepsDto } from './commissionStepsDto';
+import type { OrderAnswerDto } from './orderAnswerDto';
 import type { PasscodeSource } from './passcodeSource';
 import type { SubmittedCommissionDtoIdea } from './submittedCommissionDtoIdea';
 import type { SubmittedCommissionDtoPaymentStatus } from './submittedCommissionDtoPaymentStatus';
@@ -61,6 +62,13 @@ export interface SubmittedCommissionDto {
   optionKey: string | null;
   /** Keys of selected CommissionAddon rows */
   addonKeys: string[];
+  /**
+     * Version of the order form the client filled
+     * @nullable
+     */
+  formVersion: number | null;
+  /** Answers with the labels and prices the client saw */
+  answers: OrderAnswerDto[];
   currency: string;
   /**
      * Quote, in currency's smallest unit
