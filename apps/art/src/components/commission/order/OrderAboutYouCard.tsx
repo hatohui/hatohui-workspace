@@ -1,0 +1,36 @@
+'use client';
+
+import { useTranslation } from '@hatohui/i18n';
+import type { useCommissionForm } from '@/hooks/useCommissionForm';
+import type { useCommissionContact } from '@/hooks/useCommissionContact';
+import type { CommissionValidation } from '@/hooks/useCommissionValidation';
+import { CommissionIdentityFields } from '../CommissionIdentityFields';
+import { IdentityMatchPrompt } from '../IdentityMatchPrompt';
+import { ContactPointPicker } from '../ContactPointPicker';
+import { OrderCard } from './OrderCard';
+
+export function OrderAboutYouCard({
+  form,
+  contact,
+  validation,
+}: {
+  form: ReturnType<typeof useCommissionForm>;
+  contact: ReturnType<typeof useCommissionContact>;
+  validation: CommissionValidation;
+}) {
+  const { t } = useTranslation('art');
+
+  return (
+    <OrderCard title={t('commission.order.aboutYou')}>
+      <div className="grid items-start gap-4 sm:grid-cols-2">
+        <CommissionIdentityFields form={form} validation={validation} />
+        <div className="col-span-full empty:hidden">
+          <IdentityMatchPrompt form={form} />
+        </div>
+        <div className="col-span-full grid gap-4 empty:hidden sm:grid-cols-2 [&>*:only-child]:col-span-full">
+          <ContactPointPicker contact={contact} validation={validation} />
+        </div>
+      </div>
+    </OrderCard>
+  );
+}

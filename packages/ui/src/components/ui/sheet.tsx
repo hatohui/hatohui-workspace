@@ -10,13 +10,22 @@ function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />;
 }
 
+const SHEET_SIDE_CLASS = {
+  right:
+    'inset-y-0 right-0 h-full w-full border-l sm:max-w-md data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right',
+  bottom:
+    'inset-x-0 bottom-0 max-h-[85vh] w-full rounded-t-2xl border-t data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom',
+};
+
 function SheetContent({
   className,
   children,
   closeLabel,
+  side = 'right',
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   closeLabel: string;
+  side?: keyof typeof SHEET_SIDE_CLASS;
 }) {
   return (
     <SheetPrimitive.Portal>
@@ -27,7 +36,8 @@ function SheetContent({
       <SheetPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          'fixed inset-y-0 right-0 z-50 flex h-full w-full flex-col border-l border-border bg-background shadow-xl outline-hidden duration-300 sm:max-w-md data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right',
+          'fixed z-50 flex flex-col border-border bg-background shadow-xl outline-hidden duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out',
+          SHEET_SIDE_CLASS[side],
           className,
         )}
         {...props}

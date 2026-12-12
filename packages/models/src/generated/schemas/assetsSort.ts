@@ -14,4 +14,5 @@ export const AssetsSort = {
   oldest: 'oldest',
   size: 'size',
   alphabetical: 'alphabetical',
+  reverseAlphabetical: 'reverseAlphabetical',
 } as const;

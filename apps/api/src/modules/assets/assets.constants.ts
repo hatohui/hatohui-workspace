@@ -3,6 +3,7 @@ export const ASSET_SORT_OPTIONS = [
   'oldest',
   'size',
   'alphabetical',
+  'reverseAlphabetical',
 ] as const;
 export type AssetSortOption = (typeof ASSET_SORT_OPTIONS)[number];
 

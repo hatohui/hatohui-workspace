@@ -38,6 +38,7 @@ const SORT_ORDER_BY: Record<
   oldest: { createdAt: 'asc' },
   size: { size: 'desc' },
   alphabetical: { filename: 'asc' },
+  reverseAlphabetical: { filename: 'desc' },
 };
 
 const assetInclude = {

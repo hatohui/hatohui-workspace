@@ -40,7 +40,7 @@ export function GalleryCard({
   return (
     <div
       data-reveal
-      className="group artwork-frame relative h-full overflow-hidden bg-card"
+      className="group artwork-frame relative h-full overflow-hidden rounded-lg bg-sunken"
     >
       {selection ? (
         <>

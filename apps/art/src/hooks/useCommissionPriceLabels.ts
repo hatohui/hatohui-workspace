@@ -96,6 +96,10 @@ export function useCommissionPriceLabels(pricing: Pricing) {
   return {
     money,
     rows,
+    typeName,
+    typePrice: (type: CommissionType) => typePrice(type.id),
+    optionPrice,
+    addonPrice,
     typeLabel: (type: CommissionType) =>
       withPrice(typeName(type), typePrice(type.id)),
     optionLabel: (option: CommissionOptionPricingDto) =>

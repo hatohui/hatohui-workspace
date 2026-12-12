@@ -1,0 +1,54 @@
+'use client';
+
+import { useState, type FormEvent } from 'react';
+import { useCommissionForm } from './useCommissionForm';
+import { useCommissionContact } from './useCommissionContact';
+import { useCommissionValidation } from './useCommissionValidation';
+import { useCommissionSteps } from './useCommissionSteps';
+import { useCommissionPriceLabels } from './useCommissionPriceLabels';
+import { useCommissionExampleGallery } from './useCommissionExampleGallery';
+import { useOrderSummary } from './useOrderSummary';
+
+export function useCommissionOrder(artistId: string) {
+  const form = useCommissionForm(artistId);
+  const contact = useCommissionContact(form);
+  const validation = useCommissionValidation(form, contact);
+  const steps = useCommissionSteps(validation);
+  const labels = useCommissionPriceLabels(form.pricing);
+  const summary = useOrderSummary(form, labels);
+  const examples = useCommissionExampleGallery(
+    artistId,
+    form.pricing,
+    form.state.commissionTypeId,
+  );
+  const [isClearOpen, setIsClearOpen] = useState(false);
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!steps.isLast) {
+      steps.next();
+      return;
+    }
+    if (steps.showFirstError()) return;
+    void form.submit();
+  };
+
+  return {
+    form,
+    contact,
+    validation,
+    steps,
+    labels,
+    summary,
+    examples,
+    hasExamples: !examples.isEmpty,
+    onSubmit,
+    isClearOpen,
+    setIsClearOpen,
+    clear: () => {
+      form.reset();
+      validation.reset();
+      steps.goTo('choices');
+    },
+  };
+}

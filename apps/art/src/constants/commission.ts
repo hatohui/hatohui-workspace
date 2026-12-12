@@ -132,8 +132,6 @@ export const EMPTY_VALUE = '-';
 
 export const COMMISSION_GALLERY_PAGE_SIZE = 12;
 export const COMMISSION_GALLERY_SKELETON_COUNT = 6;
-export const COMMISSION_GALLERY_ROW_HEIGHT_CLASS =
-  '[--gallery-row:120px] md:[--gallery-row:160px] xl:[--gallery-row:200px]';
 
 export const LEADING_AT_PATTERN = /^@/;
 
@@ -154,18 +152,20 @@ export const URL_PROTOCOL_PATTERN = /^[a-z][a-z\d+.-]*:\/\//i;
 
 export const COMMISSION_MIN_DEADLINE_DAYS = 3;
 
-export type PanelTone = 'coral' | 'teal';
+export const ORDER_STEPS = ['choices', 'details', 'review'] as const;
+export type OrderStep = (typeof ORDER_STEPS)[number];
 
-export const PANEL_TONE_CLASSES: Record<
-  PanelTone,
-  { chip: string; rule: string }
+export const ORDER_STEP_FIELDS: Record<
+  OrderStep,
+  readonly CommissionRequiredField[]
 > = {
-  coral: {
-    chip: 'bg-tint-coral text-tint-coral-foreground',
-    rule: 'bg-gradient-to-r from-tint-coral-foreground/70 via-tint-coral-foreground/20 to-transparent',
-  },
-  teal: {
-    chip: 'bg-tint-teal text-tint-teal-foreground',
-    rule: 'bg-gradient-to-r from-tint-teal-foreground/70 via-tint-teal-foreground/20 to-transparent',
-  },
+  choices: ['idea'],
+  details: ['clientName', 'clientEmail', 'contactValue', 'deadline'],
+  review: ['acceptTerms'],
+};
+
+export const ORDER_EXAMPLE_COLUMNS = {
+  minColumnWidth: 160,
+  gap: 12,
+  minColumns: 2,
 };
