@@ -851,7 +851,6 @@
       "google": "Google で続ける",
       "homeTitle": "作品の居場所ができました",
       "homeBody": "いつでも様子を見に来てください。",
-      "openOrders": "自分の注文を開く",
       "comingTitle": "これから",
       "steps": {
         "quote": {
@@ -869,7 +868,8 @@
       },
       "request": "ご依頼内容：{{details}}",
       "about": "約{{total}}",
-      "browse": "ほかの作品を見る"
+      "browse": "ほかの作品を見る",
+      "openOrder": "注文を開く"
     }
   },
   "app": {
@@ -1134,5 +1134,25 @@
     "attach": "画像を添付",
     "removeAttachment": "画像を削除",
     "sendFailed": "送信できませんでした。画像を確認してもう一度お試しください。"
+  },
+  "signIn": {
+    "emailLink": "サインインリンクをメールで受け取る",
+    "sentTitle": "メールを確認してください",
+    "sentBody": "{{email}} にサインインリンクを送りました。{{minutes}}分で期限が切れます。",
+    "sentBodyNoEmail": "ご依頼のメールアドレスにサインインリンクを送りました。{{minutes}}分で期限が切れます。",
+    "resend": "リンクを再送",
+    "resendIn": "{{time}} 後に再送",
+    "wrongEmail": "メールアドレスが違いますか？",
+    "useAnother": "別のアドレスを使う",
+    "verifying": "サインインしています…",
+    "expiredTitle": "このリンクは期限切れです",
+    "expiredBody": "リンクは1回、{{minutes}}分間だけ使えます。",
+    "failedTitle": "サインインできませんでした",
+    "failedBody": "問題が発生しました。新しいリンクを送ってください。",
+    "emailLabel": "メールアドレス",
+    "emailPlaceholder": "you@example.com",
+    "sendNew": "新しいリンクを送る",
+    "sendFailed": "リンクを送れませんでした。もう一度お試しください。",
+    "tooMany": "リンクの送信が多すぎます。数分後にお試しください。"
   }
 }

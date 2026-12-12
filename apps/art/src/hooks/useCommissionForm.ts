@@ -110,6 +110,7 @@ export function useCommissionForm(artistId: string) {
   );
   const [files, setFiles] = useState<File[]>([]);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [orderAccessCode, setOrderAccessCode] = useState<string | null>(null);
   const [isDraftRestored, setIsDraftRestored] = useState(initialDraft !== null);
   const [hasSubmitError, setHasSubmitError] = useState(false);
 
@@ -160,7 +161,7 @@ export function useCommissionForm(artistId: string) {
     setHasSubmitError(false);
 
     try {
-      await submitWithUploads();
+      setOrderAccessCode(await submitWithUploads());
     } catch {
       setHasSubmitError(true);
       return;
@@ -176,7 +177,7 @@ export function useCommissionForm(artistId: string) {
       files.map((file) => uploadImage(file, uploaderName)),
     );
 
-    await submitCommission.mutateAsync({
+    const response = await submitCommission.mutateAsync({
       data: {
         artistId,
         idea: state.idea,
@@ -205,6 +206,7 @@ export function useCommissionForm(artistId: string) {
         allowGalleryPost: pricing.allowGalleryPost,
       },
     });
+    return response.data.accessCode;
   };
 
   const confirmIdentity = (identity: CommissionIdentityDto) =>
@@ -248,6 +250,7 @@ export function useCommissionForm(artistId: string) {
     reset,
     isSubmitting: submitCommission.isPending || isUploading,
     isSubmitted,
+    orderAccessCode,
     signedInIdentity: user
       ? {
           displayName: myIdentity?.displayName ?? user.name,

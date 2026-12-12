@@ -178,3 +178,8 @@ export const ORDER_SENT_STEPS = [
   { key: 'spot', icon: 'card' },
   { key: 'together', icon: 'chat' },
 ] as const;
+
+export const SIGN_IN_LINK_RESEND_SECONDS = 30;
+export const SIGN_IN_LINK_MINUTES = 15;
+export const SIGN_IN_TOO_MANY_STATUS = 429;
+export const SIGN_IN_LINK_EXPIRED_STATUSES = [400, 410];

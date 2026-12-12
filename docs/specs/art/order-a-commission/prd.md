@@ -85,6 +85,28 @@ profile is claimed:
 
 Name or handle matches never claim anything; only a verified email does.
 
+## Signing in by email link
+
+The thank-you screen offers "Email me a sign-in link" beside Google. Opening
+the link proves the email the same way Google does, so the same claim runs.
+
+- `POST /auth/email-link` takes an email, or the order's private `accessCode`
+  (the link then goes to that order's email, which the API never returns). It
+  answers 204 whether or not the email has an account or orders.
+- The link points back to the site that asked (only origins in `CORS_ORIGIN`)
+  at `/auth/email?token=…`. Only the token's SHA-256 is stored.
+- A link works once, for 15 minutes. Requests are limited per email and per IP
+  (`auth.constants.ts`).
+- `POST /auth/email-link/verify` signs the person in, creating an account for
+  that email if none exists, and returns where to go next: the order for an
+  order's link, otherwise the queue.
+- Google sign-in later links to that same account when Google confirms the
+  email.
+- `POST /commissions` returns the new order's `accessCode` to the submitter, so
+  "Open my order" opens that one order.
+- The sender is the system parameters `art.signin.senderemail` and
+  `art.signin.sendername` (scope `ART`).
+
 ## Before the form: is the artist open?
 
 The flow starts with a check the diagram did not have. With no `OPEN`

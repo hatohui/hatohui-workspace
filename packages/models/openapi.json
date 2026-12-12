@@ -33,6 +33,63 @@
         ]
       }
     },
+    "/auth/email-link": {
+      "post": {
+        "operationId": "requestEmailSignInLink",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailSignInRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Email a one-time sign-in link. Answers the same whether or not the email has an account",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/auth/email-link/verify": {
+      "post": {
+        "operationId": "verifyEmailSignInLink",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailSignInVerifyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailSignInResultDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Exchange a one-time sign-in link token for a session",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/auth/me": {
       "get": {
         "operationId": "me",
@@ -4972,7 +5029,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CommissionDto"
+                  "$ref": "#/components/schemas/SubmittedCommissionDto"
                 }
               }
             }
@@ -10059,6 +10116,52 @@
           "birthdayReminderWeeksBefore"
         ]
       },
+      "EmailSignInRequestDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "mira@example.com",
+            "description": "Email to send the link to. Give this or accessCode"
+          },
+          "accessCode": {
+            "type": "string",
+            "description": "Private order code; the link goes to that order's email, which is never returned"
+          },
+          "redirectPath": {
+            "type": "string",
+            "description": "Path on the requesting site to open after signing in, e.g. /queue/abc"
+          }
+        }
+      },
+      "EmailSignInVerifyDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Token from the emailed sign-in link"
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "EmailSignInResultDto": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/UserDto"
+          },
+          "redirectPath": {
+            "type": "string",
+            "description": "Path to open now that the user is signed in"
+          }
+        },
+        "required": [
+          "user",
+          "redirectPath"
+        ]
+      },
       "UpcomingFriendDto": {
         "type": "object",
         "properties": {
@@ -14183,6 +14286,330 @@
         ],
         "description": "Who set the queue passcode; null when none is set"
       },
+      "SubmittedCommissionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "clx1234567890"
+          },
+          "artistId": {
+            "type": "string"
+          },
+          "clientId": {
+            "type": "string"
+          },
+          "commissionOpeningId": {
+            "type": "string",
+            "nullable": true
+          },
+          "groupId": {
+            "type": "string",
+            "nullable": true
+          },
+          "paymentMethodId": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "ACCEPTED",
+              "DECLINED",
+              "NOT_YET_STARTED",
+              "QUEUED",
+              "SKETCH",
+              "CONFIRMED",
+              "ONGOING",
+              "COMPLETED",
+              "CANCELLED"
+            ],
+            "example": "PENDING"
+          },
+          "priority": {
+            "type": "number",
+            "nullable": true,
+            "description": "Custom triage ordering"
+          },
+          "idea": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Tiptap/ProseMirror JSON document"
+          },
+          "deadline": {
+            "type": "string",
+            "example": "2026-09-01T00:00:00.000Z",
+            "nullable": true
+          },
+          "paymentStatus": {
+            "type": "string",
+            "enum": [
+              "NOT_YET",
+              "REQUESTED",
+              "PARTIAL",
+              "FULL"
+            ],
+            "example": "NOT_YET"
+          },
+          "isHiddenInQueue": {
+            "type": "boolean",
+            "description": "Whether this commission is hidden from the public /queue"
+          },
+          "allowGalleryPost": {
+            "type": "boolean",
+            "description": "Whether the finished artwork may be posted in the gallery"
+          },
+          "purgedAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "Set once the retention purge has run"
+          },
+          "commissionTypeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "commissionTypeKey": {
+            "type": "string",
+            "nullable": true,
+            "description": "Also the i18n key: commission.type.<key>"
+          },
+          "commissionTypeLabel": {
+            "type": "string",
+            "nullable": true,
+            "description": "The artist's own name for the type, for keys without a translation"
+          },
+          "optionKey": {
+            "type": "string",
+            "nullable": true,
+            "description": "Key of the selected CommissionOption"
+          },
+          "addonKeys": {
+            "description": "Keys of selected CommissionAddon rows",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "currency": {
+            "type": "string",
+            "example": "USD"
+          },
+          "quote": {
+            "type": "number",
+            "nullable": true,
+            "description": "Quote, in currency's smallest unit"
+          },
+          "originalQuote": {
+            "type": "number",
+            "nullable": true,
+            "description": "Quote snapshotted at accept time, to detect later changes"
+          },
+          "estimateLow": {
+            "type": "number",
+            "nullable": true,
+            "description": "Lower bound of the price calculated at submission"
+          },
+          "estimateHigh": {
+            "type": "number",
+            "nullable": true,
+            "description": "Upper bound of the calculated price; null when open-ended or no estimate"
+          },
+          "quoteSentAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "When a quote was last sent to the client"
+          },
+          "clientName": {
+            "type": "string",
+            "example": "Jane Doe"
+          },
+          "clientEmail": {
+            "type": "string",
+            "example": "jane@example.com"
+          },
+          "preferredContactMethod": {
+            "type": "string",
+            "enum": [
+              "EMAIL",
+              "DISCORD",
+              "TELEGRAM",
+              "TWITTER",
+              "OTHER"
+            ]
+          },
+          "contactHandle": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactPlatform": {
+            "type": "string",
+            "nullable": true,
+            "description": "Contact this commission was placed with: a SocialPlatform name, or 'email'"
+          },
+          "contactValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "referenceAssets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deliveredAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "steps": {
+            "$ref": "#/components/schemas/CommissionStepsDto"
+          },
+          "passcodeSource": {
+            "nullable": true,
+            "description": "Who set the queue passcode; null when none is set",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PasscodeSource"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "example": "2026-07-23T00:00:00.000Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "example": "2026-07-23T00:00:00.000Z"
+          },
+          "accessCode": {
+            "type": "string",
+            "description": "Private code that opens this order at /queue/[code]; only returned to the submitter"
+          }
+        },
+        "required": [
+          "id",
+          "artistId",
+          "clientId",
+          "commissionOpeningId",
+          "groupId",
+          "paymentMethodId",
+          "status",
+          "priority",
+          "idea",
+          "deadline",
+          "paymentStatus",
+          "isHiddenInQueue",
+          "allowGalleryPost",
+          "purgedAt",
+          "commissionTypeId",
+          "commissionTypeKey",
+          "commissionTypeLabel",
+          "optionKey",
+          "addonKeys",
+          "currency",
+          "quote",
+          "originalQuote",
+          "estimateLow",
+          "estimateHigh",
+          "quoteSentAt",
+          "clientName",
+          "clientEmail",
+          "preferredContactMethod",
+          "contactHandle",
+          "contactPlatform",
+          "contactValue",
+          "referenceAssets",
+          "deliveredAt",
+          "steps",
+          "passcodeSource",
+          "createdAt",
+          "updatedAt",
+          "accessCode"
+        ]
+      },
+      "CreatePrivateCommissionDto": {
+        "type": "object",
+        "properties": {
+          "artistId": {
+            "type": "string",
+            "description": "Id of the artist being commissioned"
+          },
+          "idea": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Tiptap/ProseMirror JSON document describing the idea"
+          },
+          "deadline": {
+            "type": "string",
+            "example": "2026-09-01"
+          },
+          "commissionTypeId": {
+            "type": "string",
+            "description": "Id of a CommissionType"
+          },
+          "optionKey": {
+            "type": "string",
+            "description": "Key of a CommissionOption"
+          },
+          "addonKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "preferredContactMethod": {
+            "type": "string",
+            "enum": [
+              "EMAIL",
+              "DISCORD",
+              "TELEGRAM",
+              "TWITTER",
+              "OTHER"
+            ],
+            "default": "EMAIL"
+          },
+          "contactHandle": {
+            "type": "string"
+          },
+          "referenceAssets": {
+            "description": "Object keys returned by POST /images/sign",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "referenceUrls": {
+            "description": "External reference links (e.g. a Pinterest board or Drive folder), stored as-is",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "isPublic": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether this commission (status, type) should show in the public /queue"
+          },
+          "allowGalleryPost": {
+            "type": "boolean",
+            "description": "Whether the finished artwork may be posted in the artist's gallery; defaults to the artist's setting"
+          },
+          "clientName": {
+            "type": "string",
+            "example": "Jane Doe"
+          },
+          "clientEmail": {
+            "type": "string",
+            "example": "jane@example.com"
+          }
+        },
+        "required": [
+          "artistId",
+          "idea",
+          "clientName",
+          "clientEmail"
+        ]
+      },
       "CommissionDto": {
         "type": "object",
         "properties": {
@@ -14417,89 +14844,6 @@
           "passcodeSource",
           "createdAt",
           "updatedAt"
-        ]
-      },
-      "CreatePrivateCommissionDto": {
-        "type": "object",
-        "properties": {
-          "artistId": {
-            "type": "string",
-            "description": "Id of the artist being commissioned"
-          },
-          "idea": {
-            "type": "object",
-            "additionalProperties": true,
-            "description": "Tiptap/ProseMirror JSON document describing the idea"
-          },
-          "deadline": {
-            "type": "string",
-            "example": "2026-09-01"
-          },
-          "commissionTypeId": {
-            "type": "string",
-            "description": "Id of a CommissionType"
-          },
-          "optionKey": {
-            "type": "string",
-            "description": "Key of a CommissionOption"
-          },
-          "addonKeys": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "preferredContactMethod": {
-            "type": "string",
-            "enum": [
-              "EMAIL",
-              "DISCORD",
-              "TELEGRAM",
-              "TWITTER",
-              "OTHER"
-            ],
-            "default": "EMAIL"
-          },
-          "contactHandle": {
-            "type": "string"
-          },
-          "referenceAssets": {
-            "description": "Object keys returned by POST /images/sign",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "referenceUrls": {
-            "description": "External reference links (e.g. a Pinterest board or Drive folder), stored as-is",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "isPublic": {
-            "type": "boolean",
-            "default": false,
-            "description": "Whether this commission (status, type) should show in the public /queue"
-          },
-          "allowGalleryPost": {
-            "type": "boolean",
-            "description": "Whether the finished artwork may be posted in the artist's gallery; defaults to the artist's setting"
-          },
-          "clientName": {
-            "type": "string",
-            "example": "Jane Doe"
-          },
-          "clientEmail": {
-            "type": "string",
-            "example": "jane@example.com"
-          }
-        },
-        "required": [
-          "artistId",
-          "idea",
-          "clientName",
-          "clientEmail"
         ]
       },
       "QueueStage": {

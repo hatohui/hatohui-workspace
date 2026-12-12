@@ -40,7 +40,7 @@ model UserRole {
 /// Login identity only — never displayed. See docs/specs/friends/profile-model.
 model User {
   id               String           @id @default(cuid())
-  googleId         String           @unique
+  googleId         String?          @unique
   email            String           @unique
   name             String
   avatarUrl        String?
@@ -104,6 +104,20 @@ enum AppScope {
   FRIENDS
   WWW
   TRAVEL
+}
+
+/// One-time sign-in link sent to an email. Only the SHA-256 of the token is
+/// stored; a link works once and expires.
+model EmailSignInToken {
+  id           String    @id @default(cuid())
+  email        String
+  tokenHash    String    @unique
+  redirectPath String?
+  expiresAt    DateTime
+  usedAt       DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([email])
 }
 
 model SystemParameters {

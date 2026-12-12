@@ -25,6 +25,9 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  EmailSignInRequestDto,
+  EmailSignInResultDto,
+  EmailSignInVerifyDto,
   GoogleLoginDto,
   UserDto
 } from '../schemas';
@@ -132,6 +135,170 @@ export const useLoginWithGoogle = <TError = unknown,
         TContext
       > => {
       return useMutation(getLoginWithGoogleMutationOptions(options), queryClient);
+    }
+    export type requestEmailSignInLinkResponse204 = {
+  data: void
+  status: 204
+}
+
+export type requestEmailSignInLinkResponseSuccess = (requestEmailSignInLinkResponse204) & {
+  headers: Headers;
+};
+;
+
+export type requestEmailSignInLinkResponse = (requestEmailSignInLinkResponseSuccess)
+
+export const getRequestEmailSignInLinkUrl = () => {
+
+
+
+
+  return `/auth/email-link`
+}
+
+/**
+ * @summary Email a one-time sign-in link. Answers the same whether or not the email has an account
+ */
+export const requestEmailSignInLink = async (emailSignInRequestDto: EmailSignInRequestDto, options?: RequestInit): Promise<requestEmailSignInLinkResponse> => {
+
+  return customFetch<requestEmailSignInLinkResponse>(getRequestEmailSignInLinkUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(emailSignInRequestDto)
+  }
+);}
+
+
+
+
+
+export const getRequestEmailSignInLinkMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestEmailSignInLink>>, TError,{data: EmailSignInRequestDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof requestEmailSignInLink>>, TError,{data: EmailSignInRequestDto}, TContext> => {
+
+const mutationKey = ['requestEmailSignInLink'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof requestEmailSignInLink>>, {data: EmailSignInRequestDto}> = (props) => {
+          const {data} = props ?? {};
+
+          return  requestEmailSignInLink(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RequestEmailSignInLinkMutationResult = NonNullable<Awaited<ReturnType<typeof requestEmailSignInLink>>>
+    export type RequestEmailSignInLinkMutationBody = EmailSignInRequestDto
+    export type RequestEmailSignInLinkMutationError = unknown
+
+    /**
+ * @summary Email a one-time sign-in link. Answers the same whether or not the email has an account
+ */
+export const useRequestEmailSignInLink = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestEmailSignInLink>>, TError,{data: EmailSignInRequestDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof requestEmailSignInLink>>,
+        TError,
+        {data: EmailSignInRequestDto},
+        TContext
+      > => {
+      return useMutation(getRequestEmailSignInLinkMutationOptions(options), queryClient);
+    }
+    export type verifyEmailSignInLinkResponse200 = {
+  data: EmailSignInResultDto
+  status: 200
+}
+
+export type verifyEmailSignInLinkResponseSuccess = (verifyEmailSignInLinkResponse200) & {
+  headers: Headers;
+};
+;
+
+export type verifyEmailSignInLinkResponse = (verifyEmailSignInLinkResponseSuccess)
+
+export const getVerifyEmailSignInLinkUrl = () => {
+
+
+
+
+  return `/auth/email-link/verify`
+}
+
+/**
+ * @summary Exchange a one-time sign-in link token for a session
+ */
+export const verifyEmailSignInLink = async (emailSignInVerifyDto: EmailSignInVerifyDto, options?: RequestInit): Promise<verifyEmailSignInLinkResponse> => {
+
+  return customFetch<verifyEmailSignInLinkResponse>(getVerifyEmailSignInLinkUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(emailSignInVerifyDto)
+  }
+);}
+
+
+
+
+
+export const getVerifyEmailSignInLinkMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyEmailSignInLink>>, TError,{data: EmailSignInVerifyDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof verifyEmailSignInLink>>, TError,{data: EmailSignInVerifyDto}, TContext> => {
+
+const mutationKey = ['verifyEmailSignInLink'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof verifyEmailSignInLink>>, {data: EmailSignInVerifyDto}> = (props) => {
+          const {data} = props ?? {};
+
+          return  verifyEmailSignInLink(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type VerifyEmailSignInLinkMutationResult = NonNullable<Awaited<ReturnType<typeof verifyEmailSignInLink>>>
+    export type VerifyEmailSignInLinkMutationBody = EmailSignInVerifyDto
+    export type VerifyEmailSignInLinkMutationError = unknown
+
+    /**
+ * @summary Exchange a one-time sign-in link token for a session
+ */
+export const useVerifyEmailSignInLink = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyEmailSignInLink>>, TError,{data: EmailSignInVerifyDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof verifyEmailSignInLink>>,
+        TError,
+        {data: EmailSignInVerifyDto},
+        TContext
+      > => {
+      return useMutation(getVerifyEmailSignInLinkMutationOptions(options), queryClient);
     }
     export type meResponse200 = {
   data: UserDto

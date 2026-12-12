@@ -852,7 +852,6 @@
       "google": "Tiếp tục với Google",
       "homeTitle": "Tác phẩm của bạn đã có chỗ",
       "homeBody": "Ghé xem bất cứ lúc nào.",
-      "openOrders": "Mở đơn của tôi",
       "comingTitle": "Tiếp theo",
       "steps": {
         "quote": {
@@ -870,7 +869,8 @@
       },
       "request": "Yêu cầu của bạn: {{details}}",
       "about": "khoảng {{total}}",
-      "browse": "Xem thêm tranh"
+      "browse": "Xem thêm tranh",
+      "openOrder": "Mở đơn của tôi"
     }
   },
   "app": {
@@ -1135,5 +1135,25 @@
     "attach": "Đính kèm ảnh",
     "removeAttachment": "Xóa ảnh",
     "sendFailed": "Không gửi được. Hãy kiểm tra ảnh và thử lại."
+  },
+  "signIn": {
+    "emailLink": "Gửi link đăng nhập qua email",
+    "sentTitle": "Kiểm tra email của bạn",
+    "sentBody": "Mình đã gửi link đăng nhập tới {{email}}. Link hết hạn sau {{minutes}} phút.",
+    "sentBodyNoEmail": "Mình đã gửi link đăng nhập tới email trong yêu cầu của bạn. Link hết hạn sau {{minutes}} phút.",
+    "resend": "Gửi lại link",
+    "resendIn": "Gửi lại sau {{time}}",
+    "wrongEmail": "Sai email?",
+    "useAnother": "Dùng email khác",
+    "verifying": "Đang đăng nhập…",
+    "expiredTitle": "Link này đã hết hạn",
+    "expiredBody": "Mỗi link dùng được một lần, trong {{minutes}} phút.",
+    "failedTitle": "Không đăng nhập được",
+    "failedBody": "Đã có lỗi. Hãy gửi cho mình một link mới.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "sendNew": "Gửi link mới",
+    "sendFailed": "Không gửi được link. Hãy thử lại.",
+    "tooMany": "Bạn đã gửi nhiều link quá. Hãy thử lại sau vài phút."
   }
 }

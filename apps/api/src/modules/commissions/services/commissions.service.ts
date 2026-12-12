@@ -28,6 +28,7 @@ import { PaginatedCommissionsDto } from '@/modules/commissions/dto/commission-qu
 import {
   AddReferenceAssetsDto,
   CommissionDto,
+  SubmittedCommissionDto,
   CommissionPublicDto,
   CreatePrivateCommissionDto,
   DeliverCommissionDto,
@@ -114,7 +115,7 @@ export class CommissionsService {
   async submit(
     dto: SubmitCommissionDto,
     submitter: User | null,
-  ): Promise<CommissionDto> {
+  ): Promise<SubmittedCommissionDto> {
     assertDeadlineFarEnough(dto.deadline);
     const allowGalleryPost = await this.galleryPostFor(
       dto.artistId,
@@ -169,7 +170,10 @@ export class CommissionsService {
 
     await this.notifyCommissionReceived(commission);
 
-    return toCommissionDto(commission);
+    return {
+      ...toCommissionDto(commission),
+      accessCode: commission.accessCode,
+    };
   }
 
   async createPrivate(

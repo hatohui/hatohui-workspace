@@ -42,6 +42,7 @@ import type {
   SendConfirmationEmailDto,
   SendQuoteDto,
   SubmitCommissionDto,
+  SubmittedCommissionDto,
   UpdateClientPreferencesDto,
   UpdateCommissionPriorityDto,
   UpdateCommissionQuoteDto,
@@ -74,7 +75,7 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
 };
 
 export type submitCommissionResponse200 = {
-  data: CommissionDto
+  data: SubmittedCommissionDto
   status: 200
 }
 

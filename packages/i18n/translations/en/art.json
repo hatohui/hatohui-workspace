@@ -869,7 +869,6 @@
       "google": "Continue with Google",
       "homeTitle": "Your piece has a home",
       "homeBody": "Check in on it anytime.",
-      "openOrders": "Open my orders",
       "comingTitle": "What's coming",
       "steps": {
         "quote": {
@@ -887,7 +886,8 @@
       },
       "request": "Your request: {{details}}",
       "about": "about {{total}}",
-      "browse": "Browse more art"
+      "browse": "Browse more art",
+      "openOrder": "Open my order"
     }
   },
   "app": {
@@ -1155,5 +1155,25 @@
     "attach": "Attach images",
     "removeAttachment": "Remove image",
     "sendFailed": "Couldn't send. Check the images and try again."
+  },
+  "signIn": {
+    "emailLink": "Email me a sign-in link",
+    "sentTitle": "Check your email",
+    "sentBody": "I sent a sign-in link to {{email}}. It expires in {{minutes}} minutes.",
+    "sentBodyNoEmail": "I sent a sign-in link to the email on your request. It expires in {{minutes}} minutes.",
+    "resend": "Resend link",
+    "resendIn": "Resend in {{time}}",
+    "wrongEmail": "Wrong email?",
+    "useAnother": "Use another",
+    "verifying": "Signing you in…",
+    "expiredTitle": "This link has expired",
+    "expiredBody": "Links work once, for {{minutes}} minutes.",
+    "failedTitle": "I couldn't sign you in",
+    "failedBody": "Something went wrong. Send yourself a new link.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "sendNew": "Send a new link",
+    "sendFailed": "The link didn't send. Try again.",
+    "tooMany": "That's a lot of links. Try again in a few minutes."
   }
 }

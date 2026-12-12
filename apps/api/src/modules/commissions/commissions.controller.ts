@@ -36,6 +36,7 @@ import {
   SendConfirmationEmailDto,
   SendQuoteDto,
   SubmitCommissionDto,
+  SubmittedCommissionDto,
   UpdateCommissionPriorityDto,
   UpdateCommissionQuoteDto,
   UpdateCommissionStatusDto,
@@ -67,11 +68,11 @@ export class CommissionsController {
     operationId: 'submitCommission',
     summary: 'Submit a new commission request to an artist',
   })
-  @ApiOkResponse({ type: CommissionDto })
+  @ApiOkResponse({ type: SubmittedCommissionDto })
   submit(
     @Body() dto: SubmitCommissionDto,
     @OptionalCurrentUser() submitter: User | null,
-  ): Promise<CommissionDto> {
+  ): Promise<SubmittedCommissionDto> {
     return this.commissionsService.submit(dto, submitter);
   }
 
