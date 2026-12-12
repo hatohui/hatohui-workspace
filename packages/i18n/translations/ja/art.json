@@ -849,7 +849,32 @@
       "draftRestored": "前回の未送信の下書きを残しています。",
       "keep": "残す",
       "seeAll_other": "すべて見る（{{count}}）",
-      "quoted": "「{{text}}」"
+      "quoted": "「{{text}}」",
+      "limits": {
+        "between": "{{min}}〜{{max}}",
+        "atLeast": "{{min}}以上",
+        "atMost": "{{max}}まで",
+        "each": "1つにつき{{price}}",
+        "characters_one": "{{count}}文字まで",
+        "characters_other": "{{count}}文字まで",
+        "images_one": "画像{{count}}枚まで",
+        "images_other": "画像{{count}}枚まで"
+      },
+      "errors": {
+        "pick": "1つ選んでください。",
+        "tick": "続けるにはチェックを入れてください。",
+        "between": "{{min}}〜{{max}}の数を選んでください。",
+        "atLeast": "{{min}}以上を選んでください。",
+        "atMost": "{{max}}以下を選んでください。"
+      },
+      "referencesLimits": "任意 · 画像{{images}}枚・リンク{{links}}件まで",
+      "yes": "はい",
+      "pickOne": "選んでください",
+      "less": "減らす：{{label}}",
+      "more": "増やす：{{label}}",
+      "times": "{{label}} × {{count}}",
+      "formLoadError": "このタイプの質問を読み込めませんでした。",
+      "answers": "回答"
     },
     "sent": {
       "title": "{{name}}さん、ありがとうございます！",

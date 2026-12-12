@@ -8,12 +8,14 @@ import type { OrderChoiceSection as Section } from '@/hooks/useOrderChoiceSectio
 export function OrderChoiceSection({
   section,
   isOpen,
+  hasError = false,
   onToggle,
   role,
   children,
 }: {
   section: Section;
   isOpen: boolean;
+  hasError?: boolean;
   onToggle: () => void;
   role: 'radiogroup' | 'group';
   children: ReactNode;
@@ -36,7 +38,12 @@ export function OrderChoiceSection({
             {section.title}
           </span>
           {!isOpen && section.summary && (
-            <span className="nums min-w-0 truncate text-[15px] text-text-2">
+            <span
+              className={cn(
+                'nums min-w-0 truncate text-[15px]',
+                hasError ? 'text-destructive' : 'text-text-2',
+              )}
+            >
               {section.summary}
             </span>
           )}
@@ -54,7 +61,7 @@ export function OrderChoiceSection({
           id={panelId}
           role={role}
           aria-labelledby={headerId}
-          className="grid grid-cols-2 gap-3 pb-6"
+          className="space-y-3 pb-6"
         >
           {children}
         </div>

@@ -5,6 +5,7 @@ import { cn } from '@hatohui/ui';
 import type { useCommissionForm } from '@/hooks/useCommissionForm';
 import type { useCommissionContact } from '@/hooks/useCommissionContact';
 import type { CommissionValidation } from '@/hooks/useCommissionValidation';
+import { useOrderFieldLabel } from '@/hooks/useOrderFieldText';
 import { CommissionIdentityFields } from '../CommissionIdentityFields';
 import { IdentityMatchPrompt } from '../IdentityMatchPrompt';
 import { ContactPointPicker } from '../ContactPointPicker';
@@ -22,9 +23,12 @@ export function OrderAboutYouCard({
   wide?: boolean;
 }) {
   const { t } = useTranslation('art');
+  const fieldLabel = useOrderFieldLabel();
 
   return (
-    <OrderCard title={t('commission.order.aboutYou')}>
+    <OrderCard
+      title={fieldLabel(form.layout.contact, t('commission.order.aboutYou'))}
+    >
       <div
         className={cn(
           'grid items-start gap-4',

@@ -3,6 +3,7 @@
 import { useTranslation } from '@hatohui/i18n';
 import type { useCommissionForm } from './useCommissionForm';
 import type { useCommissionPriceLabels } from './useCommissionPriceLabels';
+import { useOrderFieldText } from './useOrderFieldText';
 
 type Form = ReturnType<typeof useCommissionForm>;
 type Labels = ReturnType<typeof useCommissionPriceLabels>;
@@ -15,49 +16,66 @@ export interface OrderSummaryLine {
 
 export function useOrderSummary(form: Form, labels: Labels) {
   const { t } = useTranslation('art');
-  const { pricing, state } = form;
+  const text = useOrderFieldText(labels);
+  const { pricing, state, layout } = form;
   const type = pricing.types.find((row) => row.id === state.commissionTypeId);
-  const option = pricing.selectedOption;
+  const typeName = type ? labels.typeName(type) : null;
 
-  const lines: OrderSummaryLine[] = [
-    ...(option
-      ? [
-          {
-            key: 'option',
-            label:
-              pricing.optionsForType.length > 1 || !type
-                ? option.label
-                : labels.typeName(type),
-            price: labels.optionPrice(option),
-          },
-        ]
-      : []),
-    ...pricing.addons
-      .filter((addon) => state.addonKeys.includes(addon.key))
-      .map((addon) => ({
-        key: `addon-${addon.key}`,
-        label: addon.label,
-        price: labels.addonPrice(addon),
-      })),
-    ...(pricing.isRush && pricing.rushFee
-      ? [
-          {
-            key: 'rush',
-            label: t('commission.order.rushFee'),
-            price: labels.money(pricing.rushFee.feeAmount),
-          },
-        ]
-      : []),
-    ...(pricing.isPrivateFee && pricing.privateFee !== null
-      ? [
-          {
-            key: 'private',
-            label: t('commission.order.privateFee'),
-            price: labels.money(pricing.privateFee),
-          },
-        ]
-      : []),
-  ];
+  const lines: OrderSummaryLine[] = [];
+  for (const field of layout.form?.fields ?? []) {
+    const isAuto = layout.autoAnswered.includes(field);
+    if (!isAuto && !layout.priced.includes(field)) continue;
+    const answer = state.answers[field.id];
+    if (field.kind === 'NUMBER') {
+      const { unitAmount } = field.config;
+      if (unitAmount && answer?.number) {
+        lines.push({
+          key: field.id,
+          label: t('commission.order.times', {
+            label: text.label(field),
+            count: answer.number,
+          }),
+          price: labels.money(unitAmount * answer.number),
+        });
+      }
+      continue;
+    }
+    const chosen = isAuto
+      ? field.choices
+      : field.choices.filter((choice) =>
+          answer?.choiceIds?.includes(choice.id),
+        );
+    for (const choice of chosen) {
+      const price = labels.choicePrice(choice);
+      if (!price) continue;
+      lines.push({
+        key: `${field.id}-${choice.id}`,
+        label: isAuto && typeName ? typeName : choice.label,
+        price,
+      });
+    }
+  }
+  if (pricing.isRush && pricing.rush) {
+    lines.push({
+      key: 'rush',
+      label: t('commission.order.rushFee'),
+      price: labels.money(pricing.rush.amount),
+    });
+  }
+  if (pricing.isPrivateFee && pricing.privateFee !== null) {
+    lines.push({
+      key: 'private',
+      label: t('commission.order.privateFee'),
+      price: labels.money(pricing.privateFee),
+    });
+  }
+
+  const firstSingle = layout.priced.find(
+    (field) => field.kind === 'SINGLE_CHOICE',
+  );
+  const subtitle = firstSingle
+    ? text.answer(firstSingle, state.answers[firstSingle.id])
+    : null;
 
   const total =
     pricing.estimate === null
@@ -74,8 +92,8 @@ export function useOrderSummary(form: Form, labels: Labels) {
           : labels.money(pricing.estimate);
 
   return {
-    title: type ? labels.typeName(type) : null,
-    subtitle: option && pricing.optionsForType.length > 1 ? option.label : null,
+    title: typeName,
+    subtitle,
     lines,
     total,
     totalLabel:
