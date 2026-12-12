@@ -85,12 +85,54 @@ export class OrderFormsService {
     artistId: string,
     commissionTypeId: string | null,
   ): Promise<OrderFormDto> {
+    await this.ensureMigrated(artistId);
     const own = commissionTypeId
       ? await this.latestPublished(this.db, artistId, commissionTypeId)
       : null;
     const form = own ?? (await this.latestPublished(this.db, artistId, null));
     if (!form) throw new NotFoundException('This artist has no order form');
     return toOrderFormDto(form);
+  }
+
+  /**
+   * Before an artist's first form exists, publishes today's fixed form as
+   * version 1: one form per type they price, plus the default form. Their
+   * options, add-ons, rush fee and private fee move into those forms.
+   */
+  async ensureMigrated(artistId: string): Promise<void> {
+    const existing = await this.db.orderForm.count({ where: { artistId } });
+    if (existing > 0) return;
+    const artist = await this.db.user.findUnique({
+      where: { id: artistId },
+      select: { id: true },
+    });
+    if (!artist) throw new NotFoundException('Artist not found');
+
+    const pricing = await this.pricing.getActive(artistId);
+    const scopes = [
+      null,
+      ...new Set(pricing.options.map((option) => option.commissionTypeId)),
+    ];
+    await this.db.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${artistId}))`;
+      if ((await tx.orderForm.count({ where: { artistId } })) > 0) return;
+      for (const commissionTypeId of scopes) {
+        await tx.orderForm.create({
+          data: {
+            artistId,
+            commissionTypeId,
+            status: OrderFormStatus.PUBLISHED,
+            version: 1,
+            publishedAt: new Date(),
+            fields: {
+              create: fieldCreates(
+                buildDefaultOrderForm(pricing, commissionTypeId),
+              ),
+            },
+          },
+        });
+      }
+    });
   }
 
   async estimate(
@@ -154,6 +196,7 @@ export class OrderFormsService {
   }
 
   async listMine(artistId: string): Promise<OrderFormSummaryDto[]> {
+    await this.ensureMigrated(artistId);
     const forms = await this.db.orderForm.findMany({
       where: { artistId },
       include: FORM_INCLUDE,
@@ -184,6 +227,7 @@ export class OrderFormsService {
     commissionTypeId: string | null,
   ): Promise<OrderFormDto> {
     await this.assertType(commissionTypeId);
+    await this.ensureMigrated(artistId);
     return toOrderFormDto(
       await this.db.$transaction((tx) =>
         this.ensureDraft(tx, artistId, commissionTypeId),
@@ -197,6 +241,7 @@ export class OrderFormsService {
     fields: SaveOrderFormFieldDto[],
   ): Promise<OrderFormDto> {
     await this.assertType(commissionTypeId);
+    await this.ensureMigrated(artistId);
     const checked = validateOrderForm(fields);
     if ('problem' in checked) throw new BadRequestException(checked.problem);
 
@@ -218,6 +263,7 @@ export class OrderFormsService {
     commissionTypeId: string | null,
   ): Promise<OrderFormDto> {
     await this.assertType(commissionTypeId);
+    await this.ensureMigrated(artistId);
     const published = await this.db.$transaction(async (tx) => {
       const draft = await this.ensureDraft(tx, artistId, commissionTypeId);
       const latest = await this.latestPublished(tx, artistId, commissionTypeId);
