@@ -18,7 +18,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-[color-mix(in_oklab,var(--canvas)_94%,transparent)] backdrop-blur-xl backdrop-saturate-50 supports-[backdrop-filter]:bg-[color-mix(in_oklab,var(--canvas)_88%,transparent)]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-2 py-2 sm:px-4 md:gap-4 md:px-6 md:py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2 md:gap-4 md:px-6 md:py-3">
         <Link
           href={HOME_ROUTE}
           className="hidden min-h-10 items-center gap-2 font-serif text-lg md:flex"
