@@ -87,6 +87,7 @@ function contactHandleOf(state: CommissionFormState): string {
 }
 
 function loadDraft(): CommissionFormState | null {
+  if (typeof window === 'undefined') return null;
   try {
     const raw = window.localStorage.getItem(DRAFT_STORAGE_KEY);
     if (!raw) return null;
@@ -103,20 +104,14 @@ function loadDraft(): CommissionFormState | null {
 }
 
 export function useCommissionForm(artistId: string) {
-  const [state, setState] = useState<CommissionFormState>(INITIAL_STATE);
+  const [initialDraft] = useState(loadDraft);
+  const [state, setState] = useState<CommissionFormState>(
+    initialDraft ?? INITIAL_STATE,
+  );
   const [files, setFiles] = useState<File[]>([]);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isDraftRestored, setIsDraftRestored] = useState(false);
+  const [isDraftRestored, setIsDraftRestored] = useState(initialDraft !== null);
   const [hasSubmitError, setHasSubmitError] = useState(false);
-
-  useEffect(() => {
-    const draft = loadDraft();
-    if (draft) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setState(draft);
-      setIsDraftRestored(true);
-    }
-  }, []);
 
   useEffect(() => {
     if (isSubmitted) return;

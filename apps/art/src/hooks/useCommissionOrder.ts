@@ -41,7 +41,7 @@ export function useCommissionOrder(artistId: string) {
     labels,
     summary,
     examples,
-    hasExamples: !examples.isEmpty,
+    hasExamples: examples.hasPlace,
     onSubmit,
     isClearOpen,
     setIsClearOpen,

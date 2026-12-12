@@ -1,9 +1,10 @@
 'use client';
 
-import { useTranslation } from '@hatohui/i18n';
 import { useArtistCommissionOpening } from '@/hooks/useArtistCommissionOpening';
 import { CommissionForm } from './CommissionForm';
 import { CommissionClosedNotice } from './CommissionClosedNotice';
+import { OrderHero } from './order/OrderHero';
+import { OrderFormSkeleton } from './order/OrderFormSkeleton';
 
 export function CommissionIntake({
   artistId,
@@ -12,14 +13,16 @@ export function CommissionIntake({
   artistId: string;
   artistName: string;
 }) {
-  const { t } = useTranslation('art');
   const { opening, isOpen, isLoading } = useArtistCommissionOpening(artistId);
 
   if (isLoading) {
     return (
-      <p role="status" className="mx-auto max-w-xl px-4 py-10 text-text-2">
-        {t('common:loading')}
-      </p>
+      <>
+        <OrderHero opening={undefined} isLoading />
+        <div className="mx-auto max-w-[640px] px-4 pt-6 pb-6 sm:px-10 sm:pt-8">
+          <OrderFormSkeleton />
+        </div>
+      </>
     );
   }
 

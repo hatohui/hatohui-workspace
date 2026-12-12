@@ -1,13 +1,16 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { ArrowUp } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
 import { Button, cn } from '@hatohui/ui';
 import { useBackToTop } from '@/hooks/useBackToTop';
+import { COMMISSION_ROUTE } from '@/constants/navigation';
 
 export function BackToTopButton() {
   const { t } = useTranslation('art');
   const { isVisible, scrollToTop } = useBackToTop();
+  const hasPhoneActionBar = usePathname() === COMMISSION_ROUTE;
 
   return (
     <Button
@@ -23,6 +26,7 @@ export function BackToTopButton() {
         isVisible
           ? 'translate-y-0 opacity-100'
           : 'pointer-events-none translate-y-2 opacity-0',
+        hasPhoneActionBar && 'max-lg:hidden',
       )}
     >
       <ArrowUp />

@@ -4,7 +4,6 @@ import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import type { AssetDto } from '@hatohui/models';
 import { cn } from '@hatohui/ui';
-import { AssetHoverDetails } from '@/components/shared/AssetHoverDetails';
 
 export function OrderExampleTile({
   asset,
@@ -37,7 +36,6 @@ export function OrderExampleTile({
         sizes={sizes}
         className="object-cover transition-transform duration-500 group-hover:scale-105"
       />
-      <AssetHoverDetails asset={asset} />
     </button>
   );
 }
