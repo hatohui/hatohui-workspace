@@ -10,27 +10,39 @@ html body[data-scroll-locked] {
 }
 
 :root {
-  --canvas: #e9e3d7;
-  --foreground: #211f1d;
-  --card-foreground: #211f1d;
-  --popover-foreground: #211f1d;
-  --secondary-foreground: #211f1d;
+  --canvas: #e8ddc9;
+  --foreground: #1f1a16;
+  --card-foreground: #1f1a16;
+  --popover-foreground: #1f1a16;
+  --secondary-foreground: #1f1a16;
+  --primary: #b4502f;
+  --primary-foreground: #faf5ec;
+  --ring: #b4502f;
+  --surface: #faf5ec;
+  --sunken: #efe6d6;
+  --field: #fffdf8;
+  --control: #93805f;
+  --edge: #d6c5a8;
+  --text-2: #4a4038;
+  --night: #2b221d;
+  --night-foreground: #faf5ec;
+  --night-muted: #c9b9a3;
   --secondary: #ebe5da;
   --muted: #ebe5da;
   --muted-foreground: #625f59;
   --border: #ddd5ca;
   --input: #d6cdc0;
   --accent: #faf7f1;
-  --accent-foreground: #9a4a31;
-  --destructive: #bf5252;
+  --accent-foreground: #9c4426;
+  --destructive: #a63d2f;
   --artwork-edge: rgb(20 20 19 / 0.12);
   --artwork-edge-hover: rgb(20 20 19 / 0.18);
   --artwork-shadow:
     0 1px 2px rgb(20 20 19 / 0.1), 0 6px 16px -8px rgb(20 20 19 / 0.2);
   --artwork-shadow-hover:
     0 2px 4px rgb(20 20 19 / 0.12), 0 12px 24px -10px rgb(20 20 19 / 0.28);
-  --tint-coral: #f4ddd2;
-  --tint-coral-foreground: #a4553a;
+  --tint-coral: #f6ded2;
+  --tint-coral-foreground: #9c4426;
   --tint-teal: #d7e8e4;
   --tint-teal-foreground: #3f7570;
 }
@@ -53,6 +65,18 @@ html body[data-scroll-locked] {
   --accent-foreground: #ebc0ad;
   --destructive: #c05555;
   --canvas: #1b1a17;
+  --primary: #cc785c;
+  --primary-foreground: #1b1a17;
+  --ring: #cc785c;
+  --surface: #2d2a26;
+  --sunken: #24221f;
+  --field: #1f1d1a;
+  --control: #6f665a;
+  --edge: #3d3a35;
+  --text-2: #c4bfb6;
+  --night: #141311;
+  --night-foreground: #ebe8df;
+  --night-muted: #aaa69e;
   --artwork-edge: rgb(250 249 245 / 0.1);
   --artwork-edge-hover: rgb(250 249 245 / 0.2);
   --artwork-shadow:
@@ -95,6 +119,18 @@ html body[data-scroll-locked] {
 }
 
 @theme inline {
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-field: var(--field);
+  --color-control: var(--control);
+  --color-edge: var(--edge);
+  --color-text-2: var(--text-2);
+  --color-night: var(--night);
+  --color-night-foreground: var(--night-foreground);
+  --color-night-muted: var(--night-muted);
+  --shadow-card: 0 1px 2px rgb(31 26 22 / 0.06);
+  --shadow-raised:
+    0 1px 2px rgb(31 26 22 / 0.08), 0 8px 24px -8px rgb(31 26 22 / 0.18);
   --color-tint-coral: var(--tint-coral);
   --color-tint-coral-foreground: var(--tint-coral-foreground);
   --color-tint-teal: var(--tint-teal);
@@ -103,86 +139,6 @@ html body[data-scroll-locked] {
 
 body {
   background-color: var(--canvas);
-}
-
-@keyframes doodle-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes doodle-float {
-  from {
-    transform: translateY(0) rotate(var(--doodle-rotate));
-  }
-  to {
-    transform: translateY(-12px) rotate(calc(var(--doodle-rotate) + 10deg));
-  }
-}
-
-@keyframes doodle-twinkle {
-  0%,
-  100% {
-    scale: 1;
-  }
-  50% {
-    scale: 0.72;
-  }
-}
-
-@utility doodle {
-  height: auto;
-  opacity: 0;
-  transform: rotate(var(--doodle-rotate));
-  transition: opacity 600ms var(--doodle-delay) ease-out;
-
-  & .doodle-stroke {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
-
-  &[data-inview] {
-    opacity: 1;
-    animation: doodle-float 9s var(--doodle-delay) ease-in-out infinite
-      alternate;
-  }
-
-  &[data-inview] .doodle-stroke {
-    animation: doodle-draw 1.6s var(--doodle-delay) ease-out both;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    opacity: 1;
-    transition: none;
-
-    & .doodle-stroke {
-      stroke-dashoffset: 0;
-    }
-
-    &[data-inview],
-    &[data-inview] .doodle-stroke {
-      animation: none;
-    }
-  }
-}
-
-@utility doodle-twinkle {
-  transform-origin: center;
-
-  &[data-inview] {
-    animation:
-      doodle-float 9s var(--doodle-delay) ease-in-out infinite alternate,
-      doodle-twinkle 3.2s var(--doodle-delay) ease-in-out infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &[data-inview] {
-      animation: none;
-    }
-  }
 }
 
 @utility menu-leader {
@@ -224,4 +180,8 @@ body {
       transition: none;
     }
   }
+}
+
+@utility nums {
+  font-variant-numeric: lining-nums tabular-nums;
 }

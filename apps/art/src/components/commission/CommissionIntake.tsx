@@ -17,18 +17,18 @@ export function CommissionIntake({
 
   if (isLoading) {
     return (
-      <p className="mx-auto max-w-xl text-muted-foreground">
+      <p role="status" className="mx-auto max-w-xl px-4 py-10 text-text-2">
         {t('common:loading')}
       </p>
     );
   }
 
   if (isOpen) {
-    return <CommissionForm artistId={artistId} />;
+    return <CommissionForm artistId={artistId} opening={opening} />;
   }
 
   return (
-    <div className="mx-auto max-w-xl">
+    <div className="mx-auto max-w-xl px-4 py-10">
       <CommissionClosedNotice opening={opening} artistName={artistName} />
     </div>
   );

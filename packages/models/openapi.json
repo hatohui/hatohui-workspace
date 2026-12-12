@@ -2052,7 +2052,8 @@
                 "newest",
                 "oldest",
                 "size",
-                "alphabetical"
+                "alphabetical",
+                "reverseAlphabetical"
               ]
             }
           },

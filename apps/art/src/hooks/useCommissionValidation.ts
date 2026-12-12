@@ -55,14 +55,27 @@ export function useCommissionValidation(
   const touch = (field: CommissionRequiredField) =>
     setTouched((prev) => (prev.includes(field) ? prev : [...prev, field]));
 
+  const focusField = (field: CommissionRequiredField) =>
+    document.getElementById(field)?.focus();
+
   const validate = () => {
     setIsRevealed(true);
     const firstInvalid = COMMISSION_REQUIRED_FIELDS.find(
       (field) => errors[field],
     );
-    if (firstInvalid) document.getElementById(firstInvalid)?.focus();
+    if (firstInvalid) focusField(firstInvalid);
     return !firstInvalid;
   };
+
+  const validateFields = (fields: readonly CommissionRequiredField[]) => {
+    setTouched((prev) => [...new Set([...prev, ...fields])]);
+    const firstInvalid = fields.find((field) => errors[field]);
+    if (firstInvalid) focusField(firstInvalid);
+    return !firstInvalid;
+  };
+
+  const firstInvalid = () =>
+    COMMISSION_REQUIRED_FIELDS.find((field) => errors[field]) ?? null;
 
   const touchOnLeave =
     (field: CommissionRequiredField) => (event: FocusEvent<HTMLElement>) => {
@@ -74,7 +87,18 @@ export function useCommissionValidation(
     setIsRevealed(false);
   };
 
-  return { errorFor, touch, touchOnLeave, validate, reset };
+  return {
+    errorFor,
+    touch,
+    touchOnLeave,
+    validate,
+    validateFields,
+    firstInvalid,
+    hasError: (field: CommissionRequiredField) => errors[field] !== null,
+    focusField,
+    reveal: () => setIsRevealed(true),
+    reset,
+  };
 }
 
 export type CommissionValidation = ReturnType<typeof useCommissionValidation>;

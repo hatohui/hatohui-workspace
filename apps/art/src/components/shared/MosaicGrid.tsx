@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { cn } from '@hatohui/ui';
-import { useMosaicLayout } from '@/hooks/useMosaicLayout';
+import { useMosaicLayout, type UniformColumns } from '@/hooks/useMosaicLayout';
 import type { TileSize } from '@/lib/justifiedRows';
 
 export function MosaicGrid<T extends TileSize>({
@@ -10,13 +10,19 @@ export function MosaicGrid<T extends TileSize>({
   getKey,
   renderItem,
   className,
+  uniform,
 }: {
   items: T[];
   getKey: (item: T) => string;
   renderItem: (item: T) => ReactNode;
   className?: string;
+  uniform?: UniformColumns;
 }) {
-  const { ref, isReady, height, placements } = useMosaicLayout(items, getKey);
+  const { ref, isReady, height, placements } = useMosaicLayout(
+    items,
+    getKey,
+    uniform,
+  );
 
   return (
     <div

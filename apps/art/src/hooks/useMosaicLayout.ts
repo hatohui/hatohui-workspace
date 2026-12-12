@@ -27,9 +27,23 @@ const subscribe = (onChange: () => void) => {
 const isWide = () => window.matchMedia(GALLERY_MOSAIC_WIDE_QUERY).matches;
 const isWideOnServer = () => true;
 
+export interface UniformColumns {
+  minColumnWidth: number;
+  gap: number;
+  minColumns: number;
+}
+
+function uniformColumnCount(width: number, uniform: UniformColumns) {
+  const fit = Math.floor(
+    (width + uniform.gap) / (uniform.minColumnWidth + uniform.gap),
+  );
+  return Math.max(uniform.minColumns, fit);
+}
+
 export function useMosaicLayout<T extends TileSize>(
   items: T[],
   getKey: (item: T) => string,
+  uniform?: UniformColumns,
 ) {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -48,15 +62,26 @@ export function useMosaicLayout<T extends TileSize>(
   const layout = useMemo(() => {
     const tiles = items.map((item) => {
       const aspect = galleryTileAspect(item);
-      return { aspect, columns: mosaicColumnSpan(getKey(item), aspect) };
+      return {
+        aspect,
+        columns: uniform ? 1 : mosaicColumnSpan(getKey(item), aspect),
+      };
     });
-    const { placements, height } = packMasonry(
-      tiles,
-      width,
-      wide ? GALLERY_MOSAIC_COLUMNS_WIDE : GALLERY_MOSAIC_COLUMNS_NARROW,
-      wide ? GALLERY_MOSAIC_GAP_WIDE_PX : GALLERY_MOSAIC_GAP_NARROW_PX,
-      GALLERY_MOSAIC_LEVEL_TOLERANCE,
-    );
+    const { placements, height } = uniform
+      ? packMasonry(
+          tiles,
+          width,
+          uniformColumnCount(width, uniform),
+          uniform.gap,
+          0,
+        )
+      : packMasonry(
+          tiles,
+          width,
+          wide ? GALLERY_MOSAIC_COLUMNS_WIDE : GALLERY_MOSAIC_COLUMNS_NARROW,
+          wide ? GALLERY_MOSAIC_GAP_WIDE_PX : GALLERY_MOSAIC_GAP_NARROW_PX,
+          GALLERY_MOSAIC_LEVEL_TOLERANCE,
+        );
     return {
       height,
       placements: placements.map((placement) => ({
@@ -65,7 +90,7 @@ export function useMosaicLayout<T extends TileSize>(
       })),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- getKey is an inline accessor
-  }, [items, width, wide]);
+  }, [items, width, wide, uniform]);
 
   return { ref, isReady: width > 0, ...layout };
 }

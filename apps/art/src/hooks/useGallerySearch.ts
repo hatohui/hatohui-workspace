@@ -50,8 +50,6 @@ export function useGallerySearch(gallery: Gallery) {
       pick(suggestions[highlighted].name);
     } else if (event.key === 'Escape') {
       setIsOpen(false);
-    } else if (event.key === 'Backspace' && gallery.query === '') {
-      gallery.removeLastTag();
     }
   };
 
@@ -68,6 +66,5 @@ export function useGallerySearch(gallery: Gallery) {
       setIsOpen(true);
       setHighlighted(0);
     },
-    clearTag: gallery.removeTag,
   };
 }

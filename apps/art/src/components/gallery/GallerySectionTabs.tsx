@@ -4,30 +4,41 @@ import { cn } from '@hatohui/ui';
 
 export type GallerySection = 'assets' | 'projects';
 
+const SECTIONS: GallerySection[] = ['assets', 'projects'];
+
 export function GallerySectionTabs({
   active,
   onChange,
   labels,
+  groupLabel,
+  className,
 }: {
   active: GallerySection;
   onChange: (section: GallerySection) => void;
   labels: Record<GallerySection, string>;
+  groupLabel: string;
+  className?: string;
 }) {
-  const sections: GallerySection[] = ['assets', 'projects'];
-
   return (
-    <div className="flex gap-0.5 rounded-md bg-secondary p-0.5 text-sm">
-      {sections.map((section) => (
+    <div
+      role="group"
+      aria-label={groupLabel}
+      className={cn(
+        'grid h-11 grid-cols-2 rounded-lg bg-edge/70 p-1 text-[15px] shadow-[inset_0_1px_2px_rgb(31_26_22/0.12)] dark:bg-sunken',
+        className,
+      )}
+    >
+      {SECTIONS.map((section) => (
         <button
           key={section}
           type="button"
           aria-pressed={active === section}
           onClick={() => onChange(section)}
           className={cn(
-            'min-h-8 rounded-md px-3 font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+            'min-w-24 cursor-pointer rounded-md px-4 transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
             active === section
-              ? 'bg-primary text-primary-foreground shadow-soft'
-              : 'text-muted-foreground hover:text-accent-foreground',
+              ? 'bg-surface font-semibold text-foreground shadow-card'
+              : 'text-text-2 hover:text-foreground',
           )}
         >
           {labels[section]}

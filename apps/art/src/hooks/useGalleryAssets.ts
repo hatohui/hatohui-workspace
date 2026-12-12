@@ -5,6 +5,8 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { assets, getAssetsQueryKey, type AssetDto } from '@hatohui/models';
 import { useDebouncedValue } from '@hatohui/libs';
 import {
+  GALLERY_DEFAULT_ART_SORT,
+  type GalleryArtSort,
   GALLERY_EAGER_PAGES,
   GALLERY_PAGE_SIZE,
   GALLERY_SEARCH_DEBOUNCE_MS,
@@ -22,15 +24,20 @@ export function useGalleryAssets(
   const [query, setQuery] = useState('');
   const [tags, setTags] = useState<string[]>([]);
   const [hidePrivate, setHidePrivate] = useState(false);
+  const [sort, setSort] = useState<GalleryArtSort>(GALLERY_DEFAULT_ART_SORT);
 
   const debouncedQuery = useDebouncedValue(query, GALLERY_SEARCH_DEBOUNCE_MS);
   const isDefaultFilters =
-    debouncedQuery === '' && tags.length === 0 && !hidePrivate;
+    debouncedQuery === '' &&
+    tags.length === 0 &&
+    !hidePrivate &&
+    sort === GALLERY_DEFAULT_ART_SORT;
   const params = {
     query: debouncedQuery || undefined,
     tags: tags.length > 0 ? tags : undefined,
     uploadedById: artistId,
     hidePrivate: hidePrivate || undefined,
+    sort: sort === GALLERY_DEFAULT_ART_SORT ? undefined : sort,
     pageSize: GALLERY_PAGE_SIZE,
   };
 
@@ -91,6 +98,10 @@ export function useGalleryAssets(
     total: assetsQuery.data?.pages[0]?.data.total ?? 0,
     hasMore: assetsQuery.hasNextPage,
     isLoading: assetsQuery.isPending,
+    isError: assetsQuery.isError && items.length === 0,
+    isLoadMoreError: assetsQuery.isFetchNextPageError,
+    retry: () => void assetsQuery.refetch(),
+    isFiltered: query.trim() !== '' || tags.length > 0 || hidePrivate,
     isFetchingMore: assetsQuery.isFetchingNextPage,
     loadMore: () => void assetsQuery.fetchNextPage(),
     artistId,
@@ -101,9 +112,20 @@ export function useGalleryAssets(
       setTags((current) =>
         current.includes(name) ? current : [...current, name],
       ),
-    removeTag: (name: string) =>
-      setTags((current) => current.filter((tag) => tag !== name)),
-    removeLastTag: () => setTags((current) => current.slice(0, -1)),
+    toggleTag: (name: string) =>
+      setTags((current) =>
+        current.includes(name)
+          ? current.filter((tag) => tag !== name)
+          : [...current, name],
+      ),
+    clearTags: () => setTags([]),
+    clearFilters: () => {
+      setTags([]);
+      setQuery('');
+      setHidePrivate(false);
+    },
+    sort,
+    setSort,
     hidePrivate,
     setHidePrivate,
   };
