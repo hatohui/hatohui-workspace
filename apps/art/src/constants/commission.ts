@@ -169,3 +169,6 @@ export const ORDER_EXAMPLE_COLUMNS = {
   gap: 12,
   minColumns: 2,
 };
+
+export const ORDER_SKELETON_CARD_ROWS = [3, 2] as const;
+export const ORDER_STRIP_SKELETON_COUNT = 3;

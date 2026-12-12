@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslation } from '@hatohui/i18n';
-import { Skeleton } from '@hatohui/ui';
+import { Skeleton, cn } from '@hatohui/ui';
 import { ORDER_EXAMPLE_COLUMNS } from '@/constants/commission';
 import type { useCommissionExampleGallery } from '@/hooks/useCommissionExampleGallery';
 import { MosaicGrid } from '@/components/shared/MosaicGrid';
@@ -28,8 +28,18 @@ export function OrderExamples({
           <Skeleton className="aspect-[3/4] rounded-xl bg-sunken" />
           <Skeleton className="aspect-square rounded-xl bg-sunken" />
         </div>
+      ) : gallery.isEmpty ? (
+        <p className="flex h-64 items-center justify-center rounded-xl bg-sunken px-6 text-center text-[13px] text-text-2">
+          {t('commission.gallery.empty')}
+        </p>
       ) : (
-        <>
+        <div
+          aria-busy={gallery.isUpdating}
+          className={cn(
+            'transition-opacity',
+            gallery.isUpdating && 'opacity-60',
+          )}
+        >
           <MosaicGrid
             items={gallery.items}
             uniform={ORDER_EXAMPLE_COLUMNS}
@@ -53,7 +63,7 @@ export function OrderExamples({
             isFetchingMore={gallery.isFetchingMore}
             onLoadMore={gallery.loadMore}
           />
-        </>
+        </div>
       )}
     </section>
   );

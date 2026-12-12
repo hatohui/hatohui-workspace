@@ -60,13 +60,11 @@ export function CommissionForm({
           {form.isDraftRestored && (
             <OrderDraftNotice onClear={() => order.setIsClearOpen(true)} />
           )}
-          {steps.step === 'choices' &&
-            order.hasExamples &&
-            !examples.isLoading && (
-              <div className="lg:hidden">
-                <OrderExampleStrip gallery={examples} />
-              </div>
-            )}
+          {steps.step === 'choices' && order.hasExamples && (
+            <div className="lg:hidden">
+              <OrderExampleStrip gallery={examples} />
+            </div>
+          )}
           <form
             noValidate
             className={cn('space-y-4', FIELD_SCOPE_CLASS)}

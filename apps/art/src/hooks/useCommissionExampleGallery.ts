@@ -1,6 +1,7 @@
 'use client';
 
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import { useTranslation } from '@hatohui/i18n';
 import { assets, getAssetsQueryKey } from '@hatohui/models';
 import { COMMISSION_GALLERY_PAGE_SIZE } from '@/constants/commission';
@@ -31,8 +32,13 @@ export function useCommissionExampleGallery(
     initialPageParam: 1,
     getNextPageParam: (last) =>
       last.data.hasMore ? last.data.page + 1 : undefined,
+    placeholderData: keepPreviousData,
   });
   const items = query.data?.pages.flatMap((page) => page.data.items) ?? [];
+  const isEmpty =
+    !query.isPending && !query.isPlaceholderData && items.length === 0;
+  const [hasShownItems, setHasShownItems] = useState(false);
+  if (items.length > 0 && !hasShownItems) setHasShownItems(true);
 
   return {
     title: selectedType
@@ -44,7 +50,9 @@ export function useCommissionExampleGallery(
       : t('commission.gallery.recentTitle'),
     items,
     isLoading: query.isPending,
-    isEmpty: !query.isPending && items.length === 0,
+    isUpdating: query.isPlaceholderData,
+    isEmpty,
+    hasPlace: !isEmpty || hasShownItems,
     hasMore: query.hasNextPage,
     isFetchingMore: query.isFetchingNextPage,
     loadMore: () => void query.fetchNextPage(),

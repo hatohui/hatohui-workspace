@@ -7,6 +7,7 @@ import { OrderTypeCard } from './OrderTypeCard';
 import { OrderOptionCard } from './OrderOptionCard';
 import { OrderAddonCard } from './OrderAddonCard';
 import { OrderIdeaCard } from './OrderIdeaCard';
+import { OrderFormSkeleton } from './OrderFormSkeleton';
 
 export function OrderChoicesStep({
   form,
@@ -17,6 +18,8 @@ export function OrderChoicesStep({
   labels: ReturnType<typeof useCommissionPriceLabels>;
   validation: CommissionValidation;
 }) {
+  if (form.pricing.isLoading) return <OrderFormSkeleton />;
+
   return (
     <>
       <OrderTypeCard form={form} labels={labels} />

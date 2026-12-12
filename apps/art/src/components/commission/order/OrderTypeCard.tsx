@@ -28,13 +28,9 @@ export function OrderTypeCard({
           checked={form.state.commissionTypeId === type.id}
           label={labels.typeName(type)}
           price={labels.typePrice(type)}
-          note={
-            form.state.commissionTypeId === type.id
-              ? t(`commission.type.${type.key}.description`, {
-                  defaultValue: '',
-                })
-              : undefined
-          }
+          note={t(`commission.type.${type.key}.description`, {
+            defaultValue: '',
+          })}
           onChange={() => {
             form.update('commissionTypeId', type.id);
             form.update('optionKey', '');
