@@ -32,6 +32,9 @@ export interface RichTextFieldProps {
   className?: string;
 }
 
+const CORE_TOOL_CLASS = 'size-11 shrink-0 sm:size-8';
+const WIDE_TOOL_CLASS = 'hidden sm:inline-flex';
+
 const EMPTY_DOC: JSONContent = {
   type: 'doc',
   content: [{ type: 'paragraph' }],
@@ -85,12 +88,13 @@ function RichTextToolbar({ editor }: { editor: Editor | null }) {
   if (!editor) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-1 border-b border-input px-1 py-1">
+    <div className="flex items-center gap-1 overflow-x-auto border-b border-input px-1 py-1 sm:flex-wrap">
       <Toggle
         size="sm"
         pressed={editor.isActive('bold')}
         onPressedChange={() => editor.chain().focus().toggleBold().run()}
         aria-label="Bold"
+        className={CORE_TOOL_CLASS}
       >
         <Bold />
       </Toggle>
@@ -99,6 +103,7 @@ function RichTextToolbar({ editor }: { editor: Editor | null }) {
         pressed={editor.isActive('italic')}
         onPressedChange={() => editor.chain().focus().toggleItalic().run()}
         aria-label="Italic"
+        className={CORE_TOOL_CLASS}
       >
         <Italic />
       </Toggle>
@@ -107,6 +112,7 @@ function RichTextToolbar({ editor }: { editor: Editor | null }) {
         pressed={editor.isActive('strike')}
         onPressedChange={() => editor.chain().focus().toggleStrike().run()}
         aria-label="Strikethrough"
+        className={WIDE_TOOL_CLASS}
       >
         <Strikethrough />
       </Toggle>
@@ -117,6 +123,7 @@ function RichTextToolbar({ editor }: { editor: Editor | null }) {
           editor.chain().focus().toggleHeading({ level: 2 }).run()
         }
         aria-label="Heading"
+        className={WIDE_TOOL_CLASS}
       >
         <Heading2 />
       </Toggle>
@@ -125,6 +132,7 @@ function RichTextToolbar({ editor }: { editor: Editor | null }) {
         pressed={editor.isActive('bulletList')}
         onPressedChange={() => editor.chain().focus().toggleBulletList().run()}
         aria-label="Bullet list"
+        className={CORE_TOOL_CLASS}
       >
         <List />
       </Toggle>
@@ -133,6 +141,7 @@ function RichTextToolbar({ editor }: { editor: Editor | null }) {
         pressed={editor.isActive('orderedList')}
         onPressedChange={() => editor.chain().focus().toggleOrderedList().run()}
         aria-label="Numbered list"
+        className={CORE_TOOL_CLASS}
       >
         <ListOrdered />
       </Toggle>
@@ -141,6 +150,7 @@ function RichTextToolbar({ editor }: { editor: Editor | null }) {
         pressed={editor.isActive('blockquote')}
         onPressedChange={() => editor.chain().focus().toggleBlockquote().run()}
         aria-label="Quote"
+        className={CORE_TOOL_CLASS}
       >
         <Quote />
       </Toggle>
@@ -149,10 +159,11 @@ function RichTextToolbar({ editor }: { editor: Editor | null }) {
         pressed={editor.isActive('code')}
         onPressedChange={() => editor.chain().focus().toggleCode().run()}
         aria-label="Inline code"
+        className={WIDE_TOOL_CLASS}
       >
         <Code />
       </Toggle>
-      <div className="mx-1 h-5 w-px bg-border" />
+      <div className="mx-1 hidden h-5 w-px bg-border sm:block" />
       <Button
         type="button"
         variant="ghost"
@@ -160,6 +171,7 @@ function RichTextToolbar({ editor }: { editor: Editor | null }) {
         disabled={!editor.can().undo()}
         onClick={() => editor.chain().focus().undo().run()}
         aria-label="Undo"
+        className={WIDE_TOOL_CLASS}
       >
         <Undo2 />
       </Button>
@@ -170,6 +182,7 @@ function RichTextToolbar({ editor }: { editor: Editor | null }) {
         disabled={!editor.can().redo()}
         onClick={() => editor.chain().focus().redo().run()}
         aria-label="Redo"
+        className={WIDE_TOOL_CLASS}
       >
         <Redo2 />
       </Button>
