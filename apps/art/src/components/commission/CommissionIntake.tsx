@@ -18,7 +18,7 @@ export function CommissionIntake({
   if (isLoading) {
     return (
       <>
-        <OrderHero opening={undefined} isLoading />
+        <OrderHero opening={undefined} />
         <div className="mx-auto max-w-[640px] px-4 pt-6 pb-6 sm:px-10 sm:pt-8">
           <OrderFormSkeleton />
         </div>

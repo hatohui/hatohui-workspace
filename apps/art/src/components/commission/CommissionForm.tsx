@@ -35,7 +35,7 @@ export function CommissionForm({
       <OrderHero opening={opening} />
       <div
         className={cn(
-          'mx-auto grid gap-x-10 gap-y-6 px-4 pt-6 pb-6 sm:px-10 sm:pt-8 lg:pb-16',
+          'mx-auto grid gap-x-10 gap-y-6 px-4 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:px-10 sm:pt-8 lg:pb-16',
           order.hasExamples
             ? 'max-w-[1440px] lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)]'
             : 'max-w-[640px]',

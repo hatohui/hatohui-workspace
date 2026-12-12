@@ -28,7 +28,7 @@ export function OrderPhoneBar({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="sticky bottom-0 z-30 -mx-4 flex items-center gap-3 border-t border-edge bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-raised lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-edge bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-raised lg:hidden">
       <button
         type="button"
         aria-label={t('commission.order.showSummary')}
