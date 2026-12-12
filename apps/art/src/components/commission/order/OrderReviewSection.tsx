@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useTranslation } from '@hatohui/i18n';
 import { Button } from '@hatohui/ui';
 import { CARD_TITLE_CLASS, QUIET_BUTTON_CLASS } from '@/constants/ui';
@@ -9,10 +10,12 @@ export function OrderReviewSection({
   title,
   rows,
   onEdit,
+  renderValue,
 }: {
   title: string;
   rows: OrderReviewRow[];
   onEdit: () => void;
+  renderValue?: (row: OrderReviewRow) => ReactNode;
 }) {
   const { t } = useTranslation('art');
 
@@ -32,10 +35,10 @@ export function OrderReviewSection({
       </div>
       <dl className="grid gap-x-6 gap-y-2.5 text-[15px] sm:grid-cols-[9rem_minmax(0,1fr)]">
         {rows.map((row) => (
-          <div key={row.label} className="contents">
+          <div key={row.key} className="contents">
             <dt className="text-text-2">{row.label}</dt>
             <dd className="mb-1.5 break-words whitespace-pre-line sm:mb-0">
-              {row.value}
+              {renderValue?.(row) ?? row.value}
             </dd>
           </div>
         ))}

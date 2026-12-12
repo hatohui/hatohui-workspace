@@ -153,16 +153,40 @@ export const URL_PROTOCOL_PATTERN = /^[a-z][a-z\d+.-]*:\/\//i;
 export const COMMISSION_MIN_DEADLINE_DAYS = 3;
 
 export const ORDER_STEPS = ['choices', 'details', 'review'] as const;
-export type OrderStep = (typeof ORDER_STEPS)[number];
+export const ORDER_DESKTOP_STEPS = [
+  'choices',
+  'idea',
+  'details',
+  'review',
+] as const;
+export type OrderStep = (typeof ORDER_DESKTOP_STEPS)[number];
+
+const DETAILS_FIELDS = [
+  'clientName',
+  'clientEmail',
+  'contactValue',
+  'deadline',
+] as const;
 
 export const ORDER_STEP_FIELDS: Record<
   OrderStep,
   readonly CommissionRequiredField[]
 > = {
   choices: ['idea'],
-  details: ['clientName', 'clientEmail', 'contactValue', 'deadline'],
+  idea: ['idea'],
+  details: DETAILS_FIELDS,
   review: ['acceptTerms'],
 };
+
+export const ORDER_DESKTOP_STEP_FIELDS: Record<
+  OrderStep,
+  readonly CommissionRequiredField[]
+> = {
+  ...ORDER_STEP_FIELDS,
+  choices: [],
+};
+
+export const DESKTOP_MEDIA_QUERY = '(min-width: 1024px)';
 
 export const ORDER_EXAMPLE_COLUMNS = {
   minColumnWidth: 160,

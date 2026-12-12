@@ -1,20 +1,12 @@
 'use client';
 
-import { useTranslation } from '@hatohui/i18n';
 import type { CommissionOpeningDto } from '@hatohui/models';
-import { Button, cn } from '@hatohui/ui';
-import { FIELD_SCOPE_CLASS, QUIET_BUTTON_CLASS } from '@/constants/ui';
 import { useCommissionOrder } from '@/hooks/useCommissionOrder';
+import { useIsDesktop } from '@/hooks/useIsDesktop';
 import { ImageViewer } from '@/components/shared/ImageViewer';
-import { OrderHero } from './order/OrderHero';
-import { OrderStepper } from './order/OrderStepper';
-import { OrderDraftNotice } from './order/OrderDraftNotice';
-import { OrderExamples } from './order/OrderExamples';
-import { OrderExampleStrip } from './order/OrderExampleStrip';
-import { OrderStepBody } from './order/OrderStepBody';
-import { OrderSummary } from './order/OrderSummary';
-import { OrderPhoneBar } from './order/OrderPhoneBar';
 import { OrderClearDialog } from './order/OrderClearDialog';
+import { OrderDesktopLayout } from './order/desktop/OrderDesktopLayout';
+import { OrderPhoneLayout } from './OrderPhoneLayout';
 import { OrderSent } from './sent/OrderSent';
 
 export function CommissionForm({
@@ -24,68 +16,20 @@ export function CommissionForm({
   artistId: string;
   opening: CommissionOpeningDto | undefined;
 }) {
-  const { t } = useTranslation('art');
-  const order = useCommissionOrder(artistId);
-  const { form, steps, summary, examples } = order;
+  const isDesktop = useIsDesktop();
+  const order = useCommissionOrder(artistId, isDesktop === true);
+  const { form, examples } = order;
 
+  if (isDesktop === null) return null;
   if (form.isSubmitted) return <OrderSent order={order} />;
 
   return (
     <>
-      <OrderHero opening={opening} />
-      <div
-        className={cn(
-          'mx-auto grid gap-x-10 gap-y-6 px-4 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:px-10 sm:pt-8 lg:pb-16',
-          order.hasExamples
-            ? 'max-w-[1440px] lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)]'
-            : 'max-w-[640px]',
-        )}
-      >
-        {order.hasExamples && (
-          <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
-            <OrderExamples gallery={examples} />
-          </aside>
-        )}
-        <div className="min-w-0 space-y-4">
-          <OrderStepper steps={steps} />
-          {form.isDraftRestored && (
-            <OrderDraftNotice onClear={() => order.setIsClearOpen(true)} />
-          )}
-          {steps.step === 'choices' && order.hasExamples && (
-            <div className="lg:hidden">
-              <OrderExampleStrip gallery={examples} />
-            </div>
-          )}
-          <form
-            noValidate
-            className={cn('space-y-4', FIELD_SCOPE_CLASS)}
-            onSubmit={order.onSubmit}
-          >
-            <OrderStepBody order={order} />
-            <OrderSummary
-              summary={summary}
-              steps={steps}
-              isSending={form.isSubmitting}
-              className="hidden lg:block"
-            />
-            <OrderPhoneBar
-              summary={summary}
-              steps={steps}
-              isSending={form.isSubmitting}
-            />
-          </form>
-          {!form.isDraftRestored && (
-            <Button
-              type="button"
-              variant="ghost"
-              className={cn(QUIET_BUTTON_CLASS, '-ml-3 hidden lg:inline-flex')}
-              onClick={() => order.setIsClearOpen(true)}
-            >
-              {t('commission.form.clear')}
-            </Button>
-          )}
-        </div>
-      </div>
+      {isDesktop ? (
+        <OrderDesktopLayout order={order} />
+      ) : (
+        <OrderPhoneLayout order={order} opening={opening} />
+      )}
       <OrderClearDialog
         open={order.isClearOpen}
         onOpenChange={order.setIsClearOpen}

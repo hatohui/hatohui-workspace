@@ -808,7 +808,9 @@
         "choices": "Choices",
         "details": "Details",
         "review": "Review",
-        "done": "{{step}}, done"
+        "done": "{{step}}, done",
+        "idea": "Your idea",
+        "count": "{{current}} of {{total}}"
       },
       "examples": "Examples",
       "ideaPlaceholder": "Describe what you'd like",
@@ -834,7 +836,8 @@
         "references": "References",
         "neededBy": "Needed by",
         "visibility": "Who can see it",
-        "contact": "Contact"
+        "contact": "Contact",
+        "description": "Description"
       },
       "images_one": "{{count}} image",
       "images_other": "{{count}} images",
@@ -863,7 +866,8 @@
       "draftRestored": "I kept your unsaved draft from last time.",
       "keep": "Keep it",
       "seeAll_one": "See all {{count}}",
-      "seeAll_other": "See all {{count}}"
+      "seeAll_other": "See all {{count}}",
+      "quoted": "“{{text}}”"
     },
     "sent": {
       "title": "Thank you, {{name}}!",

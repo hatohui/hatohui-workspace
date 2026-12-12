@@ -793,7 +793,9 @@
         "choices": "内容",
         "details": "詳細",
         "review": "確認",
-        "done": "{{step}}、完了"
+        "done": "{{step}}、完了",
+        "idea": "アイデア",
+        "count": "{{current}} / {{total}}"
       },
       "examples": "作例",
       "ideaPlaceholder": "描いてほしい内容を書いてください",
@@ -819,7 +821,8 @@
         "references": "参考資料",
         "neededBy": "希望納期",
         "visibility": "公開範囲",
-        "contact": "連絡先"
+        "contact": "連絡先",
+        "description": "説明"
       },
       "images_other": "画像{{count}}枚",
       "links_other": "リンク{{count}}件",
@@ -845,7 +848,8 @@
       "retry": "もう一度試す",
       "draftRestored": "前回の未送信の下書きを残しています。",
       "keep": "残す",
-      "seeAll_other": "すべて見る（{{count}}）"
+      "seeAll_other": "すべて見る（{{count}}）",
+      "quoted": "「{{text}}」"
     },
     "sent": {
       "title": "{{name}}さん、ありがとうございます！",

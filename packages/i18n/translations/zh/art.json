@@ -676,7 +676,9 @@
         "choices": "选择",
         "details": "详情",
         "review": "确认",
-        "done": "{{step}}，已完成"
+        "done": "{{step}}，已完成",
+        "idea": "你的想法",
+        "count": "{{current}} / {{total}}"
       },
       "examples": "作品示例",
       "ideaPlaceholder": "描述你想要的内容",
@@ -702,7 +704,8 @@
         "references": "参考资料",
         "neededBy": "需要日期",
         "visibility": "谁可以看到",
-        "contact": "联系方式"
+        "contact": "联系方式",
+        "description": "描述"
       },
       "images_other": "{{count}} 张图片",
       "links_other": "{{count}} 个链接",
@@ -728,7 +731,8 @@
       "retry": "重试",
       "draftRestored": "我保留了你上次未发送的草稿。",
       "keep": "保留",
-      "seeAll_other": "查看全部 {{count}} 张"
+      "seeAll_other": "查看全部 {{count}} 张",
+      "quoted": "“{{text}}”"
     },
     "sent": {
       "title": "谢谢你，{{name}}！",
