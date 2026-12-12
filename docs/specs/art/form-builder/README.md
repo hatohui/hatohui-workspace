@@ -97,7 +97,10 @@ CommissionDetail  + formId, formVersion, answers Json (snapshot of labels and pr
 - Publishing bumps `version`. An order stores the answers with the labels and
   prices as they were, so editing a form never rewrites old orders.
 - `CommissionOption`, `CommissionAddon` and the rush fee setting are migrated
-  into the default form of each type and then retired. `CommissionType` keeps
+  into the default form of each type and then retired. The move happens the
+  first time an artist's forms are read: their default form and one form per
+  priced type are published as version 1. The old tables stay until the
+  public form reads the new forms (#124). `CommissionType` keeps
   its base price and examples.
 
 ## Screens
