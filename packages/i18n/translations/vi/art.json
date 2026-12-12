@@ -840,7 +840,38 @@
       "failedBody": "Câu trả lời của bạn đã được lưu. Kiểm tra kết nối và thử lại.",
       "retry": "Thử lại",
       "draftRestored": "Mình đã giữ bản nháp chưa gửi lần trước của bạn.",
-      "keep": "Giữ lại"
+      "keep": "Giữ lại",
+      "seeAll_other": "Xem tất cả {{count}}"
+    },
+    "sent": {
+      "title": "Cảm ơn {{name}}!",
+      "titleNoName": "Cảm ơn bạn!",
+      "lead": "Mình rất mong được đọc ý tưởng của bạn. Mình sẽ xem qua và sớm gửi báo giá qua email.",
+      "keepUpTitle": "Theo dõi tác phẩm của bạn",
+      "keepUpBody": "Đăng nhập bằng <email>{{email}}</email> để mọi thứ về đơn của bạn nằm ở một chỗ.",
+      "keepUpBodyNoEmail": "Đăng nhập để mọi thứ về đơn của bạn nằm ở một chỗ.",
+      "google": "Tiếp tục với Google",
+      "homeTitle": "Tác phẩm của bạn đã có chỗ",
+      "homeBody": "Ghé xem bất cứ lúc nào.",
+      "openOrders": "Mở đơn của tôi",
+      "comingTitle": "Tiếp theo",
+      "steps": {
+        "quote": {
+          "title": "Báo giá gửi vào hộp thư",
+          "body": "Mình sẽ gửi giá và mọi thứ đi kèm."
+        },
+        "spot": {
+          "title": "Giữ chỗ của bạn",
+          "body": "Báo giá ghi rõ cần trả gì và khi nào. Khi đã thanh toán, suất này là của bạn."
+        },
+        "together": {
+          "title": "Cùng nhau thực hiện",
+          "body": "Mình sẽ gửi bản phác ở từng giai đoạn. Hãy cho mình biết bạn thích gì và muốn sửa gì."
+        }
+      },
+      "request": "Yêu cầu của bạn: {{details}}",
+      "about": "khoảng {{total}}",
+      "browse": "Xem thêm tranh"
     }
   },
   "app": {

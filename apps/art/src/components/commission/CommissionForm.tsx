@@ -6,7 +6,6 @@ import { Button, cn } from '@hatohui/ui';
 import { FIELD_SCOPE_CLASS, QUIET_BUTTON_CLASS } from '@/constants/ui';
 import { useCommissionOrder } from '@/hooks/useCommissionOrder';
 import { ImageViewer } from '@/components/shared/ImageViewer';
-import { StateCard } from '@/components/shared/StateCard';
 import { OrderHero } from './order/OrderHero';
 import { OrderStepper } from './order/OrderStepper';
 import { OrderDraftNotice } from './order/OrderDraftNotice';
@@ -16,6 +15,7 @@ import { OrderStepBody } from './order/OrderStepBody';
 import { OrderSummary } from './order/OrderSummary';
 import { OrderPhoneBar } from './order/OrderPhoneBar';
 import { OrderClearDialog } from './order/OrderClearDialog';
+import { OrderSent } from './sent/OrderSent';
 
 export function CommissionForm({
   artistId,
@@ -28,16 +28,7 @@ export function CommissionForm({
   const order = useCommissionOrder(artistId);
   const { form, steps, summary, examples } = order;
 
-  if (form.isSubmitted) {
-    return (
-      <div className="px-4 py-10 sm:px-10">
-        <StateCard
-          title={t('commission.form.success')}
-          className="mx-auto max-w-2xl"
-        />
-      </div>
-    );
-  }
+  if (form.isSubmitted) return <OrderSent order={order} />;
 
   return (
     <>

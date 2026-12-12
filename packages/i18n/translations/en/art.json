@@ -856,7 +856,39 @@
       "failedBody": "Your answers are saved. Check your connection and try again.",
       "retry": "Try again",
       "draftRestored": "I kept your unsaved draft from last time.",
-      "keep": "Keep it"
+      "keep": "Keep it",
+      "seeAll_one": "See all {{count}}",
+      "seeAll_other": "See all {{count}}"
+    },
+    "sent": {
+      "title": "Thank you, {{name}}!",
+      "titleNoName": "Thank you!",
+      "lead": "I can't wait to read your idea. I'll go through it and email you a quote soon.",
+      "keepUpTitle": "Keep up with your piece",
+      "keepUpBody": "Sign in with <email>{{email}}</email> and everything about your order stays in one place.",
+      "keepUpBodyNoEmail": "Sign in and everything about your order stays in one place.",
+      "google": "Continue with Google",
+      "homeTitle": "Your piece has a home",
+      "homeBody": "Check in on it anytime.",
+      "openOrders": "Open my orders",
+      "comingTitle": "What's coming",
+      "steps": {
+        "quote": {
+          "title": "A quote in your inbox",
+          "body": "I'll send the price and everything it includes."
+        },
+        "spot": {
+          "title": "Lock in your spot",
+          "body": "Your quote shows what to pay and when. Once it's in, the slot is yours."
+        },
+        "together": {
+          "title": "We make it together",
+          "body": "I'll share sketches at every stage. Tell me what you love and what to change."
+        }
+      },
+      "request": "Your request: {{details}}",
+      "about": "about {{total}}",
+      "browse": "Browse more art"
     }
   },
   "app": {

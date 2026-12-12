@@ -172,3 +172,9 @@ export const ORDER_EXAMPLE_COLUMNS = {
 
 export const ORDER_SKELETON_CARD_ROWS = [3, 2] as const;
 export const ORDER_STRIP_SKELETON_COUNT = 3;
+
+export const ORDER_SENT_STEPS = [
+  { key: 'quote', icon: 'mail' },
+  { key: 'spot', icon: 'card' },
+  { key: 'together', icon: 'chat' },
+] as const;

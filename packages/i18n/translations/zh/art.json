@@ -722,7 +722,38 @@
       "failedBody": "你的填写内容已保存。请检查网络后重试。",
       "retry": "重试",
       "draftRestored": "我保留了你上次未发送的草稿。",
-      "keep": "保留"
+      "keep": "保留",
+      "seeAll_other": "查看全部 {{count}} 张"
+    },
+    "sent": {
+      "title": "谢谢你，{{name}}！",
+      "titleNoName": "谢谢你！",
+      "lead": "很期待读到你的想法。我会仔细看看，并尽快把报价发到你的邮箱。",
+      "keepUpTitle": "随时关注你的作品",
+      "keepUpBody": "用 <email>{{email}}</email> 登录，订单的一切都会集中在一处。",
+      "keepUpBodyNoEmail": "登录后，订单的一切都会集中在一处。",
+      "google": "使用 Google 继续",
+      "homeTitle": "你的作品有了归处",
+      "homeBody": "随时回来看看。",
+      "openOrders": "打开我的订单",
+      "comingTitle": "接下来",
+      "steps": {
+        "quote": {
+          "title": "报价发到邮箱",
+          "body": "我会发送价格和包含的全部内容。"
+        },
+        "spot": {
+          "title": "锁定名额",
+          "body": "报价会写明付款金额和时间。付款完成后，名额就是你的。"
+        },
+        "together": {
+          "title": "一起完成",
+          "body": "每个阶段我都会分享草图。告诉我你喜欢什么、想改什么。"
+        }
+      },
+      "request": "你的委托：{{details}}",
+      "about": "约 {{total}}",
+      "browse": "浏览更多作品"
     }
   },
   "app": {

@@ -5,6 +5,7 @@ import {
   GALLERY_PAGE_SIZE,
   GALLERY_PROJECTS_SECTION,
   GALLERY_SECTION_PARAM,
+  GALLERY_TAG_PARAM,
 } from '@/constants/gallery';
 import { GALLERY_ROUTE, PROJECTS_ROUTE } from '@/constants/navigation';
 import { getSiteArtist } from '@/lib/artist';
@@ -19,7 +20,12 @@ export default async function GalleryPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const section = (await searchParams)[GALLERY_SECTION_PARAM];
+  const params = await searchParams;
+  const section = params[GALLERY_SECTION_PARAM];
+  const tag = params[GALLERY_TAG_PARAM];
+  const initialTags = (Array.isArray(tag) ? tag : [tag]).filter(
+    (value): value is string => Boolean(value),
+  );
   const artist = await getSiteArtist();
   const response = await assets(
     { page: 1, pageSize: GALLERY_PAGE_SIZE, uploadedById: artist.id },
@@ -35,6 +41,7 @@ export default async function GalleryPage({
         initialSection={
           section === GALLERY_PROJECTS_SECTION ? 'projects' : 'assets'
         }
+        initialTags={initialTags}
         initialData={{
           items: response.data.items,
           total: response.data.total,

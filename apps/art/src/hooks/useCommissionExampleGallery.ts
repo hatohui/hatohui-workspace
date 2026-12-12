@@ -5,6 +5,8 @@ import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import { useTranslation } from '@hatohui/i18n';
 import { assets, getAssetsQueryKey } from '@hatohui/models';
 import { COMMISSION_GALLERY_PAGE_SIZE } from '@/constants/commission';
+import { GALLERY_TAG_PARAM } from '@/constants/gallery';
+import { GALLERY_ROUTE } from '@/constants/navigation';
 import type { useCommissionPricingEstimate } from './useCommissionPricingEstimate';
 import { useImageViewer } from './useImageViewer';
 
@@ -49,6 +51,10 @@ export function useCommissionExampleGallery(
         })
       : t('commission.gallery.recentTitle'),
     items,
+    total: query.data?.pages[0]?.data.total ?? 0,
+    seeAllHref: selectedType?.tagName
+      ? `${GALLERY_ROUTE}?${GALLERY_TAG_PARAM}=${encodeURIComponent(selectedType.tagName)}`
+      : GALLERY_ROUTE,
     isLoading: query.isPending,
     isUpdating: query.isPlaceholderData,
     isEmpty,

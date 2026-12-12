@@ -7,6 +7,7 @@ import type { useCommissionExampleGallery } from '@/hooks/useCommissionExampleGa
 import { MosaicGrid } from '@/components/shared/MosaicGrid';
 import { GalleryLoadMore } from '@/components/gallery/GalleryLoadMore';
 import { OrderExampleTile } from './OrderExampleTile';
+import { OrderExamplesHeader } from './OrderExamplesHeader';
 
 export function OrderExamples({
   gallery,
@@ -17,12 +18,7 @@ export function OrderExamples({
 
   return (
     <section aria-labelledby="order-examples-title" className="space-y-3">
-      <p className="flex items-baseline gap-3">
-        <span id="order-examples-title" className="text-[15px] font-semibold">
-          {t('commission.order.examples')}
-        </span>
-        <span className="text-[13px] text-text-2">{gallery.title}</span>
-      </p>
+      <OrderExamplesHeader id="order-examples-title" gallery={gallery} />
       {gallery.isLoading ? (
         <div aria-hidden className="grid grid-cols-2 gap-3">
           <Skeleton className="aspect-[3/4] rounded-xl bg-sunken" />
