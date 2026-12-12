@@ -1,0 +1,244 @@
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { OrderFormStatus, Prisma } from '@prisma/client';
+import { Database } from '@/infra/db';
+import { CommissionPricingService } from '@/modules/commission-pricing/services/commission-pricing.service';
+import {
+  OrderFormDto,
+  OrderFormSummaryDto,
+  SaveOrderFormFieldDto,
+} from '@/modules/order-forms/dto/order-form.dto';
+import { buildDefaultOrderForm } from '@/modules/order-forms/utils/default-order-form';
+import { validateOrderForm } from '@/modules/order-forms/utils/validate-order-form';
+import {
+  formContent,
+  toOrderFormDto,
+} from '@/modules/order-forms/utils/order-form-mapping';
+
+const FORM_INCLUDE = {
+  fields: {
+    orderBy: { position: 'asc' },
+    include: { choices: { orderBy: { position: 'asc' } } },
+  },
+} satisfies Prisma.OrderFormInclude;
+
+export type OrderFormRecord = Prisma.OrderFormGetPayload<{
+  include: typeof FORM_INCLUDE;
+}>;
+
+type Tx = Prisma.TransactionClient;
+
+function fieldCreates(
+  fields: SaveOrderFormFieldDto[],
+): Prisma.OrderFormFieldCreateWithoutFormInput[] {
+  return fields.map((field, position) => ({
+    kind: field.kind,
+    systemKey: field.systemKey ?? null,
+    label: field.label.trim(),
+    help: field.help?.trim() || null,
+    required: field.required,
+    position,
+    config: (field.config ?? {}) as Prisma.InputJsonObject,
+    choices: {
+      create: (field.choices ?? []).map((choice, choicePosition) => ({
+        label: choice.label.trim(),
+        imageUrl: choice.imageUrl ?? null,
+        priceMode: choice.priceMode,
+        amount: choice.amount,
+        maxAmount: choice.maxAmount ?? null,
+        position: choicePosition,
+      })),
+    },
+  }));
+}
+
+@Injectable()
+export class OrderFormsService {
+  constructor(
+    private readonly db: Database,
+    private readonly pricing: CommissionPricingService,
+  ) {}
+
+  /** What clients fill for a type: its own form, else the default form. */
+  async getPublished(
+    artistId: string,
+    commissionTypeId: string | null,
+  ): Promise<OrderFormDto> {
+    const own = commissionTypeId
+      ? await this.latestPublished(this.db, artistId, commissionTypeId)
+      : null;
+    const form = own ?? (await this.latestPublished(this.db, artistId, null));
+    if (!form) throw new NotFoundException('This artist has no order form');
+    return toOrderFormDto(form);
+  }
+
+  async listMine(artistId: string): Promise<OrderFormSummaryDto[]> {
+    const forms = await this.db.orderForm.findMany({
+      where: { artistId },
+      include: FORM_INCLUDE,
+      orderBy: [{ version: 'desc' }],
+    });
+    const scopes = new Map<string | null, OrderFormSummaryDto>();
+    for (const scope of new Set(forms.map((form) => form.commissionTypeId))) {
+      const inScope = forms.filter((form) => form.commissionTypeId === scope);
+      const draft = inScope.find((form) => form.status === 'DRAFT');
+      const published = inScope.find((form) => form.status === 'PUBLISHED');
+      const latest = draft ?? published;
+      if (!latest) continue;
+      scopes.set(scope, {
+        commissionTypeId: scope,
+        publishedVersion: published?.version ?? null,
+        hasUnpublishedChanges:
+          !!draft &&
+          (!published || formContent(draft) !== formContent(published)),
+        updatedAt: latest.updatedAt.toISOString(),
+      });
+    }
+    return [...scopes.values()];
+  }
+
+  /** The artist's working copy, started from what clients see now. */
+  async getDraft(
+    artistId: string,
+    commissionTypeId: string | null,
+  ): Promise<OrderFormDto> {
+    await this.assertType(commissionTypeId);
+    return toOrderFormDto(
+      await this.db.$transaction((tx) =>
+        this.ensureDraft(tx, artistId, commissionTypeId),
+      ),
+    );
+  }
+
+  async saveDraft(
+    artistId: string,
+    commissionTypeId: string | null,
+    fields: SaveOrderFormFieldDto[],
+  ): Promise<OrderFormDto> {
+    await this.assertType(commissionTypeId);
+    const checked = validateOrderForm(fields);
+    if ('problem' in checked) throw new BadRequestException(checked.problem);
+
+    const saved = await this.db.$transaction(async (tx) => {
+      const draft = await this.ensureDraft(tx, artistId, commissionTypeId);
+      await tx.orderFormField.deleteMany({ where: { formId: draft.id } });
+      return tx.orderForm.update({
+        where: { id: draft.id },
+        data: { fields: { create: fieldCreates(checked.fields) } },
+        include: FORM_INCLUDE,
+      });
+    });
+    return toOrderFormDto(saved);
+  }
+
+  /** Shows the draft to clients as the next version. */
+  async publish(
+    artistId: string,
+    commissionTypeId: string | null,
+  ): Promise<OrderFormDto> {
+    await this.assertType(commissionTypeId);
+    const published = await this.db.$transaction(async (tx) => {
+      const draft = await this.ensureDraft(tx, artistId, commissionTypeId);
+      const latest = await this.latestPublished(tx, artistId, commissionTypeId);
+      if (latest && formContent(latest) === formContent(draft)) return latest;
+      return tx.orderForm.create({
+        data: {
+          artistId,
+          commissionTypeId,
+          status: OrderFormStatus.PUBLISHED,
+          version: (latest?.version ?? 0) + 1,
+          publishedAt: new Date(),
+          fields: { create: fieldCreates(toSaveFields(draft)) },
+        },
+        include: FORM_INCLUDE,
+      });
+    });
+    return toOrderFormDto(published);
+  }
+
+  /** Drops unpublished edits; the next draft starts from the live form. */
+  async discardDraft(
+    artistId: string,
+    commissionTypeId: string | null,
+  ): Promise<void> {
+    await this.db.orderForm.deleteMany({
+      where: { artistId, commissionTypeId, status: OrderFormStatus.DRAFT },
+    });
+  }
+
+  private latestPublished(
+    db: Tx | Database,
+    artistId: string,
+    commissionTypeId: string | null,
+  ): Promise<OrderFormRecord | null> {
+    return db.orderForm.findFirst({
+      where: {
+        artistId,
+        commissionTypeId,
+        status: OrderFormStatus.PUBLISHED,
+      },
+      orderBy: { version: 'desc' },
+      include: FORM_INCLUDE,
+    });
+  }
+
+  private async ensureDraft(
+    tx: Tx,
+    artistId: string,
+    commissionTypeId: string | null,
+  ): Promise<OrderFormRecord> {
+    const draft = await tx.orderForm.findFirst({
+      where: { artistId, commissionTypeId, status: OrderFormStatus.DRAFT },
+      include: FORM_INCLUDE,
+    });
+    if (draft) return draft;
+
+    const latest = await this.latestPublished(tx, artistId, commissionTypeId);
+    const fields = latest
+      ? toSaveFields(latest)
+      : buildDefaultOrderForm(
+          await this.pricing.getActive(artistId),
+          commissionTypeId,
+        );
+    return tx.orderForm.create({
+      data: {
+        artistId,
+        commissionTypeId,
+        status: OrderFormStatus.DRAFT,
+        version: latest?.version ?? 0,
+        fields: { create: fieldCreates(fields) },
+      },
+      include: FORM_INCLUDE,
+    });
+  }
+
+  private async assertType(commissionTypeId: string | null): Promise<void> {
+    if (!commissionTypeId) return;
+    const type = await this.db.commissionType.findUnique({
+      where: { id: commissionTypeId },
+      select: { id: true },
+    });
+    if (!type) throw new NotFoundException('Commission type not found');
+  }
+}
+
+function toSaveFields(form: OrderFormRecord): SaveOrderFormFieldDto[] {
+  return toOrderFormDto(form).fields.map((field) => ({
+    kind: field.kind,
+    systemKey: field.systemKey,
+    label: field.label,
+    help: field.help,
+    required: field.required,
+    config: field.config,
+    choices: field.choices.map((choice) => ({
+      label: choice.label,
+      imageUrl: choice.imageUrl,
+      priceMode: choice.priceMode,
+      amount: choice.amount,
+      maxAmount: choice.maxAmount,
+    })),
+  }));
+}

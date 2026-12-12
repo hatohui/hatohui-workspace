@@ -66,6 +66,7 @@ model User {
   commissionTypes             ArtistCommissionType[]      @relation("ArtistCommissionTypes")
   commissionOptions           CommissionOption[]          @relation("ArtistCommissionOptions")
   commissionAddons            CommissionAddon[]           @relation("ArtistCommissionAddons")
+  orderForms                  OrderForm[]                 @relation("ArtistOrderForms")
   commissionFollowers         CommissionFollower[]        @relation("ArtistFollowers")
   clientAccount               Client?                     @relation("ClientAccount")
   commissionStatusChanges     CommissionStatusHistory[]   @relation("CommissionStatusChangedBy")
@@ -497,6 +498,7 @@ model CommissionType {
   artistTypes ArtistCommissionType[]
   options     CommissionOption[]
   details     CommissionDetail[]
+  orderForms  OrderForm[]
 }
 
 /// An artist's enablement of a platform CommissionType. Existing only for
@@ -579,6 +581,97 @@ model CommissionAddon {
   updatedAt DateTime  @updatedAt
 
   @@unique([artistId, key])
+}
+
+enum OrderFormStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum OrderFormFieldKind {
+  SHORT_TEXT
+  LONG_TEXT
+  SINGLE_CHOICE
+  MULTI_CHOICE
+  CHECKBOX
+  NUMBER
+  DATE
+  IMAGES
+  CONTACT
+  GALLERY_CONSENT
+  TERMS
+}
+
+/// Fields the queue, the purge and the terms record depend on. They can be
+/// relabelled and moved, never deleted.
+enum OrderFormSystemKey {
+  IDEA
+  CONTACT
+  REFERENCES
+  GALLERY_CONSENT
+  TERMS
+}
+
+/// The questions a client answers when ordering one commission type, or the
+/// artist's default form (commissionTypeId null) for types without their own.
+/// Each scope has at most one DRAFT; publishing copies it into a new
+/// PUBLISHED row with the next version, so orders keep pointing at the form
+/// they were placed against.
+model OrderForm {
+  id       String @id @default(cuid())
+  artistId String
+  artist   User   @relation("ArtistOrderForms", fields: [artistId], references: [id], onDelete: Cascade)
+
+  commissionTypeId String?
+  commissionType   CommissionType? @relation(fields: [commissionTypeId], references: [id], onDelete: Cascade)
+
+  status      OrderFormStatus
+  version     Int             @default(0)
+  publishedAt DateTime?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  fields OrderFormField[]
+
+  @@index([artistId, commissionTypeId, status])
+}
+
+/// config holds the kind's simple limits and prices: maxLength, maxFiles,
+/// min, max, unitAmount (NUMBER), rushDays and rushAmount (DATE),
+/// privateFee (GALLERY_CONSENT), display (choices as cards or a dropdown).
+model OrderFormField {
+  id     String    @id @default(cuid())
+  formId String
+  form   OrderForm @relation(fields: [formId], references: [id], onDelete: Cascade)
+
+  kind      OrderFormFieldKind
+  systemKey OrderFormSystemKey?
+  label     String
+  help      String?
+  required  Boolean             @default(false)
+  position  Int
+  config    Json                @default("{}")
+
+  choices OrderFormChoice[]
+
+  @@index([formId, position])
+}
+
+/// One choice of a choice field, or the single price of a checkbox.
+/// amount is in minor units, or a whole percent when priceMode is PERCENTAGE.
+model OrderFormChoice {
+  id      String         @id @default(cuid())
+  fieldId String
+  field   OrderFormField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  label     String
+  imageUrl  String?
+  priceMode PriceMode @default(FIXED)
+  amount    Int       @default(0)
+  maxAmount Int?
+  position  Int
+
+  @@index([fieldId, position])
 }
 
 /// Singleton row (there is always exactly one) holding the rush-fee surcharge
