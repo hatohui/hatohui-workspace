@@ -9,6 +9,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Database } from '@/infra/db';
+import { isViewersOrder } from '@/modules/commissions/utils/viewers-order';
 import { Storage } from '@/infra/storage';
 import { EmailService } from '@/infra/email';
 import { USER_SETTING_TYPES } from '@/modules/user-settings/user-settings.constants';
@@ -363,9 +364,12 @@ export class CommissionsService {
     return this.withCommentsAndHistory(commission);
   }
 
-  async findByAccessCode(code: string): Promise<CommissionPublicDetailDto> {
+  async findByAccessCode(
+    code: string,
+    viewer: User | null = null,
+  ): Promise<CommissionPublicDetailDto> {
     const commission = await this.findByAccessCodeOrThrow(code);
-    const [comments, workOrder] = await Promise.all([
+    const [comments, workOrder, artist, plan] = await Promise.all([
       this.db.comment.findMany({
         where: {
           commissionId: commission.id,
@@ -375,6 +379,11 @@ export class CommissionsService {
         orderBy: { createdAt: 'desc' },
       }),
       this.workOrder(commission.artistId),
+      this.db.user.findUnique({
+        where: { id: commission.artistId },
+        select: { name: true },
+      }),
+      this.orderPlan.forClient(commission.id),
     ]);
     const index = workOrder.findIndex((item) => item.id === commission.id);
     return {
@@ -387,6 +396,12 @@ export class CommissionsService {
       comments: comments.map(toClientCommentDto),
       purgeAt:
         (await this.purge.purgeAtFor(commission.id))?.toISOString() ?? null,
+      clientEmail: commission.client.email,
+      artistName: artist?.name ?? '',
+      quoteSentAt: commission.detail?.quoteSentAt?.toISOString() ?? null,
+      plan,
+      isViewersOrder: viewer ? isViewersOrder(commission.client, viewer) : null,
+      viewerEmail: viewer?.email ?? null,
     };
   }
 

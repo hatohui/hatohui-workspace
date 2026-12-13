@@ -10,6 +10,7 @@ import type { CommissionPublicDetailDtoIdea } from './commissionPublicDetailDtoI
 import type { CommissionPublicDetailDtoPaymentStatus } from './commissionPublicDetailDtoPaymentStatus';
 import type { CommissionPublicDetailDtoStatus } from './commissionPublicDetailDtoStatus';
 import type { CommissionQueuePlacementDto } from './commissionQueuePlacementDto';
+import type { OrderPlanDto } from './orderPlanDto';
 import type { PasscodeSource } from './passcodeSource';
 
 export interface CommissionPublicDetailDto {
@@ -61,4 +62,23 @@ export interface CommissionPublicDetailDto {
      * @nullable
      */
   purgeAt: string | null;
+  clientEmail: string;
+  artistName: string;
+  /** @nullable */
+  quoteSentAt: string | null;
+  /**
+     * The order's stages and payment steps; null until the artist plans them
+     * @nullable
+     */
+  plan: OrderPlanDto | null;
+  /**
+     * Whether the signed-in viewer owns this order by email; null when signed out
+     * @nullable
+     */
+  isViewersOrder: boolean | null;
+  /**
+     * The signed-in viewer's own email; null when signed out
+     * @nullable
+     */
+  viewerEmail: string | null;
 }

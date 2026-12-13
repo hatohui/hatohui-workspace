@@ -1,4 +1,5 @@
-import { OrderDetail } from '@/components/orders/OrderDetail';
+import { ClientOrderPage } from '@/components/orders/ClientOrderPage';
+import { ORDER_PAGE_MAIN_CLASS } from '@/constants/queue';
 
 export default async function QueueDetailPage({
   params,
@@ -7,8 +8,8 @@ export default async function QueueDetailPage({
 }) {
   const { code } = await params;
   return (
-    <main className="mx-auto max-w-2xl px-6 py-10">
-      <OrderDetail code={code} />
+    <main className={ORDER_PAGE_MAIN_CLASS}>
+      <ClientOrderPage code={code} />
     </main>
   );
 }

@@ -32,6 +32,8 @@ html body[data-scroll-locked] {
   --night: #2b221d;
   --night-foreground: #faf5ec;
   --night-muted: #c9b9a3;
+  /* Coral that reads on the night band */
+  --night-accent: #f2a687;
   --muted: #f1e8d9;
   --muted-foreground: #5c5248;
   --border: #c9b593;
@@ -81,6 +83,7 @@ html body[data-scroll-locked] {
   --night: #12110f;
   --night-foreground: #e9e1d6;
   --night-muted: #aaa198;
+  --night-accent: #e8a183;
   --muted: #24211e;
   --muted-foreground: #8f867c;
   --border: #484038;
@@ -145,6 +148,7 @@ html body[data-scroll-locked] {
   --color-night: var(--night);
   --color-night-foreground: var(--night-foreground);
   --color-night-muted: var(--night-muted);
+  --color-night-accent: var(--night-accent);
   --shadow-card: var(--card-shadow);
   --shadow-raised:
     0 1px 2px rgb(31 26 22 / 0.08), 0 8px 24px -8px rgb(31 26 22 / 0.18);

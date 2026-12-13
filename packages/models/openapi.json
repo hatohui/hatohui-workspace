@@ -16169,6 +16169,200 @@
           "createdAt"
         ]
       },
+      "PaymentStatus": {
+        "type": "string",
+        "enum": [
+          "NOT_YET",
+          "REQUESTED",
+          "PARTIAL",
+          "FULL"
+        ],
+        "description": "From the steps; null when there are none"
+      },
+      "OrderStageState": {
+        "type": "string",
+        "enum": [
+          "DONE",
+          "CURRENT",
+          "NEXT",
+          "SKIPPED"
+        ]
+      },
+      "OrderStageDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "days": {
+            "type": "number",
+            "nullable": true,
+            "description": "Typical working days"
+          },
+          "position": {
+            "type": "number"
+          },
+          "startedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "doneAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderStageState"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "label",
+          "days",
+          "position",
+          "startedAt",
+          "doneAt",
+          "state"
+        ]
+      },
+      "PaymentAmountMode": {
+        "type": "string",
+        "enum": [
+          "PERCENT",
+          "FIXED"
+        ]
+      },
+      "OrderPaymentDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "stageId": {
+            "type": "string",
+            "nullable": true,
+            "description": "The stage it is due at; null means before delivery"
+          },
+          "stageLabel": {
+            "type": "string",
+            "nullable": true,
+            "description": "Label of that stage; null means before delivery"
+          },
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentAmountMode"
+              }
+            ]
+          },
+          "value": {
+            "type": "number",
+            "description": "Percent, or a sum in the currency's smallest unit"
+          },
+          "amount": {
+            "type": "number",
+            "description": "What is owed, in the currency's smallest unit"
+          },
+          "paidAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "isDue": {
+            "type": "boolean",
+            "description": "Whether the order has reached its stage"
+          }
+        },
+        "required": [
+          "id",
+          "stageId",
+          "stageLabel",
+          "mode",
+          "value",
+          "amount",
+          "paidAt",
+          "note",
+          "isDue"
+        ]
+      },
+      "OrderPlanDto": {
+        "type": "object",
+        "properties": {
+          "commissionId": {
+            "type": "string"
+          },
+          "planned": {
+            "type": "boolean",
+            "description": "Whether stages were copied onto the order"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "currentStageId": {
+            "type": "string",
+            "nullable": true,
+            "description": "The stage being worked on; null before work or once all are done"
+          },
+          "allDone": {
+            "type": "boolean",
+            "description": "Work started and every stage is done or skipped"
+          },
+          "total": {
+            "type": "number",
+            "description": "Sum of the steps, in the currency's smallest unit"
+          },
+          "paid": {
+            "type": "number",
+            "description": "Sum of paid steps, in the currency's smallest unit"
+          },
+          "paymentStatus": {
+            "nullable": true,
+            "description": "From the steps; null when there are none",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentStatus"
+              }
+            ]
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderStageDto"
+            }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderPaymentDto"
+            }
+          }
+        },
+        "required": [
+          "commissionId",
+          "planned",
+          "currency",
+          "currentStageId",
+          "allDone",
+          "total",
+          "paid",
+          "paymentStatus",
+          "stages",
+          "payments"
+        ]
+      },
       "CommissionPublicDetailDto": {
         "type": "object",
         "properties": {
@@ -16310,6 +16504,38 @@
             "type": "string",
             "nullable": true,
             "description": "When the retention purge is due; null if none is scheduled"
+          },
+          "clientEmail": {
+            "type": "string",
+            "example": "jane@example.com"
+          },
+          "artistName": {
+            "type": "string",
+            "example": "Hatohui"
+          },
+          "quoteSentAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "plan": {
+            "nullable": true,
+            "description": "The order's stages and payment steps; null until the artist plans them",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderPlanDto"
+              }
+            ]
+          },
+          "isViewersOrder": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "Whether the signed-in viewer owns this order by email; null when signed out"
+          },
+          "viewerEmail": {
+            "type": "string",
+            "nullable": true,
+            "description": "The signed-in viewer's own email; null when signed out"
           }
         },
         "required": [
@@ -16338,7 +16564,13 @@
           "clientName",
           "queue",
           "comments",
-          "purgeAt"
+          "purgeAt",
+          "clientEmail",
+          "artistName",
+          "quoteSentAt",
+          "plan",
+          "isViewersOrder",
+          "viewerEmail"
         ]
       },
       "AddReferenceAssetsDto": {
@@ -18345,200 +18577,6 @@
         },
         "required": [
           "fields"
-        ]
-      },
-      "PaymentStatus": {
-        "type": "string",
-        "enum": [
-          "NOT_YET",
-          "REQUESTED",
-          "PARTIAL",
-          "FULL"
-        ],
-        "description": "From the steps; null when there are none"
-      },
-      "OrderStageState": {
-        "type": "string",
-        "enum": [
-          "DONE",
-          "CURRENT",
-          "NEXT",
-          "SKIPPED"
-        ]
-      },
-      "OrderStageDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "key": {
-            "type": "string"
-          },
-          "label": {
-            "type": "string"
-          },
-          "days": {
-            "type": "number",
-            "nullable": true,
-            "description": "Typical working days"
-          },
-          "position": {
-            "type": "number"
-          },
-          "startedAt": {
-            "type": "string",
-            "nullable": true
-          },
-          "doneAt": {
-            "type": "string",
-            "nullable": true
-          },
-          "state": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/OrderStageState"
-              }
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "key",
-          "label",
-          "days",
-          "position",
-          "startedAt",
-          "doneAt",
-          "state"
-        ]
-      },
-      "PaymentAmountMode": {
-        "type": "string",
-        "enum": [
-          "PERCENT",
-          "FIXED"
-        ]
-      },
-      "OrderPaymentDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "stageId": {
-            "type": "string",
-            "nullable": true,
-            "description": "The stage it is due at; null means before delivery"
-          },
-          "stageLabel": {
-            "type": "string",
-            "nullable": true,
-            "description": "Label of that stage; null means before delivery"
-          },
-          "mode": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PaymentAmountMode"
-              }
-            ]
-          },
-          "value": {
-            "type": "number",
-            "description": "Percent, or a sum in the currency's smallest unit"
-          },
-          "amount": {
-            "type": "number",
-            "description": "What is owed, in the currency's smallest unit"
-          },
-          "paidAt": {
-            "type": "string",
-            "nullable": true
-          },
-          "note": {
-            "type": "string",
-            "nullable": true
-          },
-          "isDue": {
-            "type": "boolean",
-            "description": "Whether the order has reached its stage"
-          }
-        },
-        "required": [
-          "id",
-          "stageId",
-          "stageLabel",
-          "mode",
-          "value",
-          "amount",
-          "paidAt",
-          "note",
-          "isDue"
-        ]
-      },
-      "OrderPlanDto": {
-        "type": "object",
-        "properties": {
-          "commissionId": {
-            "type": "string"
-          },
-          "planned": {
-            "type": "boolean",
-            "description": "Whether stages were copied onto the order"
-          },
-          "currency": {
-            "type": "string"
-          },
-          "currentStageId": {
-            "type": "string",
-            "nullable": true,
-            "description": "The stage being worked on; null before work or once all are done"
-          },
-          "allDone": {
-            "type": "boolean",
-            "description": "Work started and every stage is done or skipped"
-          },
-          "total": {
-            "type": "number",
-            "description": "Sum of the steps, in the currency's smallest unit"
-          },
-          "paid": {
-            "type": "number",
-            "description": "Sum of paid steps, in the currency's smallest unit"
-          },
-          "paymentStatus": {
-            "nullable": true,
-            "description": "From the steps; null when there are none",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PaymentStatus"
-              }
-            ]
-          },
-          "stages": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OrderStageDto"
-            }
-          },
-          "payments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OrderPaymentDto"
-            }
-          }
-        },
-        "required": [
-          "commissionId",
-          "planned",
-          "currency",
-          "currentStageId",
-          "allDone",
-          "total",
-          "paid",
-          "paymentStatus",
-          "stages",
-          "payments"
         ]
       },
       "AddOrderStageDto": {

@@ -91,6 +91,24 @@ export class OrderPlanService {
   }
 
   /**
+   * The plan as the client sees it: null until it exists, and without the
+   * artist's private payment notes.
+   */
+  async forClient(commissionId: string): Promise<OrderPlanDto | null> {
+    const order = await this.db.commission.findUnique({
+      where: { id: commissionId },
+      select: orderSelect,
+    });
+    if (!order) return null;
+    const plan = await this.read(order);
+    if (!plan.planned) return null;
+    return {
+      ...plan,
+      payments: plan.payments.map((payment) => ({ ...payment, note: null })),
+    };
+  }
+
+  /**
    * Copies the artist's stages and payment steps onto the order if it has
    * none yet, so the quote email and the order page show the same plan.
    */

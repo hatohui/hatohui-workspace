@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useTranslation } from '@hatohui/i18n';
 import {
   useMarkCommissionSeenByClient,
@@ -21,6 +21,8 @@ export interface OrderApproval {
 
 export interface OrderUpdatePostData {
   id: string;
+  isRequest: boolean;
+  isNew: boolean;
   progressId?: string;
   date: string;
   title: string | null;
@@ -36,10 +38,10 @@ export function useOrderUpdates(
   code: string,
   commission: CommissionPublicDetailDto,
   lookup: ReturnType<typeof useCommissionCodeLookup>,
+  isNewestFirst: boolean,
 ) {
   const { t } = useTranslation('art');
   const progress = useCommissionProgressByAccessCode(code);
-  const [isNewestFirst, setIsNewestFirst] = useState(true);
   const upload = useClientAttachmentUpload(code);
   const { mutate: markSeen } = useMarkCommissionSeenByClient();
   useMarkSeenOnce(
@@ -51,6 +53,8 @@ export function useOrderUpdates(
     () => [
       {
         id: commission.id,
+        isRequest: true,
+        isNew: false,
         date: commission.createdAt,
         title: t('orders.requestPost'),
         description: null,
@@ -62,6 +66,8 @@ export function useOrderUpdates(
       },
       ...progress.items.map((item) => ({
         id: item.id,
+        isRequest: false,
+        isNew: item.seenByClientAt === null,
         progressId: item.id,
         date: item.createdAt,
         title: item.title,
@@ -88,14 +94,9 @@ export function useOrderUpdates(
   return {
     posts,
     upload,
-    isNewestFirst,
-    flipOrder: () => setIsNewestFirst((value) => !value),
     isLoading: progress.isLoading,
     hasProgress: progress.items.length > 0,
     comment: (post: OrderUpdatePostData, input: CommentInput) =>
       lookup.addNote(input, post.progressId),
-    approve: (post: OrderUpdatePostData) => {
-      if (post.progressId) void lookup.approve(post.progressId);
-    },
   };
 }
