@@ -191,7 +191,7 @@ export function StagePlanEditor({
     return (
       <div
         aria-busy
-        className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]"
+        className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]"
       >
         <div className="space-y-2">
           <Skeleton className="h-5 w-64 rounded-md" />
@@ -351,7 +351,7 @@ export function StagePlanEditor({
   };
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="space-y-3">
         <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <p className="flex items-center gap-2 text-[13px] text-text-2">

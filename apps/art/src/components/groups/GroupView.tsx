@@ -41,10 +41,10 @@ export function GroupView({ code }: { code: string }) {
           {group.commissions.map((commission) => (
             <li
               key={commission.id}
-              className="flex items-center justify-between rounded-md bg-card p-2 text-sm"
+              className="flex items-center justify-between gap-3 rounded-md bg-card p-2 text-sm"
             >
-              <span>{commission.clientName}</span>
-              <span className="text-muted-foreground">
+              <span className="min-w-0 truncate">{commission.clientName}</span>
+              <span className="shrink-0 text-muted-foreground">
                 {t(`commission.status.${commission.status}`)}
               </span>
             </li>

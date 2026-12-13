@@ -13,7 +13,7 @@ export function KanbanBoard() {
       {isLoading ? (
         <KanbanBoardSkeleton />
       ) : (
-        <div className="flex gap-4 overflow-x-auto pb-4">
+        <div className="flex flex-col gap-4 pb-4 md:flex-row md:overflow-x-auto">
           {COMMISSION_KANBAN_COLUMNS.map((status) => (
             <KanbanColumn
               key={status}

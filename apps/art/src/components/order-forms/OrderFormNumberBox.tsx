@@ -66,7 +66,7 @@ export function OrderFormNumberBox({
           setText(event.target.value);
           onChange(parse(event.target.value));
         }}
-        className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-text-3"
+        className="w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-text-3"
       />
       {suffix && <span className="shrink-0 text-text-2">{suffix}</span>}
     </div>

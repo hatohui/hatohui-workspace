@@ -50,7 +50,7 @@ export function QueueBoard({
     );
 
   return (
-    <div className="grid gap-8 lg:grid-cols-3 lg:items-start lg:gap-5">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:items-start lg:gap-5">
       {queue.columns.map((column) => (
         <QueueColumn
           key={column.stage}
@@ -74,7 +74,7 @@ function QueueBoardSkeleton() {
 /** Placeholder columns, without their own loading announcement. */
 export function QueueColumnsSkeleton() {
   return (
-    <div className="grid gap-8 lg:grid-cols-3 lg:items-start lg:gap-5">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:items-start lg:gap-5">
       {QUEUE_COLUMN_ORDER.map((stage, column) => (
         <div
           key={stage}

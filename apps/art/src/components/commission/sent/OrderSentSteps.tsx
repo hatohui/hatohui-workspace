@@ -14,7 +14,7 @@ export function OrderSentSteps() {
       <h2 id="order-sent-coming" className="text-[15px] font-semibold">
         {t('commission.sent.comingTitle')}
       </h2>
-      <ol className="grid gap-5 sm:grid-cols-3 sm:gap-6">
+      <ol className="grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
         {ORDER_SENT_STEPS.map(({ key, icon }) => {
           const Icon = ICONS[icon];
           return (

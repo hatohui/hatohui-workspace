@@ -97,9 +97,9 @@ function GroupCard({
               {group.members.map((member) => (
                 <li
                   key={member.clientId}
-                  className="flex items-center justify-between rounded-md bg-card p-2 text-sm"
+                  className="flex items-center justify-between gap-3 rounded-md bg-card p-2 text-sm"
                 >
-                  <span>
+                  <span className="min-w-0 break-words">
                     {member.name} · {member.email}
                   </span>
                   <Button

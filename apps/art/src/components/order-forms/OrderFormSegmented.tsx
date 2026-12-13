@@ -36,7 +36,7 @@ export function OrderFormSegmented<T extends string>({
         <label
           key={option.value}
           className={cn(
-            'flex min-h-9 cursor-pointer items-center justify-center rounded-md px-4 font-medium text-text-2 transition-colors',
+            'flex min-h-9 flex-1 cursor-pointer items-center justify-center rounded-md px-4 font-medium text-text-2 transition-colors',
             'has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50',
             value === option.value
               ? 'bg-surface font-semibold text-foreground shadow-card'

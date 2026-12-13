@@ -45,7 +45,7 @@ export function OrderContactCard({
             : t('orders.settings.contactHint')}
         </p>
       </div>
-      <div className="grid gap-2 sm:grid-cols-[12rem_1fr_auto]">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-[12rem_1fr_auto]">
         <Select
           value={preferences.platform}
           onValueChange={preferences.setPlatform}

@@ -336,7 +336,7 @@ export function OrderFormsBuilder() {
           {t('app.orderForms.title')}
         </h1>
         {ownForm && doc && (
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2 sm:w-auto">
             <OrderFormSaveStatus
               status={builder.status}
               problemCount={builder.problems.length}
@@ -365,43 +365,46 @@ export function OrderFormsBuilder() {
                 </TooltipContent>
               </Tooltip>
             )}
-            {!onStages && (
-              <OrderFormSegmented
-                label={t('app.orderForms.mode.label')}
-                value={mode}
-                options={[
-                  { value: 'edit', label: t('app.orderForms.mode.edit') },
-                  {
-                    value: 'preview',
-                    label: t('app.orderForms.mode.preview'),
-                  },
-                ]}
-                onChange={setMode}
-              />
-            )}
-            {canPublish ? (
-              <Button
-                type="button"
-                onClick={() => {
-                  setPublishFailed(false);
-                  setPublishOpen(true);
-                }}
-                className={PRIMARY_BUTTON_CLASS}
-              >
-                <Send aria-hidden />
-                {t('app.orderForms.publish')}
-              </Button>
-            ) : (
-              <Button
-                type="button"
-                variant="secondary"
-                disabled
-                className="h-11 rounded-lg px-5 text-[15px] font-semibold"
-              >
-                <Check aria-hidden />
-                {t('app.orderForms.status.published')}
-              </Button>
-            )}
+            <div className="flex w-full items-center gap-3 sm:w-auto">
+              {!onStages && (
+                <OrderFormSegmented
+                  className="flex-1 sm:flex-none"
+                  label={t('app.orderForms.mode.label')}
+                  value={mode}
+                  options={[
+                    { value: 'edit', label: t('app.orderForms.mode.edit') },
+                    {
+                      value: 'preview',
+                      label: t('app.orderForms.mode.preview'),
+                    },
+                  ]}
+                  onChange={setMode}
+                />
+              )}
+              {canPublish ? (
+                <Button
+                  type="button"
+                  onClick={() => {
+                    setPublishFailed(false);
+                    setPublishOpen(true);
+                  }}
+                  className={PRIMARY_BUTTON_CLASS}
+                >
+                  <Send aria-hidden />
+                  {t('app.orderForms.publish')}
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled
+                  className="h-11 rounded-lg px-5 text-[15px] font-semibold"
+                >
+                  <Check aria-hidden />
+                  {t('app.orderForms.status.published')}
+                </Button>
+              )}
+            </div>
           </div>
         )}
       </header>
@@ -436,7 +439,7 @@ export function OrderFormsBuilder() {
         {isLoading ? (
           <div
             aria-busy
-            className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]"
+            className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]"
           >
             <div className="space-y-2">
               {[0, 1, 2, 3].map((row) => (
@@ -465,7 +468,7 @@ export function OrderFormsBuilder() {
           ) : mode === 'preview' ? (
             <OrderFormPreview doc={doc} money={money} labels={labels} />
           ) : (
-            <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
               <OrderFormQuestionList
                 fields={visibleFields}
                 openKey={openKey}

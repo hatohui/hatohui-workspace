@@ -30,7 +30,7 @@ export function ArtistOrderSkeleton() {
           ))}
         </div>
       </div>
-      <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="space-y-4">
           <Skeleton className="h-40 w-full rounded-xl" />
           <div className={`${CARD_CLASS} space-y-3 p-6`}>
