@@ -1222,14 +1222,15 @@
       "dashboard": "Home",
       "commissionOpening": "Commission opening",
       "backToSite": "Back to site",
-      "commissions": "Commissions",
+      "commissions": "Orders",
       "gallery": "Gallery",
       "projects": "Projects",
       "groups": "Groups",
       "configure": "Configure",
       "about": "About page",
       "faq": "Q&A",
-      "orderForms": "Order forms"
+      "orderForms": "Order forms",
+      "requests": "Requests"
     },
     "commissionSettings": {
       "title": "Commission settings",
@@ -1282,7 +1283,8 @@
         "add": "Add example images",
         "uploadFailed": "Couldn't upload that image."
       },
-      "priceMustBePositive": "Enter a price above 0."
+      "priceMustBePositive": "Enter a price above 0.",
+      "declineEmail": "Email clients when I decline their request"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -1372,7 +1374,7 @@
       "quoteSent": "Quote sent"
     },
     "commissions": {
-      "title": "Commissions",
+      "title": "Orders",
       "tabs": {
         "requests": "Requests",
         "queue": "Queue",
@@ -1748,6 +1750,97 @@
           "none": "No new ideas for these stages."
         }
       }
+    },
+    "inbox": {
+      "title": "Requests",
+      "tabs": {
+        "pending": "Pending",
+        "accepted": "Accepted",
+        "declined": "Declined"
+      },
+      "search": {
+        "placeholder": "Search by client or email",
+        "none": "No requests match \"{{query}}\"",
+        "clear": "Clear search"
+      },
+      "sort": {
+        "label": "Sort requests",
+        "firstCome": "First come, first served",
+        "deadline": "Soonest deadline",
+        "custom": "My own order"
+      },
+      "view": {
+        "label": "Show as",
+        "cards": "Cards",
+        "table": "Table"
+      },
+      "opening": {
+        "options": "Opening settings"
+      },
+      "card": {
+        "email": "Email",
+        "rush": "Rush",
+        "noRush": "No rush",
+        "by": "By {{date}}",
+        "accept": "Accept",
+        "decline": "Decline",
+        "acceptName": "Accept {{name}}",
+        "declineName": "Decline {{name}}",
+        "restore": "Restore",
+        "restoreName": "Restore {{name}}",
+        "reference": "Reference on {{host}}"
+      },
+      "columns": {
+        "client": "Client",
+        "reference": "Reference",
+        "idea": "Idea",
+        "deadline": "Deadline",
+        "price": "Price",
+        "actions": "Actions"
+      },
+      "accepted": {
+        "needsQuote": "Needs a quote",
+        "waiting": "Waiting for {{name}}",
+        "acceptedAgo": "Accepted {{ago}}",
+        "quoteSentOn": "Quote sent {{date}}"
+      },
+      "declined": {
+        "declinedAgo": "Declined {{ago}}",
+        "emailSent": "Declined {{ago}} · email sent"
+      },
+      "undo": {
+        "accepted": "Accepted {{name}}.",
+        "declined": "Declined {{name}}.",
+        "declinedEmail": "They get an email in a minute unless you undo.",
+        "undo": "Undo",
+        "dismiss": "Dismiss",
+        "restored": "{{name}} is back in Pending.",
+        "failed": "That didn't save."
+      },
+      "empty": {
+        "pending": "No new requests right now.",
+        "accepted": "No accepted requests waiting on a quote.",
+        "declined": "Nothing declined.",
+        "copyLink": "Copy order form link",
+        "copied": "Link copied",
+        "copyFailed": "Couldn't copy the link. Try again."
+      },
+      "error": {
+        "title": "I couldn't load your requests.",
+        "body": "Check your connection and try again.",
+        "retry": "Try again"
+      },
+      "drag": {
+        "handle": "Move {{name}}",
+        "failed": "Your new order didn't save.",
+        "instructions": "Press Space to pick up a request, use the arrow keys to move it, then Space to drop it or Escape to cancel.",
+        "picked": "Picked up {{name}}, place {{place}}.",
+        "over": "{{name}} moved to place {{place}}.",
+        "dropped": "{{name}} dropped at place {{place}}.",
+        "cancelled": "Moving {{name}} cancelled."
+      },
+      "loading": "Loading requests",
+      "more": "Show more"
     }
   },
   "imageViewer": {

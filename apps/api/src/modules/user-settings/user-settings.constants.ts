@@ -33,6 +33,10 @@ export const USER_SETTING_TYPES = {
     scope: AppScope.ART,
     type: 'art.commission.autoaccept',
   },
+  commissionDeclineEmail: {
+    scope: AppScope.ART,
+    type: 'art.commission.declineemail',
+  },
   commissionPaymentMethods: {
     scope: AppScope.ART,
     type: 'art.commission.paymentmethods',

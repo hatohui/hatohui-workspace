@@ -10,7 +10,7 @@ import { KanbanBoard } from './KanbanBoard';
 
 export function CommissionsHub() {
   const { t } = useTranslation('art');
-  const { tab, setTab } = useTabParam(COMMISSION_HUB_TABS, 'requests');
+  const { tab, setTab } = useTabParam(COMMISSION_HUB_TABS, 'queue');
 
   return (
     <div className="space-y-6">
@@ -25,9 +25,6 @@ export function CommissionsHub() {
             </TabsTrigger>
           ))}
         </TabsList>
-        <TabsContent value="requests">
-          <CommissionRequestsView view="requests" />
-        </TabsContent>
         <TabsContent value="queue">
           <KanbanBoard />
         </TabsContent>

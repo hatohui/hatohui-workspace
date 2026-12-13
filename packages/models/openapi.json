@@ -2016,6 +2016,7 @@
                 "NOTIFICATION_EMAIL",
                 "STORAGE_DELETE",
                 "COMMISSION_PURGE",
+                "COMMISSION_DECLINE_EMAIL",
                 "TRAVEL_DISH_THUMBNAIL",
                 "TRAVEL_RECOMMENDATION_IMAGE_THUMBNAIL",
                 "TRAVEL_EVENT_THUMBNAIL",
@@ -5077,11 +5078,13 @@
             "name": "view",
             "required": false,
             "in": "query",
-            "description": "Workspace grouping: new requests, accepted work in progress, or finished/declined",
+            "description": "Workspace grouping: new requests, accepted before work starts, declined, work in progress, or finished",
             "schema": {
               "type": "string",
               "enum": [
                 "requests",
+                "accepted",
+                "declined",
                 "active",
                 "past"
               ]
@@ -5420,6 +5423,53 @@
           }
         },
         "summary": "Client leaves a note (e.g. confirming a sketch)",
+        "tags": [
+          "commissions"
+        ]
+      }
+    },
+    "/commissions/inbox-counts": {
+      "get": {
+        "operationId": "commissionInboxCounts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommissionInboxCountsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "How many requests are pending, accepted and declined",
+        "tags": [
+          "commissions"
+        ]
+      }
+    },
+    "/commissions/priority-order": {
+      "put": {
+        "operationId": "setCommissionPriorityOrder",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommissionPriorityOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Save your custom order for requests, first to last",
         "tags": [
           "commissions"
         ]
@@ -12499,6 +12549,7 @@
               "NOTIFICATION_EMAIL",
               "STORAGE_DELETE",
               "COMMISSION_PURGE",
+              "COMMISSION_DECLINE_EMAIL",
               "TRAVEL_DISH_THUMBNAIL",
               "TRAVEL_RECOMMENDATION_IMAGE_THUMBNAIL",
               "TRAVEL_EVENT_THUMBNAIL",
@@ -15356,6 +15407,15 @@
             "nullable": true,
             "description": "When a quote was last sent to the client"
           },
+          "declineEmailSentAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "When the optional decline email went out"
+          },
+          "statusChangedAt": {
+            "type": "string",
+            "description": "When the status last changed, or when it was sent"
+          },
           "clientName": {
             "type": "string",
             "example": "Jane Doe"
@@ -15451,6 +15511,8 @@
           "estimateLow",
           "estimateHigh",
           "quoteSentAt",
+          "declineEmailSentAt",
+          "statusChangedAt",
           "clientName",
           "clientEmail",
           "preferredContactMethod",
@@ -15711,6 +15773,15 @@
             "nullable": true,
             "description": "When a quote was last sent to the client"
           },
+          "declineEmailSentAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "When the optional decline email went out"
+          },
+          "statusChangedAt": {
+            "type": "string",
+            "description": "When the status last changed, or when it was sent"
+          },
           "clientName": {
             "type": "string",
             "example": "Jane Doe"
@@ -15802,6 +15873,8 @@
           "estimateLow",
           "estimateHigh",
           "quoteSentAt",
+          "declineEmailSentAt",
+          "statusChangedAt",
           "clientName",
           "clientEmail",
           "preferredContactMethod",
@@ -16810,6 +16883,42 @@
           "hasMore"
         ]
       },
+      "CommissionInboxCountsDto": {
+        "type": "object",
+        "properties": {
+          "pending": {
+            "type": "number",
+            "description": "New requests waiting for a yes or no"
+          },
+          "accepted": {
+            "type": "number",
+            "description": "Accepted, before work starts"
+          },
+          "declined": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "pending",
+          "accepted",
+          "declined"
+        ]
+      },
+      "CommissionPriorityOrderDto": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "description": "Commission ids, first to last",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ids"
+        ]
+      },
       "CommissionStatusHistoryDto": {
         "type": "object",
         "properties": {
@@ -17029,6 +17138,15 @@
             "nullable": true,
             "description": "When a quote was last sent to the client"
           },
+          "declineEmailSentAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "When the optional decline email went out"
+          },
+          "statusChangedAt": {
+            "type": "string",
+            "description": "When the status last changed, or when it was sent"
+          },
           "clientName": {
             "type": "string",
             "example": "Jane Doe"
@@ -17137,6 +17255,8 @@
           "estimateLow",
           "estimateHigh",
           "quoteSentAt",
+          "declineEmailSentAt",
+          "statusChangedAt",
           "clientName",
           "clientEmail",
           "preferredContactMethod",
@@ -17737,6 +17857,10 @@
             "type": "boolean",
             "description": "Skip manual triage — accept submissions automatically"
           },
+          "declineEmail": {
+            "type": "boolean",
+            "description": "Email clients when their request is declined"
+          },
           "notificationEmail": {
             "type": "string",
             "nullable": true,
@@ -17766,6 +17890,7 @@
         "required": [
           "currency",
           "autoAccept",
+          "declineEmail",
           "notificationEmail",
           "paymentMethods",
           "retentionDays",
@@ -17820,6 +17945,9 @@
             "example": "USD"
           },
           "autoAccept": {
+            "type": "boolean"
+          },
+          "declineEmail": {
             "type": "boolean"
           },
           "notificationEmail": {

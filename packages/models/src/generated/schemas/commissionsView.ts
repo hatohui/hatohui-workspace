@@ -11,6 +11,8 @@ export type CommissionsView = typeof CommissionsView[keyof typeof CommissionsVie
 
 export const CommissionsView = {
   requests: 'requests',
+  accepted: 'accepted',
+  declined: 'declined',
   active: 'active',
   past: 'past',
 } as const;

@@ -29,6 +29,8 @@ import type {
   CommentDto,
   CommissionDetailDto,
   CommissionDto,
+  CommissionInboxCountsDto,
+  CommissionPriorityOrderDto,
   CommissionPublicDetailDto,
   CommissionPublicDto,
   CommissionQueueDto,
@@ -1039,6 +1041,200 @@ export const useAddClientCommissionNote = <TError = unknown,
         TContext
       > => {
       return useMutation(getAddClientCommissionNoteMutationOptions(options), queryClient);
+    }
+    export type commissionInboxCountsResponse200 = {
+  data: CommissionInboxCountsDto
+  status: 200
+}
+
+export type commissionInboxCountsResponseSuccess = (commissionInboxCountsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type commissionInboxCountsResponse = (commissionInboxCountsResponseSuccess)
+
+export const getCommissionInboxCountsUrl = () => {
+
+
+
+
+  return `/commissions/inbox-counts`
+}
+
+/**
+ * @summary How many requests are pending, accepted and declined
+ */
+export const commissionInboxCounts = async ( options?: RequestInit): Promise<commissionInboxCountsResponse> => {
+
+  return customFetch<commissionInboxCountsResponse>(getCommissionInboxCountsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getCommissionInboxCountsQueryKey = () => {
+    return [
+    `/commissions/inbox-counts`
+    ] as const;
+    }
+
+
+export const getCommissionInboxCountsQueryOptions = <TData = Awaited<ReturnType<typeof commissionInboxCounts>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof commissionInboxCounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getCommissionInboxCountsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof commissionInboxCounts>>> = ({ signal }) => commissionInboxCounts({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof commissionInboxCounts>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type CommissionInboxCountsQueryResult = NonNullable<Awaited<ReturnType<typeof commissionInboxCounts>>>
+export type CommissionInboxCountsQueryError = unknown
+
+
+export function useCommissionInboxCounts<TData = Awaited<ReturnType<typeof commissionInboxCounts>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof commissionInboxCounts>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof commissionInboxCounts>>,
+          TError,
+          Awaited<ReturnType<typeof commissionInboxCounts>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCommissionInboxCounts<TData = Awaited<ReturnType<typeof commissionInboxCounts>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof commissionInboxCounts>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof commissionInboxCounts>>,
+          TError,
+          Awaited<ReturnType<typeof commissionInboxCounts>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCommissionInboxCounts<TData = Awaited<ReturnType<typeof commissionInboxCounts>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof commissionInboxCounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary How many requests are pending, accepted and declined
+ */
+
+export function useCommissionInboxCounts<TData = Awaited<ReturnType<typeof commissionInboxCounts>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof commissionInboxCounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getCommissionInboxCountsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type setCommissionPriorityOrderResponse204 = {
+  data: void
+  status: 204
+}
+
+export type setCommissionPriorityOrderResponseSuccess = (setCommissionPriorityOrderResponse204) & {
+  headers: Headers;
+};
+;
+
+export type setCommissionPriorityOrderResponse = (setCommissionPriorityOrderResponseSuccess)
+
+export const getSetCommissionPriorityOrderUrl = () => {
+
+
+
+
+  return `/commissions/priority-order`
+}
+
+/**
+ * @summary Save your custom order for requests, first to last
+ */
+export const setCommissionPriorityOrder = async (commissionPriorityOrderDto: CommissionPriorityOrderDto, options?: RequestInit): Promise<setCommissionPriorityOrderResponse> => {
+
+  return customFetch<setCommissionPriorityOrderResponse>(getSetCommissionPriorityOrderUrl(),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(commissionPriorityOrderDto)
+  }
+);}
+
+
+
+
+
+export const getSetCommissionPriorityOrderMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof setCommissionPriorityOrder>>, TError,{data: CommissionPriorityOrderDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof setCommissionPriorityOrder>>, TError,{data: CommissionPriorityOrderDto}, TContext> => {
+
+const mutationKey = ['setCommissionPriorityOrder'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof setCommissionPriorityOrder>>, {data: CommissionPriorityOrderDto}> = (props) => {
+          const {data} = props ?? {};
+
+          return  setCommissionPriorityOrder(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SetCommissionPriorityOrderMutationResult = NonNullable<Awaited<ReturnType<typeof setCommissionPriorityOrder>>>
+    export type SetCommissionPriorityOrderMutationBody = CommissionPriorityOrderDto
+    export type SetCommissionPriorityOrderMutationError = unknown
+
+    /**
+ * @summary Save your custom order for requests, first to last
+ */
+export const useSetCommissionPriorityOrder = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof setCommissionPriorityOrder>>, TError,{data: CommissionPriorityOrderDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof setCommissionPriorityOrder>>,
+        TError,
+        {data: CommissionPriorityOrderDto},
+        TContext
+      > => {
+      return useMutation(getSetCommissionPriorityOrderMutationOptions(options), queryClient);
     }
     export type markCommissionSeenByArtistResponse204 = {
   data: void

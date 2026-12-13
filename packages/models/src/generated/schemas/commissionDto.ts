@@ -97,6 +97,13 @@ export interface CommissionDto {
      * @nullable
      */
   quoteSentAt: string | null;
+  /**
+     * When the optional decline email went out
+     * @nullable
+     */
+  declineEmailSentAt: string | null;
+  /** When the status last changed, or when it was sent */
+  statusChangedAt: string;
   clientName: string;
   clientEmail: string;
   preferredContactMethod: CommissionDtoPreferredContactMethod;

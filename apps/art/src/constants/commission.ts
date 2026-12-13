@@ -21,7 +21,7 @@ export const COMMISSION_KANBAN_COLUMNS: CommissionDtoStatus[] = [
   CommissionDtoStatus.ONGOING,
 ];
 
-export const COMMISSION_HUB_TABS = ['requests', 'queue', 'past'] as const;
+export const COMMISSION_HUB_TABS = ['queue', 'past'] as const;
 
 export type CommissionListView = 'requests' | 'past';
 

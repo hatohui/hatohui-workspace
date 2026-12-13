@@ -1197,14 +1197,15 @@
       "dashboard": "Trang chủ",
       "commissionOpening": "Đợt nhận commission",
       "backToSite": "Về trang chính",
-      "commissions": "Đơn đặt tranh",
+      "commissions": "Đơn hàng",
       "gallery": "Thư viện",
       "projects": "Dự án",
       "groups": "Nhóm",
       "configure": "Thiết lập",
       "about": "Trang giới thiệu",
       "faq": "Hỏi đáp",
-      "orderForms": "Mẫu đặt tranh"
+      "orderForms": "Mẫu đặt tranh",
+      "requests": "Yêu cầu"
     },
     "commissionSettings": {
       "title": "Cài đặt commission",
@@ -1257,7 +1258,8 @@
         "add": "Thêm ảnh mẫu",
         "uploadFailed": "Không tải ảnh lên được."
       },
-      "priceMustBePositive": "Nhập giá lớn hơn 0."
+      "priceMustBePositive": "Nhập giá lớn hơn 0.",
+      "declineEmail": "Gửi email cho khách khi tôi từ chối yêu cầu"
     },
     "dashboard": {
       "title": "Bảng điều khiển",
@@ -1347,7 +1349,7 @@
       "quoteSent": "Đã gửi báo giá"
     },
     "commissions": {
-      "title": "Đơn đặt tranh",
+      "title": "Đơn hàng",
       "tabs": {
         "requests": "Yêu cầu",
         "queue": "Đang làm",
@@ -1717,6 +1719,97 @@
           "none": "Không có gợi ý mới cho các công đoạn này."
         }
       }
+    },
+    "inbox": {
+      "title": "Yêu cầu",
+      "tabs": {
+        "pending": "Đang chờ",
+        "accepted": "Đã nhận",
+        "declined": "Đã từ chối"
+      },
+      "search": {
+        "placeholder": "Tìm theo tên khách hoặc email",
+        "none": "Không có yêu cầu nào khớp với \"{{query}}\"",
+        "clear": "Xoá tìm kiếm"
+      },
+      "sort": {
+        "label": "Sắp xếp",
+        "firstCome": "Đến trước, làm trước",
+        "deadline": "Hạn gần nhất",
+        "custom": "Thứ tự của tôi"
+      },
+      "view": {
+        "label": "Hiển thị",
+        "cards": "Thẻ",
+        "table": "Bảng"
+      },
+      "opening": {
+        "options": "Cài đặt mở nhận"
+      },
+      "card": {
+        "email": "Email",
+        "rush": "Gấp",
+        "noRush": "Không gấp",
+        "by": "Trước {{date}}",
+        "accept": "Nhận",
+        "decline": "Từ chối",
+        "acceptName": "Nhận yêu cầu của {{name}}",
+        "declineName": "Từ chối {{name}}",
+        "restore": "Khôi phục",
+        "restoreName": "Khôi phục {{name}}",
+        "reference": "Tham khảo trên {{host}}"
+      },
+      "columns": {
+        "client": "Khách",
+        "reference": "Tham khảo",
+        "idea": "Ý tưởng",
+        "deadline": "Hạn",
+        "price": "Giá",
+        "actions": "Thao tác"
+      },
+      "accepted": {
+        "needsQuote": "Cần báo giá",
+        "waiting": "Chờ {{name}}",
+        "acceptedAgo": "Đã nhận {{ago}}",
+        "quoteSentOn": "Đã gửi báo giá {{date}}"
+      },
+      "declined": {
+        "declinedAgo": "Đã từ chối {{ago}}",
+        "emailSent": "Đã từ chối {{ago}} · đã gửi email"
+      },
+      "undo": {
+        "accepted": "Đã nhận {{name}}.",
+        "declined": "Đã từ chối {{name}}.",
+        "declinedEmail": "Họ sẽ nhận email sau một phút nếu bạn không hoàn tác.",
+        "undo": "Hoàn tác",
+        "dismiss": "Đóng",
+        "restored": "{{name}} đã quay lại Đang chờ.",
+        "failed": "Chưa lưu được."
+      },
+      "empty": {
+        "pending": "Hiện chưa có yêu cầu mới.",
+        "accepted": "Không có yêu cầu nào đang chờ báo giá.",
+        "declined": "Chưa từ chối yêu cầu nào.",
+        "copyLink": "Sao chép link đặt hàng",
+        "copied": "Đã sao chép",
+        "copyFailed": "Không sao chép được link. Hãy thử lại."
+      },
+      "error": {
+        "title": "Mình chưa tải được các yêu cầu.",
+        "body": "Kiểm tra kết nối rồi thử lại.",
+        "retry": "Thử lại"
+      },
+      "drag": {
+        "handle": "Di chuyển {{name}}",
+        "failed": "Thứ tự mới chưa được lưu.",
+        "instructions": "Nhấn Space để chọn một yêu cầu, dùng phím mũi tên để di chuyển, rồi nhấn Space để thả hoặc Escape để huỷ.",
+        "picked": "Đã chọn {{name}}, vị trí {{place}}.",
+        "over": "{{name}} đã chuyển tới vị trí {{place}}.",
+        "dropped": "Đã thả {{name}} ở vị trí {{place}}.",
+        "cancelled": "Đã huỷ di chuyển {{name}}."
+      },
+      "loading": "Đang tải yêu cầu",
+      "more": "Xem thêm"
     }
   },
   "imageViewer": {

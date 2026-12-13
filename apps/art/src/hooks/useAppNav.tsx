@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import {
   CircleHelp,
+  ClipboardList,
   FolderKanban,
   Images,
   Inbox,
@@ -47,7 +48,8 @@ export function useAppNav(): AppNavItem[] {
 
   return [
     home,
-    item('/app/commissions', 'commissions', <Inbox />),
+    item('/app/requests', 'requests', <Inbox />),
+    item('/app/commissions', 'commissions', <ClipboardList />),
     item('/app/order-forms', 'orderForms', <ListChecks />),
     item('/app/gallery', 'gallery', <Images />),
     item('/app/projects', 'projects', <FolderKanban />),

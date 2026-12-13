@@ -41,6 +41,7 @@ export function CommissionArtSettingsForm({
     initial.currency,
   );
   const [autoAccept, setAutoAccept] = useState(initial.autoAccept);
+  const [declineEmail, setDeclineEmail] = useState(initial.declineEmail);
   const [retentionDays, setRetentionDays] = useState(
     String(initial.retentionDays),
   );
@@ -63,6 +64,7 @@ export function CommissionArtSettingsForm({
       await onSave({
         currency,
         autoAccept,
+        declineEmail,
         retentionDays: Number(retentionDays),
         galleryPostDefault,
         privateFee: privateFee.trim() ? Number(privateFee) : null,
@@ -128,6 +130,17 @@ export function CommissionArtSettingsForm({
         />
         <Label htmlFor="art-auto-accept">
           {t('app.commissionSettings.autoAccept')}
+        </Label>
+      </div>
+
+      <div className="flex items-center gap-3">
+        <Switch
+          id="art-decline-email"
+          checked={declineEmail}
+          onCheckedChange={setDeclineEmail}
+        />
+        <Label htmlFor="art-decline-email">
+          {t('app.commissionSettings.declineEmail')}
         </Label>
       </div>
 

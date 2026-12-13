@@ -204,6 +204,18 @@ export class CommissionDto {
   })
   quoteSentAt: string | null;
 
+  @ApiProperty({
+    nullable: true,
+    type: String,
+    description: 'When the optional decline email went out',
+  })
+  declineEmailSentAt: string | null;
+
+  @ApiProperty({
+    description: 'When the status last changed, or when it was sent',
+  })
+  statusChangedAt: string;
+
   @ApiProperty({ example: 'Jane Doe' })
   clientName: string;
 

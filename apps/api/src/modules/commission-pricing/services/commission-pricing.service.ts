@@ -140,6 +140,8 @@ export class CommissionPricingService {
         DEFAULT_CURRENCY,
       autoAccept:
         stored.get(USER_SETTING_TYPES.commissionAutoAccept.type) === 'true',
+      declineEmail:
+        stored.get(USER_SETTING_TYPES.commissionDeclineEmail.type) === 'true',
       notificationEmail:
         stored.get(USER_SETTING_TYPES.commissionNotificationEmail.type) ?? null,
       paymentMethods: this.parseMethods(
@@ -176,6 +178,13 @@ export class CommissionPricingService {
       USER_SETTING_TYPES.commissionAutoAccept,
       String(dto.autoAccept),
     );
+    if (dto.declineEmail !== undefined) {
+      await this.setSetting(
+        artistId,
+        USER_SETTING_TYPES.commissionDeclineEmail,
+        String(dto.declineEmail),
+      );
+    }
     await this.setSetting(
       artistId,
       USER_SETTING_TYPES.commissionNotificationEmail,

@@ -2,7 +2,7 @@ import { CircleCheck, Hourglass, Inbox, Wallet } from 'lucide-react';
 
 export const DASHBOARD_ROUTES = {
   commissions: '/app/commissions',
-  requests: '/app/commissions?tab=requests',
+  requests: '/app/requests',
   queue: '/app/commissions?tab=queue',
   past: '/app/commissions?tab=past',
 } as const;
