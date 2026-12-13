@@ -5,6 +5,8 @@ import {
   ForbiddenException,
   Get,
   HttpCode,
+  Param,
+  Post,
   Put,
   Query,
   UseGuards,
@@ -20,6 +22,14 @@ import { AuthGuard } from '@/modules/auth/guards/auth.guard';
 import { CurrentUser } from '@/modules/auth/decorators/current-user.decorator';
 import { AuthService } from '@/modules/auth/services/auth.service';
 import { CommissionStagesService } from '@/modules/commission-stages/services/commission-stages.service';
+import { StageSuggestionsService } from '@/modules/commission-stages/services/stage-suggestions.service';
+import {
+  RunStageSuggestionsDto,
+  StageIdeaStatus,
+  StageSuggestionDto,
+  StageSuggestionRunDto,
+  StageSuggestionsDto,
+} from '@/modules/commission-stages/dto/stage-suggestions.dto';
 import {
   SaveStagePlanDto,
   StagePlanDto,
@@ -38,6 +48,7 @@ const TYPE_QUERY = {
 export class CommissionStagesController {
   constructor(
     private readonly stages: CommissionStagesService,
+    private readonly suggestions: StageSuggestionsService,
     private readonly auth: AuthService,
   ) {}
 
@@ -86,6 +97,81 @@ export class CommissionStagesController {
   ): Promise<void> {
     await this.assertArtist(user);
     return this.stages.useShared(user.id, commissionTypeId);
+  }
+
+  @Get('mine/suggestions')
+  @ApiOperation({
+    operationId: 'myStageSuggestions',
+    summary:
+      "The latest AI stage ideas for a list, and whether today's runs are used up",
+  })
+  @ApiQuery(TYPE_QUERY)
+  @ApiOkResponse({ type: StageSuggestionsDto })
+  async getSuggestions(
+    @CurrentUser() user: User,
+    @Query('commissionTypeId') commissionTypeId?: string,
+  ): Promise<StageSuggestionsDto> {
+    await this.assertArtist(user);
+    return this.suggestions.getState(user.id, commissionTypeId || null);
+  }
+
+  @Post('mine/suggestions')
+  @HttpCode(200)
+  @ApiOperation({
+    operationId: 'runStageSuggestions',
+    summary: 'Ask the AI for stage ideas; the list itself is not changed',
+  })
+  @ApiQuery(TYPE_QUERY)
+  @ApiOkResponse({ type: StageSuggestionRunDto })
+  async runSuggestions(
+    @CurrentUser() user: User,
+    @Body() dto: RunStageSuggestionsDto,
+    @Query('commissionTypeId') commissionTypeId?: string,
+  ): Promise<StageSuggestionRunDto> {
+    await this.assertArtist(user);
+    return this.suggestions.run(user.id, commissionTypeId || null, dto.locale);
+  }
+
+  @Post('mine/suggestions/:suggestionId/ideas/:ideaId/added')
+  @HttpCode(200)
+  @ApiOperation({
+    operationId: 'markStageIdeaAdded',
+    summary: 'Record that an idea was added to the list',
+  })
+  @ApiOkResponse({ type: StageSuggestionDto })
+  async markAdded(
+    @CurrentUser() user: User,
+    @Param('suggestionId') suggestionId: string,
+    @Param('ideaId') ideaId: string,
+  ): Promise<StageSuggestionDto> {
+    await this.assertArtist(user);
+    return this.suggestions.setIdeaStatus(
+      user.id,
+      suggestionId,
+      ideaId,
+      StageIdeaStatus.ADDED,
+    );
+  }
+
+  @Post('mine/suggestions/:suggestionId/ideas/:ideaId/dismissed')
+  @HttpCode(200)
+  @ApiOperation({
+    operationId: 'dismissStageIdea',
+    summary: 'Dismiss an idea',
+  })
+  @ApiOkResponse({ type: StageSuggestionDto })
+  async dismiss(
+    @CurrentUser() user: User,
+    @Param('suggestionId') suggestionId: string,
+    @Param('ideaId') ideaId: string,
+  ): Promise<StageSuggestionDto> {
+    await this.assertArtist(user);
+    return this.suggestions.setIdeaStatus(
+      user.id,
+      suggestionId,
+      ideaId,
+      StageIdeaStatus.DISMISSED,
+    );
   }
 
   private async assertArtist(user: User): Promise<void> {

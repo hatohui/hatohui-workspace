@@ -68,6 +68,7 @@ model User {
   commissionAddons            CommissionAddon[]           @relation("ArtistCommissionAddons")
   orderForms                  OrderForm[]                 @relation("ArtistOrderForms")
   stages                      ArtistStage[]               @relation("ArtistStages")
+  aiSuggestions               AiSuggestion[]              @relation("AiSuggestions")
   paymentSteps                PaymentPolicyStep[]         @relation("ArtistPaymentSteps")
   commissionFollowers         CommissionFollower[]        @relation("ArtistFollowers")
   clientAccount               Client?                     @relation("ClientAccount")
@@ -497,12 +498,13 @@ model CommissionType {
   tagId String?
   tag   Tag?    @relation(fields: [tagId], references: [id], onDelete: SetNull)
 
-  artistTypes  ArtistCommissionType[]
-  options      CommissionOption[]
-  details      CommissionDetail[]
-  orderForms   OrderForm[]
-  stages       ArtistStage[]
-  paymentSteps PaymentPolicyStep[]
+  artistTypes   ArtistCommissionType[]
+  options       CommissionOption[]
+  details       CommissionDetail[]
+  orderForms    OrderForm[]
+  stages        ArtistStage[]
+  paymentSteps  PaymentPolicyStep[]
+  aiSuggestions AiSuggestion[]
 }
 
 /// An artist's enablement of a platform CommissionType. Existing only for
@@ -1511,4 +1513,35 @@ model PaymentPolicyStep {
   createdAt DateTime          @default(now())
 
   @@index([artistId, commissionTypeId])
+}
+
+/// What an AI suggestion run looked at
+enum AiSuggestionKind {
+  /// Only the stages and the commission type
+  TYPE_STAGES
+  /// The stages plus how the artist's finished orders actually went
+  HISTORY
+}
+
+/// One AI run that drafted stage ideas for an artist. Ideas change nothing
+/// until the artist adds one; each idea keeps its own status in payload.
+model AiSuggestion {
+  id       String @id @default(cuid())
+  artistId String
+  artist   User   @relation("AiSuggestions", fields: [artistId], references: [id], onDelete: Cascade)
+
+  /// Null for the shared list
+  commissionTypeId String?
+  commissionType   CommissionType? @relation(fields: [commissionTypeId], references: [id], onDelete: Cascade)
+
+  kind           AiSuggestionKind
+  /// Finished orders the run looked at
+  finishedOrders Int              @default(0)
+  /// { ideas: [{ id, label, description, days, afterKey, reason, status }] }
+  payload        Json
+  modelId        String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([artistId, commissionTypeId, createdAt])
 }

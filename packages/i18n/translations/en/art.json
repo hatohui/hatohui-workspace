@@ -1440,7 +1440,8 @@
           "add": "adding a stage",
           "payment": "the payment change",
           "removePayment": "removing a payment",
-          "addPayment": "adding a payment"
+          "addPayment": "adding a payment",
+          "addIdea": "adding {{label}}"
         },
         "payment": {
           "title": "Payment step",
@@ -1463,6 +1464,18 @@
           "over": "Adds up to {{percent}}%. Take {{extra}}% off a step.",
           "mixed": "{{percent}}% of the quote plus {{fixed}}",
           "fixedOnly": "{{fixed}} in fixed amounts"
+        },
+        "ai": {
+          "idea": "Suggested stage:",
+          "dismiss": "Dismiss",
+          "add": "Add stage",
+          "suggest": "Suggest stages",
+          "lookingOrders_one": "Looking at your last order…",
+          "lookingOrders_other": "Looking at your last {{count}} orders…",
+          "lookingStages": "Looking at your stages…",
+          "failed": "Couldn't get suggestions just now. Your stages are unchanged.",
+          "limit": "You've used today's suggestions. More tomorrow morning.",
+          "none": "No new ideas for these stages."
         }
       }
     }

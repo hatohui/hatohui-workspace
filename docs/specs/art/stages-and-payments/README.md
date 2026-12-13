@@ -116,7 +116,15 @@ requires.
   the type; "Use the shared list" deletes the type's own rows after a confirm.
 - Switching a stage off keeps it in the list for orders already using it and
   leaves it out of new ones.
-- Still to come: AI suggestions and real durations
-  ([`../ai-suggestions/`](../ai-suggestions/README.md)), and the order
-  snapshots (`CommissionStage`, `CommissionPayment`) with the status migration,
+- AI stage ideas (#104, #105): `GET/POST /commission-stages/mine/suggestions`
+  read and run ideas for one list, and `POST .../:suggestionId/ideas/:ideaId/added`
+  or `/dismissed` record what the artist did. Each run is an `AiSuggestion` row
+  with up to 3 ideas; ideas show inline after the stage they name and change
+  nothing until added. A list that never had a run gets one when the tab opens;
+  later runs are by hand. Runs per artist per UTC day come from the
+  `art.ai.dailylimit` system parameter (scope ART, default 10). With 5 or more
+  finished orders a run also gets their timings (median days per status, total
+  days, how many went back a status); no notes, names or client text.
+- Still to come: the "How long stages really take" panel, which needs the order
+  stage snapshots, and those snapshots (`CommissionStage`, `CommissionPayment`) with the status migration,
   which arrive with the artist and client order pages.
