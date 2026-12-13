@@ -1,11 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  ORDER_DESKTOP_STEPS,
-  ORDER_STEPS,
-  type OrderStep,
-} from '@/constants/commission';
+import { ORDER_STEPS, type OrderStep } from '@/constants/commission';
 import type { OrderField } from '@/lib/order-form';
 import type { CommissionValidation } from './useCommissionValidation';
 
@@ -25,10 +21,8 @@ export function useCommissionSteps(
   fields: Record<OrderStep, readonly OrderField[]>,
 ) {
   const [chosen, setChosen] = useState<OrderStep>('choices');
-  const order: readonly OrderStep[] = isDesktop
-    ? ORDER_DESKTOP_STEPS
-    : ORDER_STEPS;
-  const step = order.includes(chosen) ? chosen : 'choices';
+  const order: readonly OrderStep[] = ORDER_STEPS;
+  const step = chosen;
   const index = order.indexOf(step);
 
   const goTo = (next: OrderStep) => {

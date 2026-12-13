@@ -912,7 +912,8 @@
       "times": "{{label}} × {{count}}",
       "formLoadError": "The questions for this type didn't load.",
       "answers": "Answers",
-      "startingPrice": "Starting price"
+      "startingPrice": "Starting price",
+      "dismissDraftNotice": "Hide this note"
     },
     "sent": {
       "title": "Thank you, {{name}}!",

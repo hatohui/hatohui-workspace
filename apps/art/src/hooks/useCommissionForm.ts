@@ -203,16 +203,22 @@ export function useCommissionForm(artistId: string) {
     declinedProfileIds: state.declinedProfileIds,
   });
 
+  // Once the client edits, the kept draft is just their form.
   const update = <K extends keyof CommissionFormState>(
     key: K,
     value: CommissionFormState[K],
-  ) => setState((prev) => ({ ...prev, [key]: value }));
+  ) => {
+    setIsDraftRestored(false);
+    setState((prev) => ({ ...prev, [key]: value }));
+  };
 
-  const setAnswer = (fieldId: string, answer: FormAnswer) =>
+  const setAnswer = (fieldId: string, answer: FormAnswer) => {
+    setIsDraftRestored(false);
     setState((prev) => ({
       ...prev,
       answers: { ...prev.answers, [fieldId]: answer },
     }));
+  };
 
   const submit = async () => {
     if (isIdeaEmpty) return;
@@ -315,7 +321,10 @@ export function useCommissionForm(artistId: string) {
     layout,
     catalog,
     files,
-    setFiles,
+    setFiles: (next: File[]) => {
+      setIsDraftRestored(false);
+      setFiles(next);
+    },
     submit,
     reset,
     isSubmitting: submitCommission.isPending || isUploading,
@@ -337,6 +346,7 @@ export function useCommissionForm(artistId: string) {
     clearIdentity,
     hasSubmitError,
     isDraftRestored,
+    dismissDraftNotice: () => setIsDraftRestored(false),
     isIdeaEmpty,
     pricing,
     earliestDeadline: earliestDeadline(),

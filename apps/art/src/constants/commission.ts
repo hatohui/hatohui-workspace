@@ -158,14 +158,8 @@ export const ORDER_FORM_SAVE_DEBOUNCE_MS = 800;
 /** Most edits the order form builder can undo. */
 export const ORDER_FORM_HISTORY_LIMIT = 50;
 
-export const ORDER_STEPS = ['choices', 'details', 'review'] as const;
-export const ORDER_DESKTOP_STEPS = [
-  'choices',
-  'idea',
-  'details',
-  'review',
-] as const;
-export type OrderStep = (typeof ORDER_DESKTOP_STEPS)[number];
+export const ORDER_STEPS = ['choices', 'idea', 'details', 'review'] as const;
+export type OrderStep = (typeof ORDER_STEPS)[number];
 
 export const DESKTOP_MEDIA_QUERY = '(min-width: 1024px)';
 

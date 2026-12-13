@@ -17,7 +17,7 @@ export function useCommissionOrder(artistId: string, isDesktop: boolean) {
   const steps = useCommissionSteps(
     validation,
     isDesktop,
-    stepFields(form.layout, isDesktop),
+    stepFields(form.layout),
   );
   const labels = useCommissionPriceLabels(form.catalog);
   const summary = useOrderSummary(form, labels);

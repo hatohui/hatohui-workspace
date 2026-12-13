@@ -891,7 +891,8 @@
       "times": "{{label}} × {{count}}",
       "formLoadError": "Không tải được câu hỏi cho loại này.",
       "answers": "Câu trả lời",
-      "startingPrice": "Giá khởi điểm"
+      "startingPrice": "Giá khởi điểm",
+      "dismissDraftNotice": "Ẩn thông báo này"
     },
     "sent": {
       "title": "Cảm ơn {{name}}!",

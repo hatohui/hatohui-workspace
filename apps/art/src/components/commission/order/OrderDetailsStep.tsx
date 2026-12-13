@@ -4,7 +4,6 @@ import type { useCommissionForm } from '@/hooks/useCommissionForm';
 import type { useCommissionContact } from '@/hooks/useCommissionContact';
 import type { useCommissionPriceLabels } from '@/hooks/useCommissionPriceLabels';
 import type { CommissionValidation } from '@/hooks/useCommissionValidation';
-import { OrderReferencesCard } from './OrderReferencesCard';
 import { OrderDeadlineCard } from './OrderDeadlineCard';
 import { OrderVisibilityCard } from './OrderVisibilityCard';
 import { OrderAboutYouCard } from './OrderAboutYouCard';
@@ -23,7 +22,6 @@ export function OrderDetailsStep({
 }) {
   return (
     <>
-      <OrderReferencesCard form={form} />
       <OrderDeadlineCard form={form} labels={labels} validation={validation} />
       {form.layout.dates.map((field) => (
         <OrderFieldCard

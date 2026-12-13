@@ -5,7 +5,6 @@ import type { useCommissionForm } from '@/hooks/useCommissionForm';
 import type { useCommissionPriceLabels } from '@/hooks/useCommissionPriceLabels';
 import type { CommissionValidation } from '@/hooks/useCommissionValidation';
 import { OrderTypeCard } from './OrderTypeCard';
-import { OrderIdeaCard } from './OrderIdeaCard';
 import { OrderFieldCard } from './OrderFieldCard';
 import { OrderFormSkeleton } from './OrderFormSkeleton';
 import { OrderFormLoadError } from './OrderFormLoadError';
@@ -39,11 +38,7 @@ export function OrderChoicesStep({
       {pricing.isError ? (
         <OrderFormLoadError onRetry={pricing.retry} />
       ) : (
-        <>
-          {layout.priced.map(fieldCard)}
-          <OrderIdeaCard form={form} validation={validation} />
-          {layout.questions.map(fieldCard)}
-        </>
+        layout.priced.map(fieldCard)
       )}
     </>
   );

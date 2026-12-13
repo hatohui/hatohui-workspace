@@ -148,7 +148,6 @@ const DETAILS_FIELDS: CommissionRequiredField[] = [
 /** Which fields each step checks before moving on. */
 export function stepFields(
   layout: OrderFormLayout,
-  isDesktop: boolean,
 ): Record<OrderStep, readonly OrderField[]> {
   const keys = (fields: OrderFormFieldDto[]) =>
     fields.map((field) => answerKey(field.id));
@@ -156,17 +155,10 @@ export function stepFields(
   const questions = keys(layout.questions);
   const details = [...DETAILS_FIELDS, ...keys(layout.dates)];
 
-  return isDesktop
-    ? {
-        choices: ['commissionType', ...priced],
-        idea: ['idea', ...questions],
-        details,
-        review: ['acceptTerms'],
-      }
-    : {
-        choices: ['commissionType', ...priced, 'idea', ...questions],
-        idea: [],
-        details,
-        review: ['acceptTerms'],
-      };
+  return {
+    choices: ['commissionType', ...priced],
+    idea: ['idea', ...questions],
+    details,
+    review: ['acceptTerms'],
+  };
 }

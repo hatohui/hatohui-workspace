@@ -3,6 +3,7 @@
 import type { useCommissionOrder } from '@/hooks/useCommissionOrder';
 import { OrderChoicesStep } from './OrderChoicesStep';
 import { OrderDetailsStep } from './OrderDetailsStep';
+import { OrderIdeaStep } from './OrderIdeaStep';
 import { OrderReviewStep } from './OrderReviewStep';
 
 export function OrderStepBody({
@@ -15,6 +16,12 @@ export function OrderStepBody({
   if (steps.step === 'choices') {
     return (
       <OrderChoicesStep form={form} labels={labels} validation={validation} />
+    );
+  }
+
+  if (steps.step === 'idea') {
+    return (
+      <OrderIdeaStep form={form} labels={labels} validation={validation} />
     );
   }
 
