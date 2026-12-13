@@ -35,7 +35,7 @@ export function SiteMenu({ className }: { className?: string }) {
                 ? tCommon('auth.loggedInAs', { name: user.name })
                 : t('site.menu.label')
             }
-            className="group -mr-1 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none"
+            className="group flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none"
           >
             <span
               className={cn(
