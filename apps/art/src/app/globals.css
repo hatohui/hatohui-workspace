@@ -45,6 +45,9 @@ html body[data-scroll-locked] {
   --tint-coral-foreground: #9c4426;
   --tint-teal: #d7e8e4;
   --tint-teal-foreground: #3f7570;
+  --skeleton: #ccb996;
+  --column: #dccdb1;
+  --meter-off: #9a8664;
 }
 
 .dark {
@@ -87,6 +90,9 @@ html body[data-scroll-locked] {
   --tint-coral-foreground: #eba68c;
   --tint-teal: #233835;
   --tint-teal-foreground: #8fc9c2;
+  --skeleton: #4a453d;
+  --column: #211f1c;
+  --meter-off: #7d7364;
 }
 
 :root:lang(ja) body,
@@ -125,6 +131,8 @@ html body[data-scroll-locked] {
   --color-control: var(--control);
   --color-edge: var(--edge);
   --color-text-2: var(--text-2);
+  --color-column: var(--column);
+  --color-meter-off: var(--meter-off);
   --color-night: var(--night);
   --color-night-foreground: var(--night-foreground);
   --color-night-muted: var(--night-muted);
@@ -184,4 +192,23 @@ body {
 
 @utility nums {
   font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Unlayered so it wins over the shared Skeleton's utility classes: every
+   placeholder reads clearly on the page and on cards, in light and dark. */
+[data-slot='skeleton'] {
+  background-color: var(--skeleton);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='skeleton'] {
+    animation: none;
+  }
 }

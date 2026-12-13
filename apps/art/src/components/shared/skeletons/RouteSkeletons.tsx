@@ -54,7 +54,7 @@ export function ArtworkPageSkeleton({ padded = true }: { padded?: boolean }) {
         <Skeleton className="h-5 w-20" />
         <Skeleton className="h-5 w-28" />
       </div>
-      <Skeleton className="mx-auto aspect-[4/3] max-h-[calc(100vh-12rem)] w-full max-w-3xl rounded-none bg-card" />
+      <Skeleton className="mx-auto aspect-[4/3] max-h-[calc(100vh-12rem)] w-full max-w-3xl rounded-none" />
       <div className="space-y-2">
         <Skeleton className="h-8 w-64 max-w-full" />
         <Skeleton className="h-4 w-96 max-w-full" />
@@ -124,7 +124,7 @@ export function CommissionPageSkeleton() {
   return (
     <main>
       <div className="mx-auto max-w-[640px] space-y-6 px-4 pt-5 pb-6 sm:px-10 sm:pt-8 lg:max-w-[1216px] lg:px-6 lg:pt-10">
-        <Skeleton className="h-8 w-56 rounded-lg bg-sunken lg:h-5 lg:w-40" />
+        <Skeleton className="h-8 w-56 rounded-lg lg:h-5 lg:w-40" />
         <OrderFormSkeleton />
       </div>
     </main>

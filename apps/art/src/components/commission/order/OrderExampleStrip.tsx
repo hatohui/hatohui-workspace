@@ -32,7 +32,7 @@ export function OrderExampleStrip({
           {gallery.isLoading
             ? Array.from({ length: ORDER_STRIP_SKELETON_COUNT }, (_, index) => (
                 <li key={index} aria-hidden className="shrink-0">
-                  <Skeleton className="h-64 w-[min(62vw,13rem)] rounded-xl bg-sunken" />
+                  <Skeleton className="h-64 w-[min(62vw,13rem)] rounded-xl" />
                 </li>
               ))
             : gallery.items.map((asset, index) => (

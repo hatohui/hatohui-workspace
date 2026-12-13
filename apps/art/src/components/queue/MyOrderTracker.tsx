@@ -23,7 +23,7 @@ export function MyOrderTracker({ step }: { step: number }) {
               aria-hidden
               className={cn(
                 'block h-1 rounded-full',
-                isReached ? 'bg-primary' : 'bg-edge',
+                isReached ? 'bg-primary' : 'bg-meter-off',
               )}
             />
             <span

@@ -21,8 +21,8 @@ export function OrderExamples({
       <OrderExamplesHeader id="order-examples-title" gallery={gallery} />
       {gallery.isLoading ? (
         <div aria-hidden className="grid grid-cols-2 gap-3">
-          <Skeleton className="aspect-[3/4] rounded-xl bg-sunken" />
-          <Skeleton className="aspect-square rounded-xl bg-sunken" />
+          <Skeleton className="aspect-[3/4] rounded-xl" />
+          <Skeleton className="aspect-square rounded-xl" />
         </div>
       ) : gallery.isEmpty ? (
         <p className="flex h-64 items-center justify-center rounded-xl bg-sunken px-6 text-center text-[13px] text-text-2">

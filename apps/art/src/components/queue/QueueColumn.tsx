@@ -20,19 +20,19 @@ export function QueueColumn({
   return (
     <section
       aria-labelledby={headingId}
-      className="space-y-3 lg:rounded-xl lg:bg-sunken/70 lg:p-3"
+      className="space-y-3 lg:rounded-xl lg:bg-column lg:p-3"
     >
       <h2
         id={headingId}
-        className="flex items-baseline gap-2 px-1 pt-1 text-[15px] font-semibold"
+        className="flex items-center gap-2 px-1 pt-1 text-[17px] font-semibold"
       >
         {t(`queue.stage.${column.stage}`)}
-        <span className="nums font-normal text-text-2">
+        <span className="nums rounded-full bg-surface px-2 py-0.5 font-sans text-[13px] font-semibold text-foreground">
           {column.items.length}
         </span>
       </h2>
       {column.items.length === 0 ? (
-        <p className="px-1 pb-1 text-[13px] text-text-2">
+        <p className="px-1 pb-1 text-[15px] text-text-2">
           {t('queue.columnEmpty')}
         </p>
       ) : (

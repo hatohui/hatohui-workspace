@@ -30,7 +30,7 @@ export function OrderBarProgress({
             key={index}
             className={cn(
               'h-[3px] w-14 rounded-full',
-              index <= steps.index ? 'bg-primary' : 'bg-edge',
+              index <= steps.index ? 'bg-primary' : 'bg-meter-off',
             )}
           />
         ))}
