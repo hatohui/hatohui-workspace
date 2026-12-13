@@ -8,6 +8,7 @@ import { OrderTypeCard } from './OrderTypeCard';
 import { OrderFieldCard } from './OrderFieldCard';
 import { OrderFormSkeleton } from './OrderFormSkeleton';
 import { OrderFormLoadError } from './OrderFormLoadError';
+import { OrderCardSkeleton } from './OrderCardSkeleton';
 
 export function OrderChoicesStep({
   form,
@@ -37,6 +38,10 @@ export function OrderChoicesStep({
       <OrderTypeCard form={form} labels={labels} validation={validation} />
       {pricing.isError ? (
         <OrderFormLoadError onRetry={pricing.retry} />
+      ) : pricing.isFormLoading ? (
+        <div aria-busy>
+          <OrderCardSkeleton rows={3} />
+        </div>
       ) : (
         layout.priced.map(fieldCard)
       )}

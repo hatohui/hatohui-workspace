@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { Skeleton } from '@hatohui/ui';
 import { CARD_CLASS } from '@/constants/ui';
 import type { useCommissionForm } from '@/hooks/useCommissionForm';
 import type { useCommissionPriceLabels } from '@/hooks/useCommissionPriceLabels';
@@ -98,6 +99,13 @@ export function OrderChoicesPanel({
           </OrderChoiceSection>
         );
       })}
+      {form.pricing.isFormLoading && (
+        <div aria-busy className="space-y-3 py-5">
+          {[0, 1].map((row) => (
+            <Skeleton key={row} className="h-12 w-full rounded-lg bg-sunken" />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
