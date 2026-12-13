@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
+import { EditorPageSkeleton } from '@/components/shared/skeletons/EditorPageSkeleton';
 import { HOME_ROUTE } from '@/constants/navigation';
 import { useAboutEditor } from '@/hooks/useAboutEditor';
 import { AboutEditorForm } from './AboutEditorForm';
@@ -34,7 +35,7 @@ export function AboutEditor() {
           onSave={editor.save}
         />
       ) : (
-        <p className="text-muted-foreground">{t('common:loading')}</p>
+        <EditorPageSkeleton fields={5} tall={2} />
       )}
     </div>
   );

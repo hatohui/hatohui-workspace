@@ -7,6 +7,7 @@ import { useProgressPostForm } from '@/hooks/useProgressPostForm';
 import { CommissionProgressItem } from './CommissionProgressItem';
 import { CommissionProgressPostForm } from './CommissionProgressPostForm';
 import { ImagePreviewProvider } from '@/components/shared/ImagePreviewProvider';
+import { CommissionProgressSkeleton } from './CommissionProgressSkeleton';
 
 export function CommissionProgressTimeline({
   commissionId,
@@ -27,7 +28,7 @@ export function CommissionProgressTimeline({
         </h2>
 
         {isLoading ? (
-          <p className="text-muted-foreground">{t('common:loading')}</p>
+          <CommissionProgressSkeleton />
         ) : items.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             {t('commission.admin.progress.empty')}

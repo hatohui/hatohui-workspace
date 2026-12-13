@@ -5,6 +5,7 @@ import { useTranslation } from '@hatohui/i18n';
 import { Button, Input, Label, Textarea } from '@hatohui/ui';
 import { useCommissionGroup } from '@/hooks/useCommissionGroup';
 import { useGroupMemberCode } from '@/hooks/useGroupMemberCode';
+import { GroupPageSkeleton } from './GroupsSkeleton';
 
 export function GroupView({ code }: { code: string }) {
   const { t } = useTranslation('art');
@@ -13,8 +14,7 @@ export function GroupView({ code }: { code: string }) {
   const [codeInput, setCodeInput] = useState('');
   const [body, setBody] = useState('');
 
-  if (isLoading)
-    return <p className="text-muted-foreground">{t('common:loading')}</p>;
+  if (isLoading) return <GroupPageSkeleton />;
   if (!group)
     return (
       <p className="text-muted-foreground">{t('common:errors.notFound')}</p>

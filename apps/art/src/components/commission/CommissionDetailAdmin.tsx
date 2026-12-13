@@ -16,6 +16,7 @@ import { CommissionVisibilityToggle } from './CommissionVisibilityToggle';
 import { CommissionPurgeBanner } from './CommissionPurgeBanner';
 import { CommissionPasscodePanel } from './CommissionPasscodePanel';
 import { CommissionAnswers } from './CommissionAnswers';
+import { CommissionDetailSkeleton } from './CommissionDetailSkeleton';
 
 export function CommissionDetailAdmin({ id }: { id: string }) {
   const { t } = useTranslation('art');
@@ -23,8 +24,7 @@ export function CommissionDetailAdmin({ id }: { id: string }) {
   const commission = detail.commission;
   const displayLabel = useCommissionDisplayLabel();
 
-  if (detail.isLoading)
-    return <p className="text-muted-foreground">{t('common:loading')}</p>;
+  if (detail.isLoading) return <CommissionDetailSkeleton />;
   if (!commission)
     return (
       <p className="text-muted-foreground">{t('common:errors.notFound')}</p>
