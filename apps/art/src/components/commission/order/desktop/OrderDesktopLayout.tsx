@@ -22,7 +22,10 @@ export function OrderDesktopLayout({
       </h1>
       {form.isDraftRestored && (
         <div className="mb-6">
-          <OrderDraftNotice onClear={() => order.setIsClearOpen(true)} />
+          <OrderDraftNotice
+            onClear={() => order.setIsClearOpen(true)}
+            onDismiss={form.dismissDraftNotice}
+          />
         </div>
       )}
       <form noValidate className={FIELD_SCOPE_CLASS} onSubmit={order.onSubmit}>

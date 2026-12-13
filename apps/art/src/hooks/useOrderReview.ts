@@ -124,7 +124,5 @@ export function useOrderReview(form: Form, labels: Labels) {
       referencesRow,
     ],
     hasReferences: form.files.length + state.referenceLinks.length > 0,
-    phoneChoices: [...choices, ideaRow, ...questionRows],
-    phoneDetails: [referencesRow, ...details],
   };
 }

@@ -61,7 +61,10 @@ export function OrderStepper({
                     index + 1
                   )}
                 </span>
-                {label}
+                {/* Four labels don't fit a phone; the current one always shows. */}
+                <span className={cn(!isCurrent && 'sr-only sm:not-sr-only')}>
+                  {label}
+                </span>
               </button>
               {index < ORDER_STEPS.length - 1 && (
                 <span aria-hidden className="h-px min-w-3 flex-1 bg-edge" />

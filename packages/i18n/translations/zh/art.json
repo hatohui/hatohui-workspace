@@ -773,7 +773,8 @@
       "times": "{{label}} × {{count}}",
       "formLoadError": "无法加载此类型的问题。",
       "answers": "回答",
-      "startingPrice": "起步价"
+      "startingPrice": "起步价",
+      "dismissDraftNotice": "关闭此提示"
     },
     "sent": {
       "title": "谢谢你，{{name}}！",

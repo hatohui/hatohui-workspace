@@ -890,7 +890,8 @@
       "times": "{{label}} × {{count}}",
       "formLoadError": "このタイプの質問を読み込めませんでした。",
       "answers": "回答",
-      "startingPrice": "基本料金"
+      "startingPrice": "基本料金",
+      "dismissDraftNotice": "このお知らせを閉じる"
     },
     "sent": {
       "title": "{{name}}さん、ありがとうございます！",

@@ -26,7 +26,10 @@ export function OrderPhoneLayout({
         <OrderStepper steps={steps} />
       </div>
       {form.isDraftRestored && (
-        <OrderDraftNotice onClear={() => order.setIsClearOpen(true)} />
+        <OrderDraftNotice
+          onClear={() => order.setIsClearOpen(true)}
+          onDismiss={form.dismissDraftNotice}
+        />
       )}
       {steps.step === 'choices' && order.hasExamples && (
         <OrderExampleStrip gallery={examples} />
