@@ -66,7 +66,7 @@ export function GalleryGrid({
     <div>
       <h1 className="sr-only">{t('gallery.title')}</h1>
       {section === 'projects' ? (
-        <div className="grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
           {tabs}
           <div className="lg:col-span-2">
             <ProjectsSection

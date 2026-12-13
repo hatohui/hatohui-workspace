@@ -24,7 +24,7 @@ export function InboxHeader() {
       {bar.isLoading ? (
         <Skeleton className="h-11 w-56 rounded-full" />
       ) : (
-        <div className="flex min-h-11 items-center gap-1 rounded-full bg-surface py-1 pr-1 pl-4 shadow-card">
+        <div className="flex min-h-11 items-center gap-1 rounded-full bg-surface pl-4 shadow-card">
           <span
             className={cn('size-2 rounded-full', DOT_CLASS[bar.status])}
             aria-hidden
@@ -41,7 +41,7 @@ export function InboxHeader() {
             type="button"
             onClick={() => bar.setIsOptionsOpen(true)}
             aria-label={t('app.inbox.opening.options')}
-            className="ml-1 flex size-9 items-center justify-center rounded-full text-text-2 transition-colors hover:bg-sunken hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="ml-0.5 flex size-11 items-center justify-center rounded-full text-text-2 transition-colors hover:bg-sunken hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             <Settings2 className="size-4" aria-hidden />
           </button>

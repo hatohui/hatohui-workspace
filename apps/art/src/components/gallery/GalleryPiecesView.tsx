@@ -25,7 +25,7 @@ export function GalleryPiecesView({
   const hasPanel = layout.isPanelOpen && !panel.isEmpty;
 
   return (
-    <div className="grid gap-x-5 gap-y-4 lg:grid-cols-[280px_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-x-5 gap-y-4 lg:grid-cols-[280px_minmax(0,1fr)]">
       {tabs}
       <GalleryToolbar
         gallery={gallery}

@@ -32,7 +32,7 @@ export function OrderAboutYouCard({
       <div
         className={cn(
           'grid items-start gap-4',
-          wide ? 'grid-cols-3' : 'sm:grid-cols-2',
+          wide ? 'grid-cols-3' : 'grid-cols-1 sm:grid-cols-2',
         )}
       >
         <CommissionIdentityFields form={form} validation={validation} />
@@ -43,7 +43,7 @@ export function OrderAboutYouCard({
           className={cn(
             wide
               ? 'contents'
-              : 'col-span-full grid gap-4 empty:hidden sm:grid-cols-2 [&>*:only-child]:col-span-full',
+              : 'col-span-full grid grid-cols-1 gap-4 empty:hidden sm:grid-cols-2 [&>*:only-child]:col-span-full',
           )}
         >
           <ContactPointPicker contact={contact} validation={validation} />

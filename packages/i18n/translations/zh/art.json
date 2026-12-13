@@ -1099,7 +1099,8 @@
       "about": "关于页面",
       "faq": "问答",
       "orderForms": "订单表单",
-      "requests": "请求"
+      "requests": "请求",
+      "menu": "页面"
     },
     "commissions": {
       "title": "订单",

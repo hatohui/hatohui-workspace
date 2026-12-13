@@ -20,7 +20,7 @@ export function MyOrderFeature({ order }: { order: MyCommissionDto }) {
     <article
       className={cn(
         CARD_CLASS,
-        'grid gap-5 p-4 sm:grid-cols-[192px_1fr] sm:gap-6 sm:p-5',
+        'grid grid-cols-1 gap-5 p-4 sm:grid-cols-[192px_1fr] sm:gap-6 sm:p-5',
       )}
     >
       <div className="flex gap-4 sm:contents">

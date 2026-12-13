@@ -91,7 +91,7 @@ export function OrderRequestCard({
               </div>
             </div>
           )}
-          <dl className="grid gap-x-6 gap-y-2.5 text-[15px] sm:grid-cols-[12rem_minmax(0,1fr)]">
+          <dl className="grid grid-cols-1 gap-x-6 gap-y-2.5 text-[15px] sm:grid-cols-[12rem_minmax(0,1fr)]">
             {commission.deadline && (
               <div className="contents">
                 <dt className="text-text-2">

@@ -35,7 +35,7 @@ export function OrderFormTabs({
     <div
       role="tablist"
       aria-label={label}
-      className="flex gap-6 overflow-x-auto border-b border-edge"
+      className="flex gap-6 border-b border-edge"
     >
       {tabs.map((tab, index) => {
         const active = tab.value === value;
@@ -54,7 +54,7 @@ export function OrderFormTabs({
             onClick={() => onChange(tab.value)}
             onKeyDown={(event) => onKey(event, index)}
             className={cn(
-              '-mb-px flex min-h-11 shrink-0 cursor-pointer items-center border-b-2 text-[15px] whitespace-nowrap transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
+              '-mb-px flex min-h-11 min-w-0 cursor-pointer items-center border-b-2 py-2 text-left text-[15px] transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
               active
                 ? 'border-primary font-semibold text-foreground'
                 : 'border-transparent text-text-2 hover:text-foreground',

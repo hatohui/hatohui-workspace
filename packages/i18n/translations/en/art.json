@@ -1230,7 +1230,8 @@
       "about": "About page",
       "faq": "Q&A",
       "orderForms": "Order forms",
-      "requests": "Requests"
+      "requests": "Requests",
+      "menu": "Pages"
     },
     "commissionSettings": {
       "title": "Commission settings",

@@ -136,7 +136,7 @@ export function ArtistOrderPage({ id }: { id: string }) {
         purgeAt={commission.purgeAt}
       />
 
-      <div className="mt-6 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="mt-6 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="min-w-0 space-y-4">
           <OrderNowCard
             commission={commission}

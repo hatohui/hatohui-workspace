@@ -114,7 +114,7 @@ export function OrderFormFieldSettings({
   if (field.kind === 'NUMBER') {
     return (
       <div className="space-y-2">
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {price('unitAmount', t('app.orderForms.number.unit'))}
           {count('min', t('app.orderForms.number.min'), BUILDER_LIMITS.amount)}
           {count('max', t('app.orderForms.number.max'), BUILDER_LIMITS.amount)}
@@ -129,7 +129,7 @@ export function OrderFormFieldSettings({
   }
   if (field.kind === 'DATE') {
     return (
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {price('rushAmount', t('app.orderForms.date.rushAmount'))}
         {count(
           'rushDays',

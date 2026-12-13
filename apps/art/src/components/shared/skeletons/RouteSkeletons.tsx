@@ -36,7 +36,7 @@ export function LandingSkeleton() {
 export function GalleryPageSkeleton() {
   return (
     <main className="px-4 pt-4 pb-12 sm:px-5">
-      <LoadingRegion className="grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
+      <LoadingRegion className="grid grid-cols-1 gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
         <div className="space-y-4">
           <Skeleton className="h-11 w-full rounded-lg" />
           <Skeleton className="h-11 w-full rounded-lg" />
@@ -61,7 +61,7 @@ export function ArtworkPageSkeleton({ padded = true }: { padded?: boolean }) {
         <Skeleton className="h-8 w-64 max-w-full" />
         <Skeleton className="h-4 w-96 max-w-full" />
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {Array.from({ length: 4 }, (_, index) => (
           <Skeleton key={index} className="h-5 w-full" />
         ))}

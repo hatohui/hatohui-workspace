@@ -23,7 +23,7 @@ export function MyOrders({
 
   if (mine.isLoading)
     return (
-      <LoadingRegion className="grid gap-4 lg:grid-cols-[2fr_1fr]">
+      <LoadingRegion className="grid grid-cols-1 gap-4 lg:grid-cols-[2fr_1fr]">
         <Skeleton className="h-[280px] rounded-xl" />
         <div className="space-y-4">
           <Skeleton className="h-24 rounded-xl" />
@@ -87,12 +87,14 @@ export function MyOrders({
         )}
       </h2>
       {mine.featured ? (
-        <div className="grid gap-4 lg:grid-cols-[2fr_1fr] lg:items-start">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[2fr_1fr] lg:items-start">
           <MyOrderFeature order={mine.featured} />
           <div className="space-y-4">{side}</div>
         </div>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2 lg:items-start">{side}</div>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
+          {side}
+        </div>
       )}
       <QueueAccount
         email={mine.email}

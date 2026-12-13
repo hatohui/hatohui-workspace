@@ -53,7 +53,7 @@ export function ClientOrderPage({ code }: { code: string }) {
         {commission.isViewersOrder === false && commission.viewerEmail && (
           <ClientTiedNotice viewerEmail={commission.viewerEmail} />
         )}
-        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-8">
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-8">
           <div className="min-w-0 space-y-4">
             <ClientOrderNow
               commission={commission}

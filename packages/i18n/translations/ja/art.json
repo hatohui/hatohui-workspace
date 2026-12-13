@@ -1204,7 +1204,8 @@
       "about": "自己紹介ページ",
       "faq": "Q&A",
       "orderForms": "注文フォーム",
-      "requests": "リクエスト"
+      "requests": "リクエスト",
+      "menu": "ページ"
     },
     "commissionSettings": {
       "title": "コミッション設定",

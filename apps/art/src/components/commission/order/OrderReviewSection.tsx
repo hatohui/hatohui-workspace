@@ -33,7 +33,7 @@ export function OrderReviewSection({
           {t('commission.order.edit')}
         </Button>
       </div>
-      <dl className="grid gap-x-6 gap-y-2.5 text-[15px] sm:grid-cols-[9rem_minmax(0,1fr)]">
+      <dl className="grid grid-cols-1 gap-x-6 gap-y-2.5 text-[15px] sm:grid-cols-[9rem_minmax(0,1fr)]">
         {rows.map((row) => (
           <div key={row.key} className="contents">
             <dt className="text-text-2">{row.label}</dt>

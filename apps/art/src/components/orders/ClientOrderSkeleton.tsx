@@ -14,7 +14,7 @@ export function ClientOrderSkeleton() {
         <Skeleton className="h-10 w-80 max-w-full" />
         <Skeleton className="h-7 w-56" />
       </div>
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-8">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-8">
         <div className="min-w-0 space-y-4">
           <Skeleton className="h-48 w-full rounded-xl" />
           <Skeleton className="h-12 w-56 rounded-xl" />
