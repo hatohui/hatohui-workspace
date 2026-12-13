@@ -62,6 +62,12 @@ export class CommissionStepsDto {
   finishedAt: string | null;
 }
 
+export enum CommissionQuoteDraft {
+  DRAFTING = 'DRAFTING',
+  READY = 'READY',
+  FAILED = 'FAILED',
+}
+
 export class CommissionDto {
   @ApiProperty({ example: 'clx1234567890' })
   id: string;
@@ -210,6 +216,17 @@ export class CommissionDto {
     description: 'When the optional decline email went out',
   })
   declineEmailSentAt: string | null;
+
+  @ApiProperty({ nullable: true, type: String })
+  quoteAgreedAt: string | null;
+
+  @ApiProperty({
+    enum: CommissionQuoteDraft,
+    enumName: 'CommissionQuoteDraft',
+    nullable: true,
+    description: 'Where the AI quote draft stands; null when there is none',
+  })
+  quoteDraft: CommissionQuoteDraft | null;
 
   @ApiProperty({
     description: 'When the status last changed, or when it was sent',
@@ -597,18 +614,6 @@ export class SendQuoteDto {
   @IsOptional()
   @IsBoolean()
   accept?: boolean;
-}
-
-export class SendConfirmationEmailDto {
-  @ApiProperty({
-    required: false,
-    description:
-      'Required if the quote changed since this commission was accepted — explains why to the client',
-  })
-  @IsOptional()
-  @IsString()
-  @IsNotEmpty()
-  note?: string;
 }
 
 export class UpdateCommissionStepDto {

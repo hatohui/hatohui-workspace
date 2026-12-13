@@ -53,6 +53,13 @@ export class OrderPaymentDto {
   @ApiProperty({
     nullable: true,
     type: String,
+    description: 'The artist\'s name for the step, such as "Deposit"',
+  })
+  label: string | null;
+
+  @ApiProperty({
+    nullable: true,
+    type: String,
     description: 'The stage it is due at; null means before delivery',
   })
   stageId: string | null;

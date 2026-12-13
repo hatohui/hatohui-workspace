@@ -12,6 +12,8 @@ import { CommissionPurgeModule } from '@/modules/commission-purge/commission-pur
 import { CommissionPurgeExecutor } from '@/modules/commission-purge/services/commission-purge.executor';
 import { CommissionDeclineModule } from '@/modules/commission-decline/commission-decline.module';
 import { CommissionDeclineEmailExecutor } from '@/modules/commission-decline/services/commission-decline.executor';
+import { CommissionQuoteModule } from '@/modules/commission-quote/commission-quote.module';
+import { CommissionOrderDraftExecutor } from '@/modules/commission-quote/services/order-draft.executor';
 import { TravelDishesModule } from '@/modules/travel-dishes/travel-dishes.module';
 import { TravelDishThumbnailExecutor } from '@/modules/travel-dishes/services/travel-dish-thumbnail.executor';
 import { TravelRecommendationsModule } from '@/modules/travel-recommendations/travel-recommendations.module';
@@ -45,6 +47,7 @@ import { ProcessQueueRunnerService } from '@/modules/cron/services/process-queue
     StorageCleanupModule,
     CommissionPurgeModule,
     CommissionDeclineModule,
+    CommissionQuoteModule,
     TravelDishesModule,
     TravelRecommendationsModule,
     TravelEventsModule,
@@ -64,6 +67,7 @@ import { ProcessQueueRunnerService } from '@/modules/cron/services/process-queue
         storageDelete: StorageDeleteExecutor,
         commissionPurge: CommissionPurgeExecutor,
         commissionDeclineEmail: CommissionDeclineEmailExecutor,
+        commissionOrderDraft: CommissionOrderDraftExecutor,
         travelDishThumbnail: TravelDishThumbnailExecutor,
         travelRecImageThumbnail: TravelRecommendationImageThumbnailExecutor,
         travelEventThumbnail: TravelEventThumbnailExecutor,
@@ -77,6 +81,7 @@ import { ProcessQueueRunnerService } from '@/modules/cron/services/process-queue
         storageDelete,
         commissionPurge,
         commissionDeclineEmail,
+        commissionOrderDraft,
         travelDishThumbnail,
         travelRecImageThumbnail,
         travelEventThumbnail,
@@ -91,6 +96,7 @@ import { ProcessQueueRunnerService } from '@/modules/cron/services/process-queue
         StorageDeleteExecutor,
         CommissionPurgeExecutor,
         CommissionDeclineEmailExecutor,
+        CommissionOrderDraftExecutor,
         TravelDishThumbnailExecutor,
         TravelRecommendationImageThumbnailExecutor,
         TravelEventThumbnailExecutor,

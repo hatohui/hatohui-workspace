@@ -5,6 +5,7 @@
  * OpenAPI specification for the Hatohui workspace API
  * OpenAPI spec version: 0.1.0
  */
+import type { CommissionQuoteDraft } from './commissionQuoteDraft';
 import type { CommissionStepsDto } from './commissionStepsDto';
 import type { OrderAnswerDto } from './orderAnswerDto';
 import type { PasscodeSource } from './passcodeSource';
@@ -102,6 +103,10 @@ export interface SubmittedCommissionDto {
      * @nullable
      */
   declineEmailSentAt: string | null;
+  /** @nullable */
+  quoteAgreedAt: string | null;
+  /** Where the AI quote draft stands; null when there is none */
+  quoteDraft: CommissionQuoteDraft | null;
   /** When the status last changed, or when it was sent */
   statusChangedAt: string;
   clientName: string;

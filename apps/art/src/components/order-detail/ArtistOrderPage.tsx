@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from '@hatohui/i18n';
@@ -26,6 +27,7 @@ import {
   orderHistory,
   orderNotes,
 } from '@/lib/order-detail';
+import { QUOTABLE_STATUSES } from '@/lib/quote-review';
 import { ArtistOrderHeader } from './ArtistOrderHeader';
 import { ArtistOrderMenu } from './ArtistOrderMenu';
 import { ArtistOrderSkeleton } from './ArtistOrderSkeleton';
@@ -36,6 +38,7 @@ import { OrderRequestCard } from './OrderRequestCard';
 import { OrderStageStrip } from './OrderStageStrip';
 import { ORDER_COMPOSER_TITLE_ID } from './OrderUpdateComposer';
 import { OrderUpdatesSection } from './OrderUpdatesSection';
+import { QuoteReviewScreen } from './quote/QuoteReviewScreen';
 
 export function ArtistOrderPage({ id }: { id: string }) {
   const { t } = useTranslation('art');
@@ -62,6 +65,16 @@ export function ArtistOrderPage({ id }: { id: string }) {
   const form = useProgressPostForm(upload, createPost, current?.label);
 
   const commission = detail.commission;
+  // Until the client agrees, the order is its quote. Once agreed it stays on
+  // the quote long enough to show that, then opens the order.
+  const wantsQuote =
+    !!commission &&
+    !commission.purgedAt &&
+    QUOTABLE_STATUSES.has(commission.status) &&
+    !commission.quoteAgreedAt;
+  const [keptOnQuote, setKeptOnQuote] = useState(false);
+  if (wantsQuote && !keptOnQuote) setKeptOnQuote(true);
+
   if (detail.isLoading) return <ArtistOrderSkeleton />;
   if (!commission) {
     return (
@@ -91,6 +104,16 @@ export function ArtistOrderPage({ id }: { id: string }) {
         />
         <CommissionHistoryList history={commission.history} />
       </div>
+    );
+  }
+
+  if (wantsQuote || (keptOnQuote && commission.quoteAgreedAt)) {
+    return (
+      <QuoteReviewScreen
+        commission={commission}
+        menu={menu}
+        onOpenOrder={() => setKeptOnQuote(false)}
+      />
     );
   }
 

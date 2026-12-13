@@ -36,7 +36,6 @@ import {
   CommissionPublicDto,
   CreatePrivateCommissionDto,
   DeliverCommissionDto,
-  SendConfirmationEmailDto,
   SendQuoteDto,
   SubmitCommissionDto,
   SubmittedCommissionDto,
@@ -379,22 +378,6 @@ export class CommissionsController {
     @CurrentUser() user: User,
   ): Promise<CommissionDto> {
     return this.commissionsService.sendQuote(user.id, id, dto, user);
-  }
-
-  @Post(':id/send-confirmation')
-  @UseGuards(AuthGuard)
-  @HttpCode(204)
-  @ApiOperation({
-    operationId: 'sendCommissionConfirmationEmail',
-    summary:
-      'Email the client asking them to confirm the accepted quote. Requires a note if the quote changed since acceptance.',
-  })
-  sendConfirmation(
-    @Param('id') id: string,
-    @Body() dto: SendConfirmationEmailDto,
-    @CurrentUser() user: User,
-  ): Promise<void> {
-    return this.commissionsService.sendConfirmationEmail(user.id, id, dto);
   }
 
   @Post(':id/deliver')

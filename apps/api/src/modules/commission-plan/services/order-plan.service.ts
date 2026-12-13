@@ -548,6 +548,7 @@ export function toPlanDto(
     const stage = payment.stageId ? stageById.get(payment.stageId) : undefined;
     return {
       id: payment.id,
+      label: payment.label,
       stageId: stage?.id ?? null,
       stageLabel: stage?.label ?? null,
       mode: payment.mode,

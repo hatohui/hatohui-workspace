@@ -32,6 +32,7 @@ const payment = (
   commissionId: 'order',
   stageId,
   stageKey: stageId ?? 'delivery',
+  label: null,
   mode: 'PERCENT',
   value: 50,
   amount,

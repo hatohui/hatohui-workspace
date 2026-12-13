@@ -2017,6 +2017,7 @@
                 "STORAGE_DELETE",
                 "COMMISSION_PURGE",
                 "COMMISSION_DECLINE_EMAIL",
+                "COMMISSION_ORDER_DRAFT",
                 "TRAVEL_DISH_THUMBNAIL",
                 "TRAVEL_RECOMMENDATION_IMAGE_THUMBNAIL",
                 "TRAVEL_EVENT_THUMBNAIL",
@@ -2477,6 +2478,724 @@
         "summary": "Artist uploads an image for a comment or update; deleted later unless claimed",
         "tags": [
           "commission-attachments"
+        ]
+      }
+    },
+    "/commissions/{id}/quote-review": {
+      "get": {
+        "operationId": "quoteReview",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteReviewDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "An accepted order's quote: the AI draft, your prices and what was sent",
+        "tags": [
+          "commission-quote"
+        ]
+      }
+    },
+    "/commissions/{id}/quote-review/draft": {
+      "post": {
+        "operationId": "draftQuoteAgain",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteReviewDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Ask for a new AI draft of this quote",
+        "tags": [
+          "commission-quote"
+        ]
+      }
+    },
+    "/commissions/{id}/quote-review/discard": {
+      "post": {
+        "operationId": "discardQuoteDraft",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteReviewDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Throw away the AI draft",
+        "tags": [
+          "commission-quote"
+        ]
+      }
+    },
+    "/commissions/{id}/quote-review/send": {
+      "post": {
+        "operationId": "sendQuotePlan",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendQuotePlanDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteReviewDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Email the client the reviewed price, stages, payment steps and finish date",
+        "tags": [
+          "commission-quote"
+        ]
+      }
+    },
+    "/commissions/{id}/quote-review/agreed": {
+      "post": {
+        "operationId": "markQuoteAgreed",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteReviewDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The client agreed over DM: start the order on its first stage",
+        "tags": [
+          "commission-quote"
+        ]
+      }
+    },
+    "/commissions/{id}/plan": {
+      "get": {
+        "operationId": "orderPlan",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPlanDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "One of your orders' stages and payment steps",
+        "tags": [
+          "commission-plan"
+        ]
+      }
+    },
+    "/commissions/{id}/plan/start": {
+      "post": {
+        "operationId": "startOrderWork",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPlanDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Copy your stages and payment steps onto the order if needed and start its first stage",
+        "tags": [
+          "commission-plan"
+        ]
+      }
+    },
+    "/commissions/{id}/plan/finish-stage": {
+      "post": {
+        "operationId": "finishOrderStage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPlanDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Mark the current stage done and start the next one",
+        "tags": [
+          "commission-plan"
+        ]
+      }
+    },
+    "/commissions/{id}/plan/stages": {
+      "post": {
+        "operationId": "addOrderStage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddOrderStageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPlanDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a stage to this order only",
+        "tags": [
+          "commission-plan"
+        ]
+      }
+    },
+    "/commissions/{id}/plan/stages/{stageId}": {
+      "patch": {
+        "operationId": "updateOrderStage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOrderStageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPlanDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Rename, skip or bring back a stage on this order",
+        "tags": [
+          "commission-plan"
+        ]
+      }
+    },
+    "/commissions/{id}/plan/stages/{stageId}/current": {
+      "post": {
+        "operationId": "moveOrderToStage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPlanDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Make a stage the one being worked on",
+        "tags": [
+          "commission-plan"
+        ]
+      }
+    },
+    "/commissions/{id}/plan/payments/{paymentId}/paid": {
+      "post": {
+        "operationId": "markOrderPaymentPaid",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "paymentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarkPaymentPaidDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPlanDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Mark a payment step paid",
+        "tags": [
+          "commission-plan"
+        ]
+      },
+      "delete": {
+        "operationId": "markOrderPaymentUnpaid",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "paymentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPlanDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Mark a payment step not paid",
+        "tags": [
+          "commission-plan"
+        ]
+      }
+    },
+    "/commission-stages/mine": {
+      "get": {
+        "operationId": "myStagePlan",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the shared list",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StagePlanDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The stages and payment steps a commission type follows",
+        "tags": [
+          "commission-stages"
+        ]
+      },
+      "put": {
+        "operationId": "saveStagePlan",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the shared list",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveStagePlanDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StagePlanDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Save every stage and payment step, in order; for a type this makes the type's own list",
+        "tags": [
+          "commission-stages"
+        ]
+      },
+      "delete": {
+        "operationId": "useSharedStagePlan",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": true,
+            "in": "query",
+            "description": "Leave out for the shared list",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Delete a type's own list so it follows the shared one again",
+        "tags": [
+          "commission-stages"
+        ]
+      }
+    },
+    "/commission-stages/mine/suggestions": {
+      "get": {
+        "operationId": "myStageSuggestions",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the shared list",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StageSuggestionsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The latest AI stage ideas for a list, and whether today's runs are used up",
+        "tags": [
+          "commission-stages"
+        ]
+      },
+      "post": {
+        "operationId": "runStageSuggestions",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the shared list",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunStageSuggestionsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StageSuggestionRunDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Ask the AI for stage ideas; the list itself is not changed",
+        "tags": [
+          "commission-stages"
+        ]
+      }
+    },
+    "/commission-stages/mine/suggestions/{suggestionId}/ideas/{ideaId}/added": {
+      "post": {
+        "operationId": "markStageIdeaAdded",
+        "parameters": [
+          {
+            "name": "suggestionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ideaId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StageSuggestionDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Record that an idea was added to the list",
+        "tags": [
+          "commission-stages"
+        ]
+      }
+    },
+    "/commission-stages/mine/suggestions/{suggestionId}/ideas/{ideaId}/dismissed": {
+      "post": {
+        "operationId": "dismissStageIdea",
+        "parameters": [
+          {
+            "name": "suggestionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ideaId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StageSuggestionDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Dismiss an idea",
+        "tags": [
+          "commission-stages"
         ]
       }
     },
@@ -5837,40 +6556,6 @@
         ]
       }
     },
-    "/commissions/{id}/send-confirmation": {
-      "post": {
-        "operationId": "sendCommissionConfirmationEmail",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SendConfirmationEmailDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "summary": "Email the client asking them to confirm the accepted quote. Requires a note if the quote changed since acceptance.",
-        "tags": [
-          "commissions"
-        ]
-      }
-    },
     "/commissions/{id}/deliver": {
       "post": {
         "operationId": "deliverCommission",
@@ -6875,559 +7560,6 @@
         "summary": "Show your working copy to clients as the next version",
         "tags": [
           "order-forms"
-        ]
-      }
-    },
-    "/commissions/{id}/plan": {
-      "get": {
-        "operationId": "orderPlan",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderPlanDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "One of your orders' stages and payment steps",
-        "tags": [
-          "commission-plan"
-        ]
-      }
-    },
-    "/commissions/{id}/plan/start": {
-      "post": {
-        "operationId": "startOrderWork",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderPlanDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Copy your stages and payment steps onto the order if needed and start its first stage",
-        "tags": [
-          "commission-plan"
-        ]
-      }
-    },
-    "/commissions/{id}/plan/finish-stage": {
-      "post": {
-        "operationId": "finishOrderStage",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderPlanDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Mark the current stage done and start the next one",
-        "tags": [
-          "commission-plan"
-        ]
-      }
-    },
-    "/commissions/{id}/plan/stages": {
-      "post": {
-        "operationId": "addOrderStage",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AddOrderStageDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderPlanDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Add a stage to this order only",
-        "tags": [
-          "commission-plan"
-        ]
-      }
-    },
-    "/commissions/{id}/plan/stages/{stageId}": {
-      "patch": {
-        "operationId": "updateOrderStage",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "stageId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateOrderStageDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderPlanDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Rename, skip or bring back a stage on this order",
-        "tags": [
-          "commission-plan"
-        ]
-      }
-    },
-    "/commissions/{id}/plan/stages/{stageId}/current": {
-      "post": {
-        "operationId": "moveOrderToStage",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "stageId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderPlanDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Make a stage the one being worked on",
-        "tags": [
-          "commission-plan"
-        ]
-      }
-    },
-    "/commissions/{id}/plan/payments/{paymentId}/paid": {
-      "post": {
-        "operationId": "markOrderPaymentPaid",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "paymentId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MarkPaymentPaidDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderPlanDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Mark a payment step paid",
-        "tags": [
-          "commission-plan"
-        ]
-      },
-      "delete": {
-        "operationId": "markOrderPaymentUnpaid",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "paymentId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderPlanDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Mark a payment step not paid",
-        "tags": [
-          "commission-plan"
-        ]
-      }
-    },
-    "/commission-stages/mine": {
-      "get": {
-        "operationId": "myStagePlan",
-        "parameters": [
-          {
-            "name": "commissionTypeId",
-            "required": false,
-            "in": "query",
-            "description": "Leave out for the shared list",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StagePlanDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "The stages and payment steps a commission type follows",
-        "tags": [
-          "commission-stages"
-        ]
-      },
-      "put": {
-        "operationId": "saveStagePlan",
-        "parameters": [
-          {
-            "name": "commissionTypeId",
-            "required": false,
-            "in": "query",
-            "description": "Leave out for the shared list",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SaveStagePlanDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StagePlanDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Save every stage and payment step, in order; for a type this makes the type's own list",
-        "tags": [
-          "commission-stages"
-        ]
-      },
-      "delete": {
-        "operationId": "useSharedStagePlan",
-        "parameters": [
-          {
-            "name": "commissionTypeId",
-            "required": true,
-            "in": "query",
-            "description": "Leave out for the shared list",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "summary": "Delete a type's own list so it follows the shared one again",
-        "tags": [
-          "commission-stages"
-        ]
-      }
-    },
-    "/commission-stages/mine/suggestions": {
-      "get": {
-        "operationId": "myStageSuggestions",
-        "parameters": [
-          {
-            "name": "commissionTypeId",
-            "required": false,
-            "in": "query",
-            "description": "Leave out for the shared list",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StageSuggestionsDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "The latest AI stage ideas for a list, and whether today's runs are used up",
-        "tags": [
-          "commission-stages"
-        ]
-      },
-      "post": {
-        "operationId": "runStageSuggestions",
-        "parameters": [
-          {
-            "name": "commissionTypeId",
-            "required": false,
-            "in": "query",
-            "description": "Leave out for the shared list",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RunStageSuggestionsDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StageSuggestionRunDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Ask the AI for stage ideas; the list itself is not changed",
-        "tags": [
-          "commission-stages"
-        ]
-      }
-    },
-    "/commission-stages/mine/suggestions/{suggestionId}/ideas/{ideaId}/added": {
-      "post": {
-        "operationId": "markStageIdeaAdded",
-        "parameters": [
-          {
-            "name": "suggestionId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "ideaId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StageSuggestionDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Record that an idea was added to the list",
-        "tags": [
-          "commission-stages"
-        ]
-      }
-    },
-    "/commission-stages/mine/suggestions/{suggestionId}/ideas/{ideaId}/dismissed": {
-      "post": {
-        "operationId": "dismissStageIdea",
-        "parameters": [
-          {
-            "name": "suggestionId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "ideaId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StageSuggestionDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Dismiss an idea",
-        "tags": [
-          "commission-stages"
         ]
       }
     },
@@ -12550,6 +12682,7 @@
               "STORAGE_DELETE",
               "COMMISSION_PURGE",
               "COMMISSION_DECLINE_EMAIL",
+              "COMMISSION_ORDER_DRAFT",
               "TRAVEL_DISH_THUMBNAIL",
               "TRAVEL_RECOMMENDATION_IMAGE_THUMBNAIL",
               "TRAVEL_EVENT_THUMBNAIL",
@@ -12937,6 +13070,807 @@
             "description": "Hide this piece from everyone but you"
           }
         }
+      },
+      "QuoteDraftState": {
+        "type": "string",
+        "enum": [
+          "NONE",
+          "DRAFTING",
+          "READY",
+          "FAILED",
+          "LIMIT",
+          "DISCARDED"
+        ]
+      },
+      "QuoteLineDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Signed amount in the currency's smallest unit"
+          }
+        },
+        "required": [
+          "label",
+          "amount"
+        ]
+      },
+      "QuoteStageDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Key payment steps point at"
+          },
+          "label": {
+            "type": "string"
+          },
+          "days": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "days"
+        ]
+      },
+      "PaymentAmountMode": {
+        "type": "string",
+        "enum": [
+          "PERCENT",
+          "FIXED"
+        ]
+      },
+      "QuotePaymentDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "nullable": true
+          },
+          "stageKey": {
+            "type": "string",
+            "description": "A stage key from this quote, or \"delivery\""
+          },
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentAmountMode"
+              }
+            ]
+          },
+          "value": {
+            "type": "number",
+            "description": "Percent (1 to 100), or a sum in the currency's smallest unit"
+          }
+        },
+        "required": [
+          "label",
+          "stageKey",
+          "mode",
+          "value"
+        ]
+      },
+      "QuotePlanDto": {
+        "type": "object",
+        "properties": {
+          "quote": {
+            "type": "number",
+            "description": "In the currency's smallest unit"
+          },
+          "breakdown": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuoteLineDto"
+            }
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuoteStageDto"
+            }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuotePaymentDto"
+            }
+          },
+          "deadline": {
+            "type": "string",
+            "nullable": true,
+            "description": "Finish date, YYYY-MM-DD"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "quote",
+          "breakdown",
+          "stages",
+          "payments",
+          "deadline",
+          "message"
+        ]
+      },
+      "QuoteTimingDto": {
+        "type": "object",
+        "properties": {
+          "queueDays": {
+            "type": "number",
+            "description": "Working days of orders before this one"
+          },
+          "workDays": {
+            "type": "number",
+            "description": "Working days of this order's stages"
+          },
+          "suggested": {
+            "type": "string",
+            "description": "Suggested finish date, YYYY-MM-DD"
+          },
+          "asked": {
+            "type": "string",
+            "nullable": true,
+            "description": "The date the client asked for, if any"
+          }
+        },
+        "required": [
+          "queueDays",
+          "workDays",
+          "suggested",
+          "asked"
+        ]
+      },
+      "QuoteReviewDto": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/QuoteDraftState"
+              }
+            ]
+          },
+          "draft": {
+            "nullable": true,
+            "description": "The AI draft, while it is READY",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/QuotePlanDto"
+              }
+            ]
+          },
+          "fromPrices": {
+            "description": "Built from the artist's prices, stages and payment steps",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/QuotePlanDto"
+              }
+            ]
+          },
+          "sent": {
+            "nullable": true,
+            "description": "What the client was last sent",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/QuotePlanDto"
+              }
+            ]
+          },
+          "sentAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "agreedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "hasPaidSteps": {
+            "type": "boolean",
+            "description": "Some payment step is already marked paid"
+          },
+          "timing": {
+            "$ref": "#/components/schemas/QuoteTimingDto"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Where the quote email goes"
+          },
+          "dailyLimit": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "state",
+          "draft",
+          "fromPrices",
+          "sent",
+          "sentAt",
+          "agreedAt",
+          "hasPaidSteps",
+          "timing",
+          "recipient",
+          "dailyLimit"
+        ]
+      },
+      "SendQuotePlanDto": {
+        "type": "object",
+        "properties": {
+          "quote": {
+            "type": "number",
+            "description": "In the currency's smallest unit"
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuoteStageDto"
+            }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuotePaymentDto"
+            }
+          },
+          "deadline": {
+            "type": "string",
+            "nullable": true,
+            "description": "YYYY-MM-DD"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "nullable": true,
+            "description": "What changed; needed when the quote was already sent"
+          }
+        },
+        "required": [
+          "quote",
+          "stages",
+          "payments",
+          "deadline"
+        ]
+      },
+      "PaymentStatus": {
+        "type": "string",
+        "enum": [
+          "NOT_YET",
+          "REQUESTED",
+          "PARTIAL",
+          "FULL"
+        ],
+        "description": "From the steps; null when there are none"
+      },
+      "OrderStageState": {
+        "type": "string",
+        "enum": [
+          "DONE",
+          "CURRENT",
+          "NEXT",
+          "SKIPPED"
+        ]
+      },
+      "OrderStageDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "days": {
+            "type": "number",
+            "nullable": true,
+            "description": "Typical working days"
+          },
+          "position": {
+            "type": "number"
+          },
+          "startedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "doneAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderStageState"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "label",
+          "days",
+          "position",
+          "startedAt",
+          "doneAt",
+          "state"
+        ]
+      },
+      "OrderPaymentDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "nullable": true,
+            "description": "The artist's name for the step, such as \"Deposit\""
+          },
+          "stageId": {
+            "type": "string",
+            "nullable": true,
+            "description": "The stage it is due at; null means before delivery"
+          },
+          "stageLabel": {
+            "type": "string",
+            "nullable": true,
+            "description": "Label of that stage; null means before delivery"
+          },
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentAmountMode"
+              }
+            ]
+          },
+          "value": {
+            "type": "number",
+            "description": "Percent, or a sum in the currency's smallest unit"
+          },
+          "amount": {
+            "type": "number",
+            "description": "What is owed, in the currency's smallest unit"
+          },
+          "paidAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "isDue": {
+            "type": "boolean",
+            "description": "Whether the order has reached its stage"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "stageId",
+          "stageLabel",
+          "mode",
+          "value",
+          "amount",
+          "paidAt",
+          "note",
+          "isDue"
+        ]
+      },
+      "OrderPlanDto": {
+        "type": "object",
+        "properties": {
+          "commissionId": {
+            "type": "string"
+          },
+          "planned": {
+            "type": "boolean",
+            "description": "Whether stages were copied onto the order"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "currentStageId": {
+            "type": "string",
+            "nullable": true,
+            "description": "The stage being worked on; null before work or once all are done"
+          },
+          "allDone": {
+            "type": "boolean",
+            "description": "Work started and every stage is done or skipped"
+          },
+          "total": {
+            "type": "number",
+            "description": "Sum of the steps, in the currency's smallest unit"
+          },
+          "paid": {
+            "type": "number",
+            "description": "Sum of paid steps, in the currency's smallest unit"
+          },
+          "paymentStatus": {
+            "nullable": true,
+            "description": "From the steps; null when there are none",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentStatus"
+              }
+            ]
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderStageDto"
+            }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderPaymentDto"
+            }
+          }
+        },
+        "required": [
+          "commissionId",
+          "planned",
+          "currency",
+          "currentStageId",
+          "allDone",
+          "total",
+          "paid",
+          "paymentStatus",
+          "stages",
+          "payments"
+        ]
+      },
+      "AddOrderStageDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "afterStageId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Stage to add it after; null or left out adds it first"
+          }
+        },
+        "required": [
+          "label"
+        ]
+      },
+      "UpdateOrderStageDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "skipped": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MarkPaymentPaidDto": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "description": "Such as how it was paid"
+          }
+        }
+      },
+      "StageDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Stable key payment steps point at; never \"delivery\""
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "days": {
+            "type": "number",
+            "nullable": true,
+            "description": "Typical working days"
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Off stages are left out of new orders"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "description",
+          "days",
+          "active"
+        ]
+      },
+      "PaymentStepDto": {
+        "type": "object",
+        "properties": {
+          "stageKey": {
+            "type": "string",
+            "description": "A stage key, or \"delivery\""
+          },
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentAmountMode"
+              }
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "description": "Percent of the quote, or a sum in the currency's smallest unit"
+          }
+        },
+        "required": [
+          "stageKey",
+          "mode",
+          "amount"
+        ]
+      },
+      "StagePlanDto": {
+        "type": "object",
+        "properties": {
+          "commissionTypeId": {
+            "type": "string",
+            "nullable": true,
+            "description": "The type asked for, or null for the shared list"
+          },
+          "ownList": {
+            "type": "boolean",
+            "description": "Whether this type has its own list rather than the shared one"
+          },
+          "isStarter": {
+            "type": "boolean",
+            "description": "True until the artist saves a list; the stages are a starter"
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StageDto"
+            }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaymentStepDto"
+            }
+          },
+          "sharedTypeIds": {
+            "description": "The artist's types that use the shared list",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "commissionTypeId",
+          "ownList",
+          "isStarter",
+          "stages",
+          "payments",
+          "sharedTypeIds"
+        ]
+      },
+      "SaveStagePlanDto": {
+        "type": "object",
+        "properties": {
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StageDto"
+            }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaymentStepDto"
+            }
+          }
+        },
+        "required": [
+          "stages",
+          "payments"
+        ]
+      },
+      "AiSuggestionKind": {
+        "type": "string",
+        "enum": [
+          "TYPE_STAGES",
+          "HISTORY",
+          "ORDER_DRAFT"
+        ]
+      },
+      "StageIdeaStatus": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "ADDED",
+          "DISMISSED"
+        ]
+      },
+      "StageIdeaDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "description": "Stage key to use if the idea is added"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "days": {
+            "type": "number",
+            "nullable": true
+          },
+          "afterKey": {
+            "type": "string",
+            "nullable": true,
+            "description": "Stage key the idea goes after; null for first"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why, in one short line"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StageIdeaStatus"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "label",
+          "description",
+          "days",
+          "afterKey",
+          "reason",
+          "status"
+        ]
+      },
+      "StageSuggestionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AiSuggestionKind"
+              }
+            ]
+          },
+          "finishedOrders": {
+            "type": "number",
+            "description": "Finished orders the run looked at"
+          },
+          "ideas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StageIdeaDto"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "finishedOrders",
+          "ideas",
+          "createdAt"
+        ]
+      },
+      "StageSuggestionsDto": {
+        "type": "object",
+        "properties": {
+          "latest": {
+            "nullable": true,
+            "description": "The latest run for this list; null if it never ran",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StageSuggestionDto"
+              }
+            ]
+          },
+          "finishedOrders": {
+            "type": "number",
+            "description": "Finished orders a new run would look at"
+          },
+          "limitReached": {
+            "type": "boolean",
+            "description": "Whether today's runs are used up"
+          }
+        },
+        "required": [
+          "latest",
+          "finishedOrders",
+          "limitReached"
+        ]
+      },
+      "RunStageSuggestionsDto": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "vi",
+              "zh",
+              "ja"
+            ],
+            "description": "Language for the ideas; English if left out"
+          }
+        }
+      },
+      "StageSuggestionRunDto": {
+        "type": "object",
+        "properties": {
+          "latest": {
+            "nullable": true,
+            "description": "The latest run for this list; null if it never ran",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StageSuggestionDto"
+              }
+            ]
+          },
+          "finishedOrders": {
+            "type": "number",
+            "description": "Finished orders a new run would look at"
+          },
+          "limitReached": {
+            "type": "boolean",
+            "description": "Whether today's runs are used up"
+          },
+          "failed": {
+            "type": "boolean",
+            "description": "True when the AI gave no usable ideas; nothing changed"
+          }
+        },
+        "required": [
+          "latest",
+          "finishedOrders",
+          "limitReached",
+          "failed"
+        ]
       },
       "TravelCatalogSort": {
         "type": "string",
@@ -15209,6 +16143,15 @@
           "rushAmount"
         ]
       },
+      "CommissionQuoteDraft": {
+        "type": "string",
+        "enum": [
+          "DRAFTING",
+          "READY",
+          "FAILED"
+        ],
+        "description": "Where the AI quote draft stands; null when there is none"
+      },
       "CommissionStepsDto": {
         "type": "object",
         "properties": {
@@ -15412,6 +16355,19 @@
             "nullable": true,
             "description": "When the optional decline email went out"
           },
+          "quoteAgreedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "quoteDraft": {
+            "nullable": true,
+            "description": "Where the AI quote draft stands; null when there is none",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommissionQuoteDraft"
+              }
+            ]
+          },
           "statusChangedAt": {
             "type": "string",
             "description": "When the status last changed, or when it was sent"
@@ -15512,6 +16468,8 @@
           "estimateHigh",
           "quoteSentAt",
           "declineEmailSentAt",
+          "quoteAgreedAt",
+          "quoteDraft",
           "statusChangedAt",
           "clientName",
           "clientEmail",
@@ -15778,6 +16736,19 @@
             "nullable": true,
             "description": "When the optional decline email went out"
           },
+          "quoteAgreedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "quoteDraft": {
+            "nullable": true,
+            "description": "Where the AI quote draft stands; null when there is none",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommissionQuoteDraft"
+              }
+            ]
+          },
           "statusChangedAt": {
             "type": "string",
             "description": "When the status last changed, or when it was sent"
@@ -15874,6 +16845,8 @@
           "estimateHigh",
           "quoteSentAt",
           "declineEmailSentAt",
+          "quoteAgreedAt",
+          "quoteDraft",
           "statusChangedAt",
           "clientName",
           "clientEmail",
@@ -16240,200 +17213,6 @@
           "seenAt",
           "images",
           "createdAt"
-        ]
-      },
-      "PaymentStatus": {
-        "type": "string",
-        "enum": [
-          "NOT_YET",
-          "REQUESTED",
-          "PARTIAL",
-          "FULL"
-        ],
-        "description": "From the steps; null when there are none"
-      },
-      "OrderStageState": {
-        "type": "string",
-        "enum": [
-          "DONE",
-          "CURRENT",
-          "NEXT",
-          "SKIPPED"
-        ]
-      },
-      "OrderStageDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "key": {
-            "type": "string"
-          },
-          "label": {
-            "type": "string"
-          },
-          "days": {
-            "type": "number",
-            "nullable": true,
-            "description": "Typical working days"
-          },
-          "position": {
-            "type": "number"
-          },
-          "startedAt": {
-            "type": "string",
-            "nullable": true
-          },
-          "doneAt": {
-            "type": "string",
-            "nullable": true
-          },
-          "state": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/OrderStageState"
-              }
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "key",
-          "label",
-          "days",
-          "position",
-          "startedAt",
-          "doneAt",
-          "state"
-        ]
-      },
-      "PaymentAmountMode": {
-        "type": "string",
-        "enum": [
-          "PERCENT",
-          "FIXED"
-        ]
-      },
-      "OrderPaymentDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "stageId": {
-            "type": "string",
-            "nullable": true,
-            "description": "The stage it is due at; null means before delivery"
-          },
-          "stageLabel": {
-            "type": "string",
-            "nullable": true,
-            "description": "Label of that stage; null means before delivery"
-          },
-          "mode": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PaymentAmountMode"
-              }
-            ]
-          },
-          "value": {
-            "type": "number",
-            "description": "Percent, or a sum in the currency's smallest unit"
-          },
-          "amount": {
-            "type": "number",
-            "description": "What is owed, in the currency's smallest unit"
-          },
-          "paidAt": {
-            "type": "string",
-            "nullable": true
-          },
-          "note": {
-            "type": "string",
-            "nullable": true
-          },
-          "isDue": {
-            "type": "boolean",
-            "description": "Whether the order has reached its stage"
-          }
-        },
-        "required": [
-          "id",
-          "stageId",
-          "stageLabel",
-          "mode",
-          "value",
-          "amount",
-          "paidAt",
-          "note",
-          "isDue"
-        ]
-      },
-      "OrderPlanDto": {
-        "type": "object",
-        "properties": {
-          "commissionId": {
-            "type": "string"
-          },
-          "planned": {
-            "type": "boolean",
-            "description": "Whether stages were copied onto the order"
-          },
-          "currency": {
-            "type": "string"
-          },
-          "currentStageId": {
-            "type": "string",
-            "nullable": true,
-            "description": "The stage being worked on; null before work or once all are done"
-          },
-          "allDone": {
-            "type": "boolean",
-            "description": "Work started and every stage is done or skipped"
-          },
-          "total": {
-            "type": "number",
-            "description": "Sum of the steps, in the currency's smallest unit"
-          },
-          "paid": {
-            "type": "number",
-            "description": "Sum of paid steps, in the currency's smallest unit"
-          },
-          "paymentStatus": {
-            "nullable": true,
-            "description": "From the steps; null when there are none",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PaymentStatus"
-              }
-            ]
-          },
-          "stages": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OrderStageDto"
-            }
-          },
-          "payments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OrderPaymentDto"
-            }
-          }
-        },
-        "required": [
-          "commissionId",
-          "planned",
-          "currency",
-          "currentStageId",
-          "allDone",
-          "total",
-          "paid",
-          "paymentStatus",
-          "stages",
-          "payments"
         ]
       },
       "CommissionPublicDetailDto": {
@@ -17143,6 +17922,19 @@
             "nullable": true,
             "description": "When the optional decline email went out"
           },
+          "quoteAgreedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "quoteDraft": {
+            "nullable": true,
+            "description": "Where the AI quote draft stands; null when there is none",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommissionQuoteDraft"
+              }
+            ]
+          },
           "statusChangedAt": {
             "type": "string",
             "description": "When the status last changed, or when it was sent"
@@ -17256,6 +18048,8 @@
           "estimateHigh",
           "quoteSentAt",
           "declineEmailSentAt",
+          "quoteAgreedAt",
+          "quoteDraft",
           "statusChangedAt",
           "clientName",
           "clientEmail",
@@ -17411,15 +18205,6 @@
         "required": [
           "amount"
         ]
-      },
-      "SendConfirmationEmailDto": {
-        "type": "object",
-        "properties": {
-          "note": {
-            "type": "string",
-            "description": "Required if the quote changed since this commission was accepted — explains why to the client"
-          }
-        }
       },
       "DeliverCommissionDto": {
         "type": "object",
@@ -18705,341 +19490,6 @@
         },
         "required": [
           "fields"
-        ]
-      },
-      "AddOrderStageDto": {
-        "type": "object",
-        "properties": {
-          "label": {
-            "type": "string"
-          },
-          "afterStageId": {
-            "type": "string",
-            "nullable": true,
-            "description": "Stage to add it after; null or left out adds it first"
-          }
-        },
-        "required": [
-          "label"
-        ]
-      },
-      "UpdateOrderStageDto": {
-        "type": "object",
-        "properties": {
-          "label": {
-            "type": "string"
-          },
-          "skipped": {
-            "type": "boolean"
-          }
-        }
-      },
-      "MarkPaymentPaidDto": {
-        "type": "object",
-        "properties": {
-          "note": {
-            "type": "string",
-            "description": "Such as how it was paid"
-          }
-        }
-      },
-      "StageDto": {
-        "type": "object",
-        "properties": {
-          "key": {
-            "type": "string",
-            "description": "Stable key payment steps point at; never \"delivery\""
-          },
-          "label": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string",
-            "nullable": true
-          },
-          "days": {
-            "type": "number",
-            "nullable": true,
-            "description": "Typical working days"
-          },
-          "active": {
-            "type": "boolean",
-            "description": "Off stages are left out of new orders"
-          }
-        },
-        "required": [
-          "key",
-          "label",
-          "description",
-          "days",
-          "active"
-        ]
-      },
-      "PaymentStepDto": {
-        "type": "object",
-        "properties": {
-          "stageKey": {
-            "type": "string",
-            "description": "A stage key, or \"delivery\""
-          },
-          "mode": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PaymentAmountMode"
-              }
-            ]
-          },
-          "amount": {
-            "type": "number",
-            "description": "Percent of the quote, or a sum in the currency's smallest unit"
-          }
-        },
-        "required": [
-          "stageKey",
-          "mode",
-          "amount"
-        ]
-      },
-      "StagePlanDto": {
-        "type": "object",
-        "properties": {
-          "commissionTypeId": {
-            "type": "string",
-            "nullable": true,
-            "description": "The type asked for, or null for the shared list"
-          },
-          "ownList": {
-            "type": "boolean",
-            "description": "Whether this type has its own list rather than the shared one"
-          },
-          "isStarter": {
-            "type": "boolean",
-            "description": "True until the artist saves a list; the stages are a starter"
-          },
-          "stages": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StageDto"
-            }
-          },
-          "payments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PaymentStepDto"
-            }
-          },
-          "sharedTypeIds": {
-            "description": "The artist's types that use the shared list",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "commissionTypeId",
-          "ownList",
-          "isStarter",
-          "stages",
-          "payments",
-          "sharedTypeIds"
-        ]
-      },
-      "SaveStagePlanDto": {
-        "type": "object",
-        "properties": {
-          "stages": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StageDto"
-            }
-          },
-          "payments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PaymentStepDto"
-            }
-          }
-        },
-        "required": [
-          "stages",
-          "payments"
-        ]
-      },
-      "AiSuggestionKind": {
-        "type": "string",
-        "enum": [
-          "TYPE_STAGES",
-          "HISTORY"
-        ]
-      },
-      "StageIdeaStatus": {
-        "type": "string",
-        "enum": [
-          "PENDING",
-          "ADDED",
-          "DISMISSED"
-        ]
-      },
-      "StageIdeaDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "key": {
-            "type": "string",
-            "description": "Stage key to use if the idea is added"
-          },
-          "label": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string",
-            "nullable": true
-          },
-          "days": {
-            "type": "number",
-            "nullable": true
-          },
-          "afterKey": {
-            "type": "string",
-            "nullable": true,
-            "description": "Stage key the idea goes after; null for first"
-          },
-          "reason": {
-            "type": "string",
-            "description": "Why, in one short line"
-          },
-          "status": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/StageIdeaStatus"
-              }
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "key",
-          "label",
-          "description",
-          "days",
-          "afterKey",
-          "reason",
-          "status"
-        ]
-      },
-      "StageSuggestionDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "kind": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AiSuggestionKind"
-              }
-            ]
-          },
-          "finishedOrders": {
-            "type": "number",
-            "description": "Finished orders the run looked at"
-          },
-          "ideas": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StageIdeaDto"
-            }
-          },
-          "createdAt": {
-            "format": "date-time",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "kind",
-          "finishedOrders",
-          "ideas",
-          "createdAt"
-        ]
-      },
-      "StageSuggestionsDto": {
-        "type": "object",
-        "properties": {
-          "latest": {
-            "nullable": true,
-            "description": "The latest run for this list; null if it never ran",
-            "type": "object",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/StageSuggestionDto"
-              }
-            ]
-          },
-          "finishedOrders": {
-            "type": "number",
-            "description": "Finished orders a new run would look at"
-          },
-          "limitReached": {
-            "type": "boolean",
-            "description": "Whether today's runs are used up"
-          }
-        },
-        "required": [
-          "latest",
-          "finishedOrders",
-          "limitReached"
-        ]
-      },
-      "RunStageSuggestionsDto": {
-        "type": "object",
-        "properties": {
-          "locale": {
-            "type": "string",
-            "enum": [
-              "en",
-              "vi",
-              "zh",
-              "ja"
-            ],
-            "description": "Language for the ideas; English if left out"
-          }
-        }
-      },
-      "StageSuggestionRunDto": {
-        "type": "object",
-        "properties": {
-          "latest": {
-            "nullable": true,
-            "description": "The latest run for this list; null if it never ran",
-            "type": "object",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/StageSuggestionDto"
-              }
-            ]
-          },
-          "finishedOrders": {
-            "type": "number",
-            "description": "Finished orders a new run would look at"
-          },
-          "limitReached": {
-            "type": "boolean",
-            "description": "Whether today's runs are used up"
-          },
-          "failed": {
-            "type": "boolean",
-            "description": "True when the AI gave no usable ideas; nothing changed"
-          }
-        },
-        "required": [
-          "latest",
-          "finishedOrders",
-          "limitReached",
-          "failed"
         ]
       },
       "CommissionTypeDto": {

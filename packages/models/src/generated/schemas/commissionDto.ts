@@ -9,6 +9,7 @@ import type { CommissionDtoIdea } from './commissionDtoIdea';
 import type { CommissionDtoPaymentStatus } from './commissionDtoPaymentStatus';
 import type { CommissionDtoPreferredContactMethod } from './commissionDtoPreferredContactMethod';
 import type { CommissionDtoStatus } from './commissionDtoStatus';
+import type { CommissionQuoteDraft } from './commissionQuoteDraft';
 import type { CommissionStepsDto } from './commissionStepsDto';
 import type { OrderAnswerDto } from './orderAnswerDto';
 import type { PasscodeSource } from './passcodeSource';
@@ -102,6 +103,10 @@ export interface CommissionDto {
      * @nullable
      */
   declineEmailSentAt: string | null;
+  /** @nullable */
+  quoteAgreedAt: string | null;
+  /** Where the AI quote draft stands; null when there is none */
+  quoteDraft: CommissionQuoteDraft | null;
   /** When the status last changed, or when it was sent */
   statusChangedAt: string;
   clientName: string;

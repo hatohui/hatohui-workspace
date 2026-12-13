@@ -19,6 +19,7 @@ export function OrderFormNumberBox({
   invalid,
   describedBy,
   placeholder,
+  disabled,
   className,
 }: {
   id?: string;
@@ -32,6 +33,7 @@ export function OrderFormNumberBox({
   invalid?: boolean;
   describedBy?: string;
   placeholder?: string;
+  disabled?: boolean;
   className?: string;
 }) {
   const [text, setText] = useState(() => format(value));
@@ -49,6 +51,7 @@ export function OrderFormNumberBox({
         'nums flex h-11 min-w-0 items-center gap-1 rounded-lg border border-control bg-field px-3 text-[15px]',
         'focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50',
         invalid && 'border-destructive',
+        disabled && 'opacity-60',
         className,
       )}
     >
@@ -61,6 +64,7 @@ export function OrderFormNumberBox({
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
         placeholder={placeholder}
+        disabled={disabled}
         value={text}
         onChange={(event) => {
           setText(event.target.value);

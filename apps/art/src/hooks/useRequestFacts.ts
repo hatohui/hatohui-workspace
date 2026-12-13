@@ -78,6 +78,7 @@ export function useRequestFacts() {
       quoteSentOn: commission.quoteSentAt
         ? format.shortDate(commission.quoteSentAt)
         : null,
+      quoteDraft: commission.quoteDraft,
       declineEmailSent: commission.declineEmailSentAt != null,
     };
   };
