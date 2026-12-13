@@ -13,6 +13,7 @@ export function toOrderFormDto(form: OrderFormRecord): OrderFormDto {
     version: form.version,
     publishedAt: form.publishedAt?.toISOString() ?? null,
     updatedAt: form.updatedAt.toISOString(),
+    basePrice: form.basePrice,
     fields: form.fields.map((field) => ({
       id: field.id,
       kind: field.kind,
@@ -35,8 +36,9 @@ export function toOrderFormDto(form: OrderFormRecord): OrderFormDto {
 
 /** The questions and prices alone, to tell whether two forms differ. */
 export function formContent(form: OrderFormRecord): string {
-  return JSON.stringify(
-    form.fields.map((field) => [
+  return JSON.stringify([
+    form.basePrice,
+    ...form.fields.map((field) => [
       field.kind,
       field.systemKey,
       field.label,
@@ -51,5 +53,5 @@ export function formContent(form: OrderFormRecord): string {
         choice.maxAmount,
       ]),
     ]),
-  );
+  ]);
 }

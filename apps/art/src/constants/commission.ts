@@ -153,6 +153,10 @@ export const URL_PROTOCOL_PATTERN = /^[a-z][a-z\d+.-]*:\/\//i;
 
 export const COMMISSION_MIN_DEADLINE_DAYS = 3;
 export const ORDER_ESTIMATE_DEBOUNCE_MS = 300;
+/** Pause after the last edit before the order form builder saves. */
+export const ORDER_FORM_SAVE_DEBOUNCE_MS = 800;
+/** Most edits the order form builder can undo. */
+export const ORDER_FORM_HISTORY_LIMIT = 50;
 
 export const ORDER_STEPS = ['choices', 'details', 'review'] as const;
 export const ORDER_DESKTOP_STEPS = [

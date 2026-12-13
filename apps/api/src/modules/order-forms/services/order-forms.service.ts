@@ -239,6 +239,7 @@ export class OrderFormsService {
     artistId: string,
     commissionTypeId: string | null,
     fields: SaveOrderFormFieldDto[],
+    basePrice?: number,
   ): Promise<OrderFormDto> {
     await this.assertType(commissionTypeId);
     await this.ensureMigrated(artistId);
@@ -250,7 +251,10 @@ export class OrderFormsService {
       await tx.orderFormField.deleteMany({ where: { formId: draft.id } });
       return tx.orderForm.update({
         where: { id: draft.id },
-        data: { fields: { create: fieldCreates(checked.fields) } },
+        data: {
+          ...(basePrice !== undefined ? { basePrice } : {}),
+          fields: { create: fieldCreates(checked.fields) },
+        },
         include: FORM_INCLUDE,
       });
     });
@@ -275,6 +279,7 @@ export class OrderFormsService {
           status: OrderFormStatus.PUBLISHED,
           version: (latest?.version ?? 0) + 1,
           publishedAt: new Date(),
+          basePrice: draft.basePrice,
           fields: { create: fieldCreates(toSaveFields(draft)) },
         },
         include: FORM_INCLUDE,
@@ -333,6 +338,7 @@ export class OrderFormsService {
         commissionTypeId,
         status: OrderFormStatus.DRAFT,
         version: latest?.version ?? 0,
+        basePrice: latest?.basePrice ?? 0,
         fields: { create: fieldCreates(fields) },
       },
       include: FORM_INCLUDE,

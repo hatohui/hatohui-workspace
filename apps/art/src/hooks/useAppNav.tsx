@@ -8,6 +8,7 @@ import {
   Images,
   Inbox,
   LayoutDashboard,
+  ListChecks,
   Settings,
   Sparkles,
   UsersRound,
@@ -47,6 +48,7 @@ export function useAppNav(): AppNavItem[] {
   return [
     home,
     item('/app/commissions', 'commissions', <Inbox />),
+    item('/app/order-forms', 'orderForms', <ListChecks />),
     item('/app/gallery', 'gallery', <Images />),
     item('/app/projects', 'projects', <FolderKanban />),
     item('/app/groups', 'groups', <UsersRound />),

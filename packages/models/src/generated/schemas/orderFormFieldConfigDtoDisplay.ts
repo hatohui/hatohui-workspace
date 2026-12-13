@@ -11,5 +11,6 @@ export type OrderFormFieldConfigDtoDisplay = typeof OrderFormFieldConfigDtoDispl
 
 export const OrderFormFieldConfigDtoDisplay = {
   CARDS: 'CARDS',
+  PICTURES: 'PICTURES',
   DROPDOWN: 'DROPDOWN',
 } as const;

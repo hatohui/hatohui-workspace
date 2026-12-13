@@ -43,6 +43,7 @@ const form: OrderFormDto = {
   version: 2,
   publishedAt: null,
   updatedAt: NOW.toISOString(),
+  basePrice: 0,
   fields: [
     field('size', 'SINGLE_CHOICE', {
       required: true,
@@ -147,6 +148,25 @@ describe('estimateOrderForm', () => {
 
   it('has no estimate before anything priced is picked', () => {
     expect(estimateOrderForm(form, [], true)).toBeNull();
+  });
+
+  it('starts from the starting price, with percents on top', () => {
+    const withBase = { ...form, basePrice: 8000 };
+    expect(estimateOrderForm(withBase, [], true)).toEqual({
+      low: 8000,
+      high: 8000,
+    });
+    const result = snapshotAnswers(
+      withBase,
+      [{ fieldId: 'extras', choiceIds: ['commercial'] }],
+      NOW,
+      true,
+    );
+    if ('problem' in result) throw new Error(result.problem);
+    expect(estimateOrderForm(withBase, result.answers, true)).toEqual({
+      low: 12000,
+      high: 12000,
+    });
   });
 });
 

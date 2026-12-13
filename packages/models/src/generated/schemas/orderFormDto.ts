@@ -22,5 +22,7 @@ export interface OrderFormDto {
   /** @nullable */
   publishedAt: string | null;
   updatedAt: string;
+  /** Price every order starts from, in the currency's smallest unit */
+  basePrice: number;
   fields: OrderFormFieldDto[];
 }

@@ -875,7 +875,8 @@
       "more": "Thêm: {{label}}",
       "times": "{{label}} × {{count}}",
       "formLoadError": "Không tải được câu hỏi cho loại này.",
-      "answers": "Câu trả lời"
+      "answers": "Câu trả lời",
+      "startingPrice": "Giá khởi điểm"
     },
     "sent": {
       "title": "Cảm ơn {{name}}!",
@@ -920,7 +921,8 @@
       "groups": "Nhóm",
       "configure": "Thiết lập",
       "about": "Trang giới thiệu",
-      "faq": "Hỏi đáp"
+      "faq": "Hỏi đáp",
+      "orderForms": "Mẫu đặt tranh"
     },
     "commissionSettings": {
       "title": "Cài đặt commission",
@@ -1142,6 +1144,205 @@
       "save": "Lưu",
       "saved": "Đã lưu hỏi đáp",
       "saveFailed": "Không thể lưu hỏi đáp"
+    },
+    "orderForms": {
+      "title": "Mẫu đặt tranh",
+      "loadError": "Không tải được các mẫu đặt tranh.",
+      "retry": "Thử lại",
+      "status": {
+        "saving": "Đang lưu…",
+        "saved": "Đã lưu",
+        "error": "Không lưu được",
+        "blocked_one": "Chưa lưu cho tới khi sửa 1 chỗ",
+        "blocked_other": "Chưa lưu cho tới khi sửa {{count}} chỗ",
+        "changes_one": "{{count}} thay đổi chưa đăng",
+        "changes_other": "{{count}} thay đổi chưa đăng",
+        "unpublished": "Chưa đăng",
+        "published": "Đã đăng"
+      },
+      "undo": "Hoàn tác",
+      "undoWhat": "Hoàn tác {{what}}",
+      "history": {
+        "edit": "thay đổi ở {{label}}",
+        "delete": "việc xoá {{label}}",
+        "add": "việc thêm câu hỏi",
+        "duplicate": "việc nhân bản {{label}}",
+        "move": "việc di chuyển {{label}}",
+        "basePrice": "thay đổi giá khởi điểm",
+        "choice": "thay đổi lựa chọn của {{label}}"
+      },
+      "mode": {
+        "label": "Hiển thị",
+        "edit": "Sửa",
+        "preview": "Xem trước"
+      },
+      "publish": "Đăng",
+      "forms": "Mẫu",
+      "newType": "Loại mới",
+      "defaultForm": "Mẫu chung",
+      "noForm": {
+        "title": "{{type}} đang dùng mẫu chung",
+        "body": "Khách đặt {{type}} trả lời cùng câu hỏi như mọi người. Hãy tạo mẫu riêng nếu {{type}} cần câu hỏi hoặc giá khác.",
+        "make": "Tạo mẫu cho {{type}}",
+        "editDefault": "Sửa mẫu chung",
+        "failed": "Không tạo được mẫu. Hãy thử lại."
+      },
+      "alwaysAsked": "Tên, email và cách liên lạc luôn được hỏi",
+      "addQuestion": "Thêm câu hỏi",
+      "addQuestionHere": "Thêm câu hỏi ở đây",
+      "newQuestion": "Câu hỏi mới",
+      "untitled": "Câu hỏi chưa có tên",
+      "styles": {
+        "label": "Kiểu câu hỏi",
+        "pictures": "Hình ảnh",
+        "list": "Danh sách",
+        "text": "Chữ",
+        "number": "Số",
+        "date": "Ngày"
+      },
+      "question": {
+        "label": "Câu hỏi",
+        "hint": "Thêm gợi ý cho khách",
+        "hintLabel": "Gợi ý cho {{label}}",
+        "more": "Thêm tuỳ chọn cho {{label}}",
+        "duplicate": "Nhân bản",
+        "delete": "Xoá",
+        "required": "Bắt buộc",
+        "optional": "Không bắt buộc",
+        "done": "Xong",
+        "open": "Sửa {{label}}",
+        "close": "Đóng {{label}}",
+        "drag": "Di chuyển {{label}}",
+        "nameMissing": "Đặt tên câu hỏi để khách biết cần trả lời gì"
+      },
+      "choices": {
+        "add": "Thêm lựa chọn",
+        "name": "Tên lựa chọn",
+        "nameFor": "Tên lựa chọn {{number}}",
+        "remove": "Xoá {{label}}",
+        "nameMissing": "Đặt tên lựa chọn để khách biết mình đang chọn gì",
+        "addPicture": "Thêm ảnh",
+        "changePicture": "Đổi ảnh cho {{label}}",
+        "uploading": "Đang tải lên…",
+        "uploadFailed": "Không tải ảnh lên được. Hãy thử lại.",
+        "many": "Khách được chọn nhiều cái",
+        "none": "Thêm ít nhất một lựa chọn",
+        "tick": "Điều khách đánh dấu"
+      },
+      "price": {
+        "modes": {
+          "FIXED": "Cộng thêm",
+          "STARTING_FROM": "Cộng ít nhất",
+          "RANGE": "Cộng trong khoảng",
+          "PERCENTAGE": "Cộng phần trăm"
+        },
+        "amountFor": "Giá cho {{label}}",
+        "modeFor": "Cách tính giá {{label}}",
+        "topFor": "Giá cao nhất cho {{label}}",
+        "and": "đến",
+        "missing": "Nhập giá, từ 0 trở lên",
+        "topMissing": "Nhập giá cao nhất lớn hơn giá đầu",
+        "percentTooHigh": "Tối đa 500%"
+      },
+      "text": {
+        "long": "Câu trả lời dài",
+        "maxLength": "Số ký tự tối đa",
+        "noLimit": "Không giới hạn"
+      },
+      "number": {
+        "unit": "Giá mỗi cái",
+        "min": "Nhỏ nhất",
+        "max": "Lớn nhất",
+        "rangeProblem": "Số nhỏ nhất phải bé hơn số lớn nhất"
+      },
+      "date": {
+        "rushAmount": "Phí làm gấp",
+        "rushDays": "Khi sớm hơn số ngày này"
+      },
+      "references": {
+        "maxFiles": "Số ảnh tối đa"
+      },
+      "gallery": {
+        "privateFee": "Phí để không đăng tranh lên thư viện"
+      },
+      "summary": {
+        "each": "+{{price}} mỗi cái",
+        "rush_one": "+{{price}} nếu dưới {{count}} ngày",
+        "rush_other": "+{{price}} nếu dưới {{count}} ngày",
+        "private": "+{{price}} để giữ riêng",
+        "percent": "+{{percent}}%",
+        "single": "+{{price}}",
+        "from": "từ +{{price}}",
+        "range": "+{{low}} đến {{high}}"
+      },
+      "panel": {
+        "clientsPay": "Khách trả",
+        "range": "{{low}} đến {{high}}",
+        "from": "từ {{low}}",
+        "startingPrice": "Giá khởi điểm",
+        "addsUp": "{{range}} được cộng thế nào",
+        "showAddsUp": "Xem {{range}} được cộng thế nào",
+        "lowest": "Thấp nhất",
+        "highest": "Cao nhất",
+        "noTop": "Không có giá trần",
+        "missing_one": "Thiếu {{count}} giá",
+        "missing_other": "Thiếu {{count}} giá",
+        "percent": "tối đa +{{percent}}%"
+      },
+      "publishDialog": {
+        "title_one": "Đăng {{count}} thay đổi cho {{form}}?",
+        "title_other": "Đăng {{count}} thay đổi cho {{form}}?",
+        "titleFirst": "Đăng {{form}}?",
+        "body": "Yêu cầu mới dùng câu hỏi và giá mới ngay. Đơn đã gửi giữ nguyên như lúc gửi.",
+        "confirm": "Đăng thay đổi",
+        "cancel": "Huỷ",
+        "fix_one": "Sửa 1 chỗ trước khi đăng",
+        "fix_other": "Sửa {{count}} chỗ trước khi đăng",
+        "goTo": "Tới {{label}}",
+        "close": "Đóng",
+        "failed": "Không đăng được. Thay đổi vẫn được lưu nháp.",
+        "done_one": "Đã đăng {{count}} thay đổi",
+        "done_other": "Đã đăng {{count}} thay đổi",
+        "doneFirst": "Đã đăng mẫu"
+      },
+      "problems": {
+        "label": "Chưa có tên",
+        "choiceLabel": "{{choice}} chưa có tên",
+        "unnamedChoice": "Có lựa chọn chưa có tên",
+        "amount": "{{choice}} chưa có giá",
+        "maxAmount": "{{choice}} cần giá cao nhất",
+        "choices": "Chưa có lựa chọn nào",
+        "range": "Số nhỏ nhất lớn hơn số lớn nhất"
+      },
+      "changes": {
+        "basePrice": "Giá khởi điểm: {{from}} → {{to}}",
+        "added": "Câu hỏi mới",
+        "removed": "Đã xoá",
+        "renamed": "Đổi tên từ {{from}}",
+        "required": "Giờ là bắt buộc",
+        "optional": "Giờ không bắt buộc",
+        "choiceAdded": "Lựa chọn mới: {{choice}}",
+        "choiceRemoved": "Đã xoá lựa chọn: {{choice}}",
+        "choicePrice": "{{choice}}: {{from}} → {{to}}",
+        "edited": "Đã đổi cài đặt",
+        "reordered": "Đã đổi thứ tự câu hỏi",
+        "startingPrice": "Giá khởi điểm",
+        "order": "Thứ tự câu hỏi",
+        "firstVersion": "Bản đầu tiên"
+      },
+      "toasts": {
+        "deleted": "Đã xoá {{label}}",
+        "duplicated": "Đã nhân bản {{label}} thành “{{copy}}”",
+        "copy": "{{label}} (bản sao)"
+      },
+      "preview": {
+        "title": "Khách sẽ thấy",
+        "estimate": "Ước tính",
+        "keepPrivate": "Không đăng lên thư viện",
+        "contact": "Tên, email và cách liên lạc",
+        "images": "Khách thêm tối đa {{count}} ảnh ở đây",
+        "terms": "Khách đồng ý điều khoản ở đây"
+      }
     }
   },
   "imageViewer": {

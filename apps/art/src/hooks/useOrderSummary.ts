@@ -22,6 +22,14 @@ export function useOrderSummary(form: Form, labels: Labels) {
   const typeName = type ? labels.typeName(type) : null;
 
   const lines: OrderSummaryLine[] = [];
+  const basePrice = layout.form?.basePrice ?? 0;
+  if (basePrice > 0) {
+    lines.push({
+      key: 'base',
+      label: t('commission.order.startingPrice'),
+      price: labels.money(basePrice),
+    });
+  }
   for (const field of layout.form?.fields ?? []) {
     const isAuto = layout.autoAnswered.includes(field);
     if (!isAuto && !layout.priced.includes(field)) continue;

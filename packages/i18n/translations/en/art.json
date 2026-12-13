@@ -892,7 +892,8 @@
       "more": "More: {{label}}",
       "times": "{{label}} × {{count}}",
       "formLoadError": "The questions for this type didn't load.",
-      "answers": "Answers"
+      "answers": "Answers",
+      "startingPrice": "Starting price"
     },
     "sent": {
       "title": "Thank you, {{name}}!",
@@ -937,7 +938,8 @@
       "groups": "Groups",
       "configure": "Configure",
       "about": "About page",
-      "faq": "Q&A"
+      "faq": "Q&A",
+      "orderForms": "Order forms"
     },
     "commissionSettings": {
       "title": "Commission settings",
@@ -1162,6 +1164,205 @@
       "save": "Save",
       "saved": "Q&A saved",
       "saveFailed": "Couldn't save the Q&A"
+    },
+    "orderForms": {
+      "title": "Order forms",
+      "loadError": "Couldn't load your order forms.",
+      "retry": "Try again",
+      "status": {
+        "saving": "Saving…",
+        "saved": "Saved",
+        "error": "Couldn't save",
+        "blocked_one": "Not saved until 1 thing is fixed",
+        "blocked_other": "Not saved until {{count}} things are fixed",
+        "changes_one": "{{count}} change not published",
+        "changes_other": "{{count}} changes not published",
+        "unpublished": "Not published yet",
+        "published": "Published"
+      },
+      "undo": "Undo",
+      "undoWhat": "Undo {{what}}",
+      "history": {
+        "edit": "changes to {{label}}",
+        "delete": "deleting {{label}}",
+        "add": "adding a question",
+        "duplicate": "duplicating {{label}}",
+        "move": "moving {{label}}",
+        "basePrice": "the starting price change",
+        "choice": "changes to the {{label}} choices"
+      },
+      "mode": {
+        "label": "Show",
+        "edit": "Edit",
+        "preview": "Preview"
+      },
+      "publish": "Publish",
+      "forms": "Forms",
+      "newType": "New type",
+      "defaultForm": "Default form",
+      "noForm": {
+        "title": "{{type}} uses your default form",
+        "body": "Clients ordering {{type}} answer the same questions as everyone else. Make its own form if {{type}} needs other questions or prices.",
+        "make": "Make a {{type}} form",
+        "editDefault": "Edit the default form",
+        "failed": "Couldn't make the form. Try again."
+      },
+      "alwaysAsked": "Name, email and contact are always asked",
+      "addQuestion": "Add question",
+      "addQuestionHere": "Add a question here",
+      "newQuestion": "New question",
+      "untitled": "Untitled question",
+      "styles": {
+        "label": "Question type",
+        "pictures": "Pictures",
+        "list": "List",
+        "text": "Text",
+        "number": "Number",
+        "date": "Date"
+      },
+      "question": {
+        "label": "Question",
+        "hint": "Add a hint for clients",
+        "hintLabel": "Hint for {{label}}",
+        "more": "More for {{label}}",
+        "duplicate": "Duplicate",
+        "delete": "Delete",
+        "required": "Required",
+        "optional": "Optional",
+        "done": "Done",
+        "open": "Edit {{label}}",
+        "close": "Close {{label}}",
+        "drag": "Move {{label}}",
+        "nameMissing": "Name this question so clients know what to answer"
+      },
+      "choices": {
+        "add": "Add choice",
+        "name": "Choice name",
+        "nameFor": "Name of choice {{number}}",
+        "remove": "Remove {{label}}",
+        "nameMissing": "Name this choice so clients know what they are picking",
+        "addPicture": "Add a picture",
+        "changePicture": "Change picture for {{label}}",
+        "uploading": "Uploading…",
+        "uploadFailed": "Couldn't upload that picture. Try again.",
+        "many": "Clients can pick more than one",
+        "none": "Add at least one choice",
+        "tick": "What clients tick"
+      },
+      "price": {
+        "modes": {
+          "FIXED": "Adds",
+          "STARTING_FROM": "Adds at least",
+          "RANGE": "Adds between",
+          "PERCENTAGE": "Adds a percent"
+        },
+        "amountFor": "Price for {{label}}",
+        "modeFor": "How {{label}} is priced",
+        "topFor": "Top price for {{label}}",
+        "and": "and",
+        "missing": "Add a price, 0 or more",
+        "topMissing": "Add a top price above the first one",
+        "percentTooHigh": "Use 500% or less"
+      },
+      "text": {
+        "long": "Long answer",
+        "maxLength": "Longest answer, in characters",
+        "noLimit": "No limit"
+      },
+      "number": {
+        "unit": "Price for each",
+        "min": "Smallest",
+        "max": "Largest",
+        "rangeProblem": "Make the smallest number lower than the largest"
+      },
+      "date": {
+        "rushAmount": "Rush price",
+        "rushDays": "When sooner than this many days"
+      },
+      "references": {
+        "maxFiles": "Most images"
+      },
+      "gallery": {
+        "privateFee": "Price to keep the piece out of the gallery"
+      },
+      "summary": {
+        "each": "+{{price}} each",
+        "rush_one": "+{{price}} under {{count}} day",
+        "rush_other": "+{{price}} under {{count}} days",
+        "private": "+{{price}} to keep private",
+        "percent": "+{{percent}}%",
+        "single": "+{{price}}",
+        "from": "from +{{price}}",
+        "range": "+{{low}} to {{high}}"
+      },
+      "panel": {
+        "clientsPay": "Clients pay",
+        "range": "{{low}} to {{high}}",
+        "from": "from {{low}}",
+        "startingPrice": "Starting price",
+        "addsUp": "How {{range}} adds up",
+        "showAddsUp": "Show how {{range}} adds up",
+        "lowest": "Lowest",
+        "highest": "Highest",
+        "noTop": "No top price",
+        "missing_one": "1 price missing",
+        "missing_other": "{{count}} prices missing",
+        "percent": "+{{percent}}% at most"
+      },
+      "publishDialog": {
+        "title_one": "Publish {{count}} change to {{form}}?",
+        "title_other": "Publish {{count}} changes to {{form}}?",
+        "titleFirst": "Publish {{form}}?",
+        "body": "New requests use the new questions and prices right away. Orders already sent keep what they were sent with.",
+        "confirm": "Publish changes",
+        "cancel": "Cancel",
+        "fix_one": "Fix 1 thing before publishing",
+        "fix_other": "Fix {{count}} things before publishing",
+        "goTo": "Go to {{label}}",
+        "close": "Close",
+        "failed": "Couldn't publish. Your changes are still saved as a draft.",
+        "done_one": "{{count}} change published",
+        "done_other": "{{count}} changes published",
+        "doneFirst": "Form published"
+      },
+      "problems": {
+        "label": "No name",
+        "choiceLabel": "{{choice}} has no name",
+        "unnamedChoice": "A choice has no name",
+        "amount": "{{choice}} has no price",
+        "maxAmount": "{{choice}} needs a top price",
+        "choices": "No choices yet",
+        "range": "Smallest number is above the largest"
+      },
+      "changes": {
+        "basePrice": "Starting price: {{from}} → {{to}}",
+        "added": "New question",
+        "removed": "Removed",
+        "renamed": "Renamed from {{from}}",
+        "required": "Now required",
+        "optional": "Now optional",
+        "choiceAdded": "New choice: {{choice}}",
+        "choiceRemoved": "Removed choice: {{choice}}",
+        "choicePrice": "{{choice}}: {{from}} → {{to}}",
+        "edited": "Settings changed",
+        "reordered": "Questions moved",
+        "startingPrice": "Starting price",
+        "order": "Order of questions",
+        "firstVersion": "First version"
+      },
+      "toasts": {
+        "deleted": "{{label}} deleted",
+        "duplicated": "{{label}} duplicated as “{{copy}}”",
+        "copy": "{{label}} (copy)"
+      },
+      "preview": {
+        "title": "What clients see",
+        "estimate": "Estimate",
+        "keepPrivate": "Keep it out of the gallery",
+        "contact": "Name, email and contact",
+        "images": "Clients add up to {{count}} images here",
+        "terms": "Clients agree to your terms here"
+      }
     }
   },
   "imageViewer": {

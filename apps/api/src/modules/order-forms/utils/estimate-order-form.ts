@@ -10,8 +10,8 @@ export interface FormEstimate {
 }
 
 /**
- * Price range of a filled form, from the answer snapshot:
- * fixed amounts, then per-unit and rush amounts, the private fee, and
+ * Price range of a filled form, from the answer snapshot: the starting
+ * price, fixed amounts, then per-unit and rush amounts, the private fee, and
  * percents last on the subtotal. A "from" price leaves the top open.
  */
 export function estimateOrderForm(
@@ -19,10 +19,10 @@ export function estimateOrderForm(
   answers: OrderAnswerDto[],
   allowGalleryPost: boolean,
 ): FormEstimate | null {
-  let low = 0;
-  let high: number | null = 0;
+  let low = form.basePrice;
+  let high: number | null = form.basePrice;
   let percent = 0;
-  let priced = false;
+  let priced = form.basePrice > 0;
   const add = (min: number, max: number | null) => {
     low += min;
     high = high == null || max == null ? null : high + max;

@@ -627,6 +627,8 @@ model OrderForm {
 
   status      OrderFormStatus
   version     Int             @default(0)
+  /// Price every order starts from, in the currency's smallest unit
+  basePrice   Int             @default(0)
   publishedAt DateTime?
   createdAt   DateTime        @default(now())
   updatedAt   DateTime        @updatedAt

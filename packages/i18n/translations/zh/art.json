@@ -757,7 +757,8 @@
       "more": "增加：{{label}}",
       "times": "{{label}} × {{count}}",
       "formLoadError": "无法加载此类型的问题。",
-      "answers": "回答"
+      "answers": "回答",
+      "startingPrice": "起步价"
     },
     "sent": {
       "title": "谢谢你，{{name}}！",
@@ -813,7 +814,8 @@
       "configure": "设置",
       "dashboard": "主页",
       "about": "关于页面",
-      "faq": "问答"
+      "faq": "问答",
+      "orderForms": "订单表单"
     },
     "commissions": {
       "title": "委托",
@@ -925,6 +927,205 @@
       "save": "保存",
       "saved": "问答已保存",
       "saveFailed": "无法保存问答"
+    },
+    "orderForms": {
+      "title": "订单表单",
+      "loadError": "无法加载你的订单表单。",
+      "retry": "重试",
+      "status": {
+        "saving": "正在保存…",
+        "saved": "已保存",
+        "error": "无法保存",
+        "blocked_one": "修好 1 处后才会保存",
+        "blocked_other": "修好 {{count}} 处后才会保存",
+        "changes_one": "{{count}} 处改动未发布",
+        "changes_other": "{{count}} 处改动未发布",
+        "unpublished": "尚未发布",
+        "published": "已发布"
+      },
+      "undo": "撤销",
+      "undoWhat": "撤销{{what}}",
+      "history": {
+        "edit": "对 {{label}} 的改动",
+        "delete": "删除 {{label}}",
+        "add": "添加问题",
+        "duplicate": "复制 {{label}}",
+        "move": "移动 {{label}}",
+        "basePrice": "起步价的改动",
+        "choice": "对 {{label}} 选项的改动"
+      },
+      "mode": {
+        "label": "显示",
+        "edit": "编辑",
+        "preview": "预览"
+      },
+      "publish": "发布",
+      "forms": "表单",
+      "newType": "新类型",
+      "defaultForm": "默认表单",
+      "noForm": {
+        "title": "{{type}} 使用你的默认表单",
+        "body": "下单 {{type}} 的客户和其他人回答相同的问题。如果 {{type}} 需要不同的问题或价格，就为它做一个表单。",
+        "make": "做一个 {{type}} 表单",
+        "editDefault": "编辑默认表单",
+        "failed": "无法创建表单，请重试。"
+      },
+      "alwaysAsked": "姓名、邮箱和联系方式总会询问",
+      "addQuestion": "添加问题",
+      "addQuestionHere": "在这里添加问题",
+      "newQuestion": "新问题",
+      "untitled": "未命名的问题",
+      "styles": {
+        "label": "问题类型",
+        "pictures": "图片",
+        "list": "列表",
+        "text": "文字",
+        "number": "数字",
+        "date": "日期"
+      },
+      "question": {
+        "label": "问题",
+        "hint": "给客户加个提示",
+        "hintLabel": "{{label}} 的提示",
+        "more": "{{label}} 的更多操作",
+        "duplicate": "复制",
+        "delete": "删除",
+        "required": "必填",
+        "optional": "选填",
+        "done": "完成",
+        "open": "编辑 {{label}}",
+        "close": "收起 {{label}}",
+        "drag": "移动 {{label}}",
+        "nameMissing": "给问题起个名字，让客户知道要回答什么"
+      },
+      "choices": {
+        "add": "添加选项",
+        "name": "选项名称",
+        "nameFor": "选项 {{number}} 的名称",
+        "remove": "删除 {{label}}",
+        "nameMissing": "给选项起个名字，让客户知道自己选的是什么",
+        "addPicture": "添加图片",
+        "changePicture": "更换 {{label}} 的图片",
+        "uploading": "正在上传…",
+        "uploadFailed": "无法上传这张图片，请重试。",
+        "many": "客户可以多选",
+        "none": "至少添加一个选项",
+        "tick": "客户勾选的内容"
+      },
+      "price": {
+        "modes": {
+          "FIXED": "加价",
+          "STARTING_FROM": "至少加价",
+          "RANGE": "区间加价",
+          "PERCENTAGE": "按百分比加价"
+        },
+        "amountFor": "{{label}} 的价格",
+        "modeFor": "{{label}} 的计价方式",
+        "topFor": "{{label}} 的最高价",
+        "and": "到",
+        "missing": "填一个价格，0 或以上",
+        "topMissing": "填一个高于第一个价格的最高价",
+        "percentTooHigh": "不超过 500%"
+      },
+      "text": {
+        "long": "长回答",
+        "maxLength": "最多字数",
+        "noLimit": "不限"
+      },
+      "number": {
+        "unit": "每个的价格",
+        "min": "最小",
+        "max": "最大",
+        "rangeProblem": "最小值要小于最大值"
+      },
+      "date": {
+        "rushAmount": "加急费",
+        "rushDays": "早于这么多天时"
+      },
+      "references": {
+        "maxFiles": "最多图片数"
+      },
+      "gallery": {
+        "privateFee": "不放进作品集的费用"
+      },
+      "summary": {
+        "each": "每个 +{{price}}",
+        "rush_one": "{{count}} 天内 +{{price}}",
+        "rush_other": "{{count}} 天内 +{{price}}",
+        "private": "不公开 +{{price}}",
+        "percent": "+{{percent}}%",
+        "single": "+{{price}}",
+        "from": "+{{price}} 起",
+        "range": "+{{low}} 到 {{high}}"
+      },
+      "panel": {
+        "clientsPay": "客户支付",
+        "range": "{{low}} 到 {{high}}",
+        "from": "{{low}} 起",
+        "startingPrice": "起步价",
+        "addsUp": "{{range}} 怎么算",
+        "showAddsUp": "查看 {{range}} 怎么算",
+        "lowest": "最低",
+        "highest": "最高",
+        "noTop": "没有上限",
+        "missing_one": "缺 {{count}} 个价格",
+        "missing_other": "缺 {{count}} 个价格",
+        "percent": "最多 +{{percent}}%"
+      },
+      "publishDialog": {
+        "title_one": "发布 {{form}} 的 {{count}} 处改动？",
+        "title_other": "发布 {{form}} 的 {{count}} 处改动？",
+        "titleFirst": "发布 {{form}}？",
+        "body": "新的委托会马上使用新的问题和价格。已发送的订单保持发送时的样子。",
+        "confirm": "发布改动",
+        "cancel": "取消",
+        "fix_one": "发布前先修好 1 处",
+        "fix_other": "发布前先修好 {{count}} 处",
+        "goTo": "去 {{label}}",
+        "close": "关闭",
+        "failed": "无法发布。你的改动仍保存为草稿。",
+        "done_one": "已发布 {{count}} 处改动",
+        "done_other": "已发布 {{count}} 处改动",
+        "doneFirst": "表单已发布"
+      },
+      "problems": {
+        "label": "没有名字",
+        "choiceLabel": "{{choice}} 没有名字",
+        "unnamedChoice": "有一个选项没有名字",
+        "amount": "{{choice}} 没有价格",
+        "maxAmount": "{{choice}} 需要最高价",
+        "choices": "还没有选项",
+        "range": "最小值大于最大值"
+      },
+      "changes": {
+        "basePrice": "起步价：{{from}} → {{to}}",
+        "added": "新问题",
+        "removed": "已删除",
+        "renamed": "由 {{from}} 改名",
+        "required": "改为必填",
+        "optional": "改为选填",
+        "choiceAdded": "新选项：{{choice}}",
+        "choiceRemoved": "删除的选项：{{choice}}",
+        "choicePrice": "{{choice}}：{{from}} → {{to}}",
+        "edited": "设置有改动",
+        "reordered": "问题顺序有变",
+        "startingPrice": "起步价",
+        "order": "问题顺序",
+        "firstVersion": "第一版"
+      },
+      "toasts": {
+        "deleted": "已删除 {{label}}",
+        "duplicated": "已把 {{label}} 复制为“{{copy}}”",
+        "copy": "{{label}}（副本）"
+      },
+      "preview": {
+        "title": "客户看到的样子",
+        "estimate": "估价",
+        "keepPrivate": "不放进作品集",
+        "contact": "姓名、邮箱和联系方式",
+        "images": "客户在这里最多添加 {{count}} 张图片",
+        "terms": "客户在这里同意你的条款"
+      }
     }
   },
   "imageViewer": {
