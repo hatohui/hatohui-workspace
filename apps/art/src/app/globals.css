@@ -10,29 +10,33 @@ html body[data-scroll-locked] {
 }
 
 :root {
+  /* Warm cream: page, card and raised surfaces are three clear steps */
   --canvas: #e8ddc9;
   --foreground: #1f1a16;
+  --card: #faf5ec;
   --card-foreground: #1f1a16;
+  --card-hover: #f4ede1;
+  --popover: #fffbf5;
   --popover-foreground: #1f1a16;
+  --secondary: #f1e8d9;
   --secondary-foreground: #1f1a16;
   --primary: #b4502f;
   --primary-foreground: #faf5ec;
   --ring: #b4502f;
   --surface: #faf5ec;
-  --sunken: #efe6d6;
+  --sunken: #f1e8d9;
   --field: #fffdf8;
-  --control: #93805f;
-  --edge: #d6c5a8;
+  --control: #8a775a;
+  --edge: #c9b593;
   --text-2: #4a4038;
   --night: #2b221d;
   --night-foreground: #faf5ec;
   --night-muted: #c9b9a3;
-  --secondary: #ebe5da;
-  --muted: #ebe5da;
-  --muted-foreground: #625f59;
-  --border: #ddd5ca;
-  --input: #d6cdc0;
-  --accent: #faf7f1;
+  --muted: #f1e8d9;
+  --muted-foreground: #5c5248;
+  --border: #c9b593;
+  --input: #8a775a;
+  --accent: #f1e8d9;
   --accent-foreground: #9c4426;
   --destructive: #a63d2f;
   --artwork-edge: rgb(20 20 19 / 0.12);
@@ -41,6 +45,9 @@ html body[data-scroll-locked] {
     0 1px 2px rgb(20 20 19 / 0.1), 0 6px 16px -8px rgb(20 20 19 / 0.2);
   --artwork-shadow-hover:
     0 2px 4px rgb(20 20 19 / 0.12), 0 12px 24px -10px rgb(20 20 19 / 0.28);
+  --card-shadow:
+    0 1px 2px rgb(31 26 22 / 0.08), 0 2px 8px -2px rgb(31 26 22 / 0.08);
+  /* Selected: a light warm tint with a coral edge, never a filled block */
   --tint-coral: #f6ded2;
   --tint-coral-foreground: #9c4426;
   --tint-teal: #d7e8e4;
@@ -50,48 +57,50 @@ html body[data-scroll-locked] {
   --meter-off: #9a8664;
 }
 
+/* Warm Atelier: charcoal surfaces, terracotta accent, ivory text */
 .dark {
-  --foreground: #ebe8df;
-  --card-foreground: #ebe8df;
-  --popover-foreground: #ebe8df;
-  --secondary-foreground: #ebe8df;
-  --background: #24221f;
-  --card: #2d2a26;
-  --card-hover: #34312c;
-  --popover: #2a2724;
-  --secondary: #2d2a26;
-  --muted: #2d2a26;
-  --muted-foreground: #aaa69e;
-  --input: #3d3a35;
-  --border: #39362f;
-  --accent: #3d2d24;
-  --accent-foreground: #ebc0ad;
-  --destructive: #c05555;
-  --canvas: #1b1a17;
-  --primary: #cc785c;
-  --primary-foreground: #1b1a17;
-  --ring: #cc785c;
-  --surface: #2d2a26;
-  --sunken: #24221f;
-  --field: #1f1d1a;
-  --control: #6f665a;
-  --edge: #3d3a35;
-  --text-2: #c4bfb6;
-  --night: #141311;
-  --night-foreground: #ebe8df;
-  --night-muted: #aaa69e;
-  --artwork-edge: rgb(250 249 245 / 0.1);
-  --artwork-edge-hover: rgb(250 249 245 / 0.2);
+  --canvas: #191816;
+  --background: #191816;
+  --foreground: #e9e1d6;
+  --card: #24211e;
+  --card-foreground: #e9e1d6;
+  --card-hover: #302a25;
+  --popover: #302a25;
+  --popover-foreground: #e9e1d6;
+  --secondary: #24211e;
+  --secondary-foreground: #e9e1d6;
+  --primary: #d47f61;
+  --primary-foreground: #191816;
+  --ring: #d47f61;
+  --surface: #24211e;
+  --sunken: #211e1b;
+  --field: #1c1a18;
+  --control: #857a6c;
+  --edge: #484038;
+  --text-2: #aaa198;
+  --night: #12110f;
+  --night-foreground: #e9e1d6;
+  --night-muted: #aaa198;
+  --muted: #24211e;
+  --muted-foreground: #8f867c;
+  --border: #484038;
+  --input: #857a6c;
+  --accent: #302a25;
+  --accent-foreground: #e8b49a;
+  --destructive: #e07a6a;
+  --artwork-edge: rgb(233 225 214 / 0.1);
+  --artwork-edge-hover: rgb(233 225 214 / 0.2);
   --artwork-shadow:
     0 2px 6px rgb(0 0 0 / 0.45), 0 12px 32px -12px rgb(0 0 0 / 0.9);
   --artwork-shadow-hover:
     0 4px 10px rgb(0 0 0 / 0.5), 0 20px 44px -12px rgb(0 0 0 / 0.95);
-  --tint-coral: #432e24;
-  --tint-coral-foreground: #eba68c;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  --tint-coral: #382820;
+  --tint-coral-foreground: #e8b49a;
   --tint-teal: #233835;
   --tint-teal-foreground: #8fc9c2;
-  --skeleton: #4a453d;
-  --column: #211f1c;
+  --skeleton: #433c35;
+  --column: #211e1b;
   --meter-off: #7d7364;
 }
 
@@ -136,7 +145,7 @@ html body[data-scroll-locked] {
   --color-night: var(--night);
   --color-night-foreground: var(--night-foreground);
   --color-night-muted: var(--night-muted);
-  --shadow-card: 0 1px 2px rgb(31 26 22 / 0.06);
+  --shadow-card: var(--card-shadow);
   --shadow-raised:
     0 1px 2px rgb(31 26 22 / 0.08), 0 8px 24px -8px rgb(31 26 22 / 0.18);
   --color-tint-coral: var(--tint-coral);
