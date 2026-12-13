@@ -8,6 +8,7 @@ import {
   Param,
   Patch,
   Post,
+  Put,
   Query,
   UseGuards,
 } from '@nestjs/common';
@@ -24,6 +25,8 @@ import {
   UpdateClientPreferencesDto,
 } from '@/modules/commissions/dto/commission-lookup.dto';
 import {
+  CommissionInboxCountsDto,
+  CommissionPriorityOrderDto,
   CommissionQueryDto,
   PaginatedCommissionsDto,
 } from '@/modules/commissions/dto/commission-query.dto';
@@ -205,6 +208,31 @@ export class CommissionsController {
       query.page ?? 1,
       query.pageSize ?? 20,
     );
+  }
+
+  @Get('inbox-counts')
+  @UseGuards(AuthGuard)
+  @ApiOperation({
+    operationId: 'commissionInboxCounts',
+    summary: 'How many requests are pending, accepted and declined',
+  })
+  @ApiOkResponse({ type: CommissionInboxCountsDto })
+  inboxCounts(@CurrentUser() user: User): Promise<CommissionInboxCountsDto> {
+    return this.commissionsService.inboxCounts(user.id);
+  }
+
+  @Put('priority-order')
+  @HttpCode(204)
+  @UseGuards(AuthGuard)
+  @ApiOperation({
+    operationId: 'setCommissionPriorityOrder',
+    summary: 'Save your custom order for requests, first to last',
+  })
+  setPriorityOrder(
+    @Body() dto: CommissionPriorityOrderDto,
+    @CurrentUser() user: User,
+  ): Promise<void> {
+    return this.commissionsService.setPriorityOrder(user.id, dto.ids);
   }
 
   @Post(':id/seen')

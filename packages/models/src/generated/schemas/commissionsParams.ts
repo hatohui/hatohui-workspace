@@ -17,7 +17,7 @@ export type CommissionsParams = {
 query?: string;
 status?: CommissionsStatus;
 /**
- * Workspace grouping: new requests, accepted work in progress, or finished/declined
+ * Workspace grouping: new requests, accepted before work starts, declined, work in progress, or finished
  */
 view?: CommissionsView;
 sort?: CommissionsSort;

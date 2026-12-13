@@ -30,7 +30,11 @@ import type {
   CommissionView,
   SortDirection,
 } from '@/modules/commissions/commissions.constants';
-import { PaginatedCommissionsDto } from '@/modules/commissions/dto/commission-query.dto';
+import {
+  CommissionInboxCountsDto,
+  PaginatedCommissionsDto,
+} from '@/modules/commissions/dto/commission-query.dto';
+import { CommissionDeclineService } from '@/modules/commission-decline/services/commission-decline.service';
 import {
   AddReferenceAssetsDto,
   CommissionDto,
@@ -109,6 +113,8 @@ const DEFAULT_CURRENCY = 'USD';
 type CommissionWithRelations = Commission & {
   detail: (CommissionDetail & { commissionType: CommissionType | null }) | null;
   client: Client;
+  /** The newest status change, when loaded */
+  history?: { createdAt: Date }[];
   /** Only loaded for the queue, where they decide the column */
   stages?: QueueStageRow[];
 };
@@ -118,6 +124,11 @@ type QueueStageRow = { id: string; doneAt: Date | null; skipped: boolean };
 const commissionInclude = {
   detail: { include: { commissionType: true } },
   client: true,
+  history: {
+    orderBy: { createdAt: 'desc' },
+    take: 1,
+    select: { createdAt: true },
+  },
 } satisfies Prisma.CommissionInclude;
 
 @Injectable()
@@ -134,6 +145,7 @@ export class CommissionsService {
     private readonly purge: CommissionPurgeService,
     private readonly orderForms: OrderFormsService,
     private readonly orderPlan: OrderPlanService,
+    private readonly decline: CommissionDeclineService,
   ) {}
 
   async submit(
@@ -329,6 +341,41 @@ export class CommissionsService {
       pageSize,
       hasMore: page * pageSize < total,
     };
+  }
+
+  async inboxCounts(artistId: string): Promise<CommissionInboxCountsDto> {
+    const rows = await this.db.commission.groupBy({
+      by: ['status'],
+      where: { artistId, purgedAt: null },
+      _count: { _all: true },
+    });
+    const count = (view: 'requests' | 'accepted' | 'declined') =>
+      rows
+        .filter((row) => COMMISSION_VIEW_STATUSES[view].includes(row.status))
+        .reduce((sum, row) => sum + row._count._all, 0);
+    return {
+      pending: count('requests'),
+      accepted: count('accepted'),
+      declined: count('declined'),
+    };
+  }
+
+  /// Saves the artist's drag order. Ids that aren't theirs are ignored.
+  async setPriorityOrder(artistId: string, ids: string[]): Promise<void> {
+    const owned = await this.db.commission.findMany({
+      where: { artistId, id: { in: ids } },
+      select: { id: true },
+    });
+    const mine = new Set(owned.map((row) => row.id));
+    const ordered = [...new Set(ids)].filter((id) => mine.has(id));
+    await this.db.$transaction(
+      ordered.map((id, index) =>
+        this.db.commission.update({
+          where: { id },
+          data: { priority: index + 1 },
+        }),
+      ),
+    );
   }
 
   async recent(artistId: string, take: number): Promise<CommissionDto[]> {
@@ -700,6 +747,13 @@ export class CommissionsService {
       await this.purge.schedule(artistId, id);
     } else if (existing.status === 'COMPLETED') {
       await this.purge.cancel(id);
+    }
+
+    if (dto.status === 'DECLINED' && existing.status !== 'DECLINED') {
+      await this.decline.queueEmail(artistId, id);
+    } else if (existing.status === 'DECLINED' && dto.status !== 'DECLINED') {
+      // Undo or Restore: the email waiting in the queue never goes out.
+      await this.decline.cancelEmail(id);
     }
 
     if (commission.commissionOpeningId) {
@@ -1233,6 +1287,10 @@ function toCommissionDto(commission: CommissionWithRelations): CommissionDto {
     estimateLow: detail.estimateLow,
     estimateHigh: detail.estimateHigh,
     quoteSentAt: detail.quoteSentAt?.toISOString() ?? null,
+    declineEmailSentAt: detail.declineEmailSentAt?.toISOString() ?? null,
+    statusChangedAt: (
+      commission.history?.[0]?.createdAt ?? commission.createdAt
+    ).toISOString(),
     clientName: commission.client.name,
     clientEmail: commission.client.email,
     preferredContactMethod: commission.client.preferredContactMethod,

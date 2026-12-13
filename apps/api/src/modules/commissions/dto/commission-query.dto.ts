@@ -1,6 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
+  IsArray,
   IsEnum,
   IsIn,
   IsInt,
@@ -13,6 +15,7 @@ import { CommissionDto } from './commission.dto';
 import {
   COMMISSION_SORT_OPTIONS,
   COMMISSION_VIEWS,
+  PRIORITY_ORDER_LIMIT,
   SORT_DIRECTIONS,
   type CommissionSortOption,
   type CommissionView,
@@ -37,7 +40,7 @@ export class CommissionQueryDto {
     enum: COMMISSION_VIEWS,
     required: false,
     description:
-      'Workspace grouping: new requests, accepted work in progress, or finished/declined',
+      'Workspace grouping: new requests, accepted before work starts, declined, work in progress, or finished',
   })
   @IsOptional()
   @IsIn(COMMISSION_VIEWS)
@@ -87,4 +90,26 @@ export class PaginatedCommissionsDto {
 
   @ApiProperty({ description: 'Whether another page can be requested' })
   hasMore: boolean;
+}
+
+export class CommissionInboxCountsDto {
+  @ApiProperty({ description: 'New requests waiting for a yes or no' })
+  pending: number;
+
+  @ApiProperty({ description: 'Accepted, before work starts' })
+  accepted: number;
+
+  @ApiProperty()
+  declined: number;
+}
+
+export class CommissionPriorityOrderDto {
+  @ApiProperty({
+    type: [String],
+    description: 'Commission ids, first to last',
+  })
+  @IsArray()
+  @ArrayMaxSize(PRIORITY_ORDER_LIMIT)
+  @IsString({ each: true })
+  ids: string[];
 }

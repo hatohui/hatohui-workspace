@@ -92,7 +92,13 @@ export const CONFIRMATION_EMAIL_TEMPLATE_CONFIG_TYPE =
 export const QUOTE_EMAIL_TEMPLATE_CONFIG_TYPE =
   'art.commissionquote.templateid';
 
-export const COMMISSION_VIEWS = ['requests', 'active', 'past'] as const;
+export const COMMISSION_VIEWS = [
+  'requests',
+  'accepted',
+  'declined',
+  'active',
+  'past',
+] as const;
 export type CommissionView = (typeof COMMISSION_VIEWS)[number];
 
 export const COMMISSION_VIEW_STATUSES: Record<
@@ -100,6 +106,12 @@ export const COMMISSION_VIEW_STATUSES: Record<
   CommissionStatus[]
 > = {
   requests: [CommissionStatus.PENDING],
+  accepted: [
+    CommissionStatus.ACCEPTED,
+    CommissionStatus.NOT_YET_STARTED,
+    CommissionStatus.QUEUED,
+  ],
+  declined: [CommissionStatus.DECLINED],
   active: [CommissionStatus.ACCEPTED, ...QUEUE_STATUSES],
   past: [
     CommissionStatus.DECLINED,
@@ -116,3 +128,6 @@ export const REFERENCE_URL_OPTIONS = {
 
 export const COMMISSION_MIN_DEADLINE_DAYS = 3;
 export const DEADLINE_TIMEZONE_SLACK_DAYS = 1;
+
+/// Most requests the inbox reorders in one go
+export const PRIORITY_ORDER_LIMIT = 200;

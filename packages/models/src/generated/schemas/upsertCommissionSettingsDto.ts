@@ -11,6 +11,7 @@ import type { UpsertPaymentMethodEntryDto } from './upsertPaymentMethodEntryDto'
 export interface UpsertCommissionSettingsDto {
   currency: UpsertCommissionSettingsDtoCurrency;
   autoAccept: boolean;
+  declineEmail?: boolean;
   /** @nullable */
   notificationEmail?: string | null;
   paymentMethods: UpsertPaymentMethodEntryDto[];

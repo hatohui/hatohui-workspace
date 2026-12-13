@@ -12,6 +12,8 @@ export interface CommissionSettingsDto {
   currency: CommissionSettingsDtoCurrency;
   /** Skip manual triage — accept submissions automatically */
   autoAccept: boolean;
+  /** Email clients when their request is declined */
+  declineEmail: boolean;
   /**
      * Where commission notifications go; falls back to the account email when unset
      * @nullable

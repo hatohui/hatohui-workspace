@@ -1086,10 +1086,11 @@
         "add": "添加样例图片",
         "uploadFailed": "图片上传失败。"
       },
-      "priceMustBePositive": "请输入大于 0 的价格。"
+      "priceMustBePositive": "请输入大于 0 的价格。",
+      "declineEmail": "拒绝请求时给客户发邮件"
     },
     "nav": {
-      "commissions": "委托",
+      "commissions": "订单",
       "gallery": "作品集",
       "projects": "项目",
       "groups": "群组",
@@ -1097,10 +1098,11 @@
       "dashboard": "主页",
       "about": "关于页面",
       "faq": "问答",
-      "orderForms": "订单表单"
+      "orderForms": "订单表单",
+      "requests": "请求"
     },
     "commissions": {
-      "title": "委托",
+      "title": "订单",
       "tabs": {
         "requests": "请求",
         "queue": "进行中",
@@ -1500,6 +1502,97 @@
           "none": "这些阶段暂无新建议。"
         }
       }
+    },
+    "inbox": {
+      "title": "请求",
+      "tabs": {
+        "pending": "待处理",
+        "accepted": "已接受",
+        "declined": "已拒绝"
+      },
+      "search": {
+        "placeholder": "按客户或邮箱搜索",
+        "none": "没有与“{{query}}”匹配的请求",
+        "clear": "清除搜索"
+      },
+      "sort": {
+        "label": "排序",
+        "firstCome": "先到先得",
+        "deadline": "截止日期最近",
+        "custom": "我的排序"
+      },
+      "view": {
+        "label": "显示方式",
+        "cards": "卡片",
+        "table": "表格"
+      },
+      "opening": {
+        "options": "开放设置"
+      },
+      "card": {
+        "email": "邮箱",
+        "rush": "加急",
+        "noRush": "不急",
+        "by": "{{date}}前",
+        "accept": "接受",
+        "decline": "拒绝",
+        "acceptName": "接受 {{name}}",
+        "declineName": "拒绝 {{name}}",
+        "restore": "恢复",
+        "restoreName": "恢复 {{name}}",
+        "reference": "{{host}} 上的参考"
+      },
+      "columns": {
+        "client": "客户",
+        "reference": "参考",
+        "idea": "想法",
+        "deadline": "截止日期",
+        "price": "价格",
+        "actions": "操作"
+      },
+      "accepted": {
+        "needsQuote": "需要报价",
+        "waiting": "等待 {{name}}",
+        "acceptedAgo": "{{ago}}接受",
+        "quoteSentOn": "{{date}}已发送报价"
+      },
+      "declined": {
+        "declinedAgo": "{{ago}}拒绝",
+        "emailSent": "{{ago}}拒绝 · 已发邮件"
+      },
+      "undo": {
+        "accepted": "已接受 {{name}}。",
+        "declined": "已拒绝 {{name}}。",
+        "declinedEmail": "如不撤销，对方将在一分钟后收到邮件。",
+        "undo": "撤销",
+        "dismiss": "关闭",
+        "restored": "{{name}} 已回到待处理。",
+        "failed": "未能保存。"
+      },
+      "empty": {
+        "pending": "暂时没有新请求。",
+        "accepted": "没有等待报价的请求。",
+        "declined": "没有已拒绝的请求。",
+        "copyLink": "复制订单表链接",
+        "copied": "已复制",
+        "copyFailed": "无法复制链接，请重试。"
+      },
+      "error": {
+        "title": "无法加载你的请求。",
+        "body": "请检查网络连接后重试。",
+        "retry": "重试"
+      },
+      "drag": {
+        "handle": "移动 {{name}}",
+        "failed": "新的排序未能保存。",
+        "instructions": "按空格键拿起请求，用方向键移动，再按空格键放下或按 Esc 取消。",
+        "picked": "已拿起 {{name}}，第 {{place}} 位。",
+        "over": "{{name}} 移到第 {{place}} 位。",
+        "dropped": "{{name}} 放在第 {{place}} 位。",
+        "cancelled": "已取消移动 {{name}}。"
+      },
+      "loading": "正在加载请求",
+      "more": "显示更多"
     }
   },
   "imageViewer": {

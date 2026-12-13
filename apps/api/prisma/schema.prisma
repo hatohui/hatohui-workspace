@@ -381,6 +381,7 @@ enum ProcessType {
   NOTIFICATION_EMAIL
   STORAGE_DELETE
   COMMISSION_PURGE
+  COMMISSION_DECLINE_EMAIL
   TRAVEL_DISH_THUMBNAIL
   TRAVEL_RECOMMENDATION_IMAGE_THUMBNAIL
   TRAVEL_EVENT_THUMBNAIL
@@ -836,12 +837,14 @@ model CommissionDetail {
   formVersion Int?
   answers     Json?
 
-  currency      String    @default("USD")
-  quote         Int?
-  originalQuote Int?
-  estimateLow   Int?
-  estimateHigh  Int?
-  quoteSentAt   DateTime?
+  currency           String    @default("USD")
+  quote              Int?
+  originalQuote      Int?
+  estimateLow        Int?
+  estimateHigh       Int?
+  quoteSentAt        DateTime?
+  /// Set once the optional decline email went out
+  declineEmailSentAt DateTime?
 
   referenceAssets String[]  @default([])
   deliveredAt     DateTime?

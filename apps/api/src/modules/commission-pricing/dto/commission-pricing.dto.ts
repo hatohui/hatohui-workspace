@@ -287,6 +287,11 @@ export class CommissionSettingsDto {
   autoAccept: boolean;
 
   @ApiProperty({
+    description: 'Email clients when their request is declined',
+  })
+  declineEmail: boolean;
+
+  @ApiProperty({
     nullable: true,
     description:
       'Where commission notifications go; falls back to the account email when unset',
@@ -319,6 +324,11 @@ export class UpsertCommissionSettingsDto {
   @ApiProperty()
   @IsBoolean()
   autoAccept: boolean;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsBoolean()
+  declineEmail?: boolean;
 
   @ApiProperty({ required: false, nullable: true })
   @IsOptional()
