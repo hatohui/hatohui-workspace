@@ -15,6 +15,7 @@ import { EmailService } from '@/infra/email';
 import { USER_SETTING_TYPES } from '@/modules/user-settings/user-settings.constants';
 import { UserSettingsService } from '@/modules/user-settings/services/user-settings.service';
 import {
+  AiSuggestionKind,
   AppScope,
   CommissionStatus,
   Visibility,
@@ -34,15 +35,17 @@ import {
   CommissionInboxCountsDto,
   PaginatedCommissionsDto,
 } from '@/modules/commissions/dto/commission-query.dto';
+import { QuoteReviewService } from '@/modules/commission-quote/services/quote-review.service';
+import { readPayload } from '@/modules/commission-quote/services/order-draft.service';
 import { CommissionDeclineService } from '@/modules/commission-decline/services/commission-decline.service';
 import {
   AddReferenceAssetsDto,
   CommissionDto,
+  CommissionQuoteDraft,
   SubmittedCommissionDto,
   CommissionPublicDto,
   CreatePrivateCommissionDto,
   DeliverCommissionDto,
-  SendConfirmationEmailDto,
   SendQuoteDto,
   SubmitCommissionDto,
   UpdateCommissionQuoteDto,
@@ -75,7 +78,6 @@ import {
   CLIENT_PASSCODE_STATUSES,
   EMAIL_CONTACT_PLATFORM,
   COMMISSION_VIEW_STATUSES,
-  CONFIRMATION_EMAIL_TEMPLATE_CONFIG_TYPE,
   DELIVERY_EMAIL_TEMPLATE_CONFIG_TYPE,
   NEW_COMMISSION_EMAIL_TEMPLATE_CONFIG_TYPE,
   QUOTE_EMAIL_TEMPLATE_CONFIG_TYPE,
@@ -115,6 +117,8 @@ type CommissionWithRelations = Commission & {
   client: Client;
   /** The newest status change, when loaded */
   history?: { createdAt: Date }[];
+  /** The newest quote draft, when loaded */
+  aiSuggestions?: { payload: Prisma.JsonValue }[];
   /** Only loaded for the queue, where they decide the column */
   stages?: QueueStageRow[];
 };
@@ -128,6 +132,12 @@ const commissionInclude = {
     orderBy: { createdAt: 'desc' },
     take: 1,
     select: { createdAt: true },
+  },
+  aiSuggestions: {
+    where: { kind: AiSuggestionKind.ORDER_DRAFT },
+    orderBy: { createdAt: 'desc' },
+    take: 1,
+    select: { payload: true },
   },
 } satisfies Prisma.CommissionInclude;
 
@@ -146,6 +156,7 @@ export class CommissionsService {
     private readonly orderForms: OrderFormsService,
     private readonly orderPlan: OrderPlanService,
     private readonly decline: CommissionDeclineService,
+    private readonly quotes: QuoteReviewService,
   ) {}
 
   async submit(
@@ -749,6 +760,11 @@ export class CommissionsService {
       await this.purge.cancel(id);
     }
 
+    if (justAccepted) {
+      // The AI drafts the quote in the background; accepting never waits.
+      await this.quotes.onAccepted(artistId, id).catch(() => undefined);
+    }
+
     if (dto.status === 'DECLINED' && existing.status !== 'DECLINED') {
       await this.decline.queueEmail(artistId, id);
     } else if (existing.status === 'DECLINED' && dto.status !== 'DECLINED') {
@@ -975,42 +991,6 @@ export class CommissionsService {
 
     await this.emailQuote(existing, dto, accepting);
     return result;
-  }
-
-  async sendConfirmationEmail(
-    artistId: string,
-    id: string,
-    dto: SendConfirmationEmailDto,
-  ): Promise<void> {
-    const commission = await this.findOwnedOrThrow(artistId, id);
-    const detail = requireDetail(commission);
-
-    const quoteChanged =
-      detail.originalQuote != null && detail.quote !== detail.originalQuote;
-    if (quoteChanged && !dto.note) {
-      throw new BadRequestException(
-        'A note is required: the quote changed since this commission was accepted',
-      );
-    }
-
-    const templateId = await this.getTemplateId(
-      CONFIRMATION_EMAIL_TEMPLATE_CONFIG_TYPE,
-    );
-    if (!templateId) return;
-
-    await this.email.sendTemplateEmail({
-      to: [{ email: commission.client.email, name: commission.client.name }],
-      templateId,
-      params: {
-        label: commissionDisplayLabel(
-          detail.commissionType ?? null,
-          commission.client.name,
-        ),
-        quote: detail.quote,
-        currency: detail.currency,
-        note: dto.note ?? null,
-      },
-    });
   }
 
   async addNote(
@@ -1256,6 +1236,16 @@ function commissionDisplayLabel(
   return `${commissionType?.key ?? 'Commission'} — ${clientName}`;
 }
 
+function quoteDraftOf(
+  row: { payload: Prisma.JsonValue } | undefined,
+): CommissionQuoteDraft | null {
+  const status = row ? readPayload(row)?.status : undefined;
+  if (status === 'drafting') return CommissionQuoteDraft.DRAFTING;
+  if (status === 'ready') return CommissionQuoteDraft.READY;
+  if (status === 'failed') return CommissionQuoteDraft.FAILED;
+  return null;
+}
+
 function toCommissionDto(commission: CommissionWithRelations): CommissionDto {
   const detail = requireDetail(commission);
   return {
@@ -1288,6 +1278,8 @@ function toCommissionDto(commission: CommissionWithRelations): CommissionDto {
     estimateHigh: detail.estimateHigh,
     quoteSentAt: detail.quoteSentAt?.toISOString() ?? null,
     declineEmailSentAt: detail.declineEmailSentAt?.toISOString() ?? null,
+    quoteAgreedAt: detail.quoteAgreedAt?.toISOString() ?? null,
+    quoteDraft: quoteDraftOf(commission.aiSuggestions?.[0]),
     statusChangedAt: (
       commission.history?.[0]?.createdAt ?? commission.createdAt
     ).toISOString(),

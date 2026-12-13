@@ -382,6 +382,7 @@ enum ProcessType {
   STORAGE_DELETE
   COMMISSION_PURGE
   COMMISSION_DECLINE_EMAIL
+  COMMISSION_ORDER_DRAFT
   TRAVEL_DISH_THUMBNAIL
   TRAVEL_RECOMMENDATION_IMAGE_THUMBNAIL
   TRAVEL_EVENT_THUMBNAIL
@@ -735,6 +736,8 @@ model Commission {
   stages   CommissionStage[]
   payments CommissionPayment[]
 
+  aiSuggestions AiSuggestion[]
+
   @@unique([artistId, publicCode])
   @@index([artistId, status])
   @@index([clientId])
@@ -843,6 +846,8 @@ model CommissionDetail {
   estimateLow        Int?
   estimateHigh       Int?
   quoteSentAt        DateTime?
+  /// Set when the client agreed to the quote, or the artist marked it agreed
+  quoteAgreedAt      DateTime?
   /// Set once the optional decline email went out
   declineEmailSentAt DateTime?
 
@@ -1531,6 +1536,8 @@ enum AiSuggestionKind {
   TYPE_STAGES
   /// The stages plus how the artist's finished orders actually went
   HISTORY
+  /// One accepted order's price, stages and finish date, for the quote
+  ORDER_DRAFT
 }
 
 /// One AI run that drafted stage ideas for an artist. Ideas change nothing
@@ -1544,6 +1551,10 @@ model AiSuggestion {
   commissionTypeId String?
   commissionType   CommissionType? @relation(fields: [commissionTypeId], references: [id], onDelete: Cascade)
 
+  /// The order an ORDER_DRAFT is for
+  commissionId String?
+  commission   Commission? @relation(fields: [commissionId], references: [id], onDelete: Cascade)
+
   kind           AiSuggestionKind
   /// Finished orders the run looked at
   finishedOrders Int              @default(0)
@@ -1554,6 +1565,7 @@ model AiSuggestion {
   updatedAt      DateTime         @updatedAt
 
   @@index([artistId, commissionTypeId, createdAt])
+  @@index([commissionId, createdAt])
 }
 
 /// One stage of an order, copied from the artist's list when work is planned.
@@ -1591,6 +1603,8 @@ model CommissionPayment {
   stageId   String?
   stage     CommissionStage?  @relation(fields: [stageId], references: [id], onDelete: SetNull)
   stageKey  String
+  /// The artist's name for the step, such as "Deposit"
+  label     String?
   /// How the policy set it, kept so unpaid steps can follow a new quote
   mode      PaymentAmountMode
   /// Percent (1 to 100), or a sum in the currency's smallest unit

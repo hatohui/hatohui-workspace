@@ -10,6 +10,7 @@ import type { CommissionDetailDtoIdea } from './commissionDetailDtoIdea';
 import type { CommissionDetailDtoPaymentStatus } from './commissionDetailDtoPaymentStatus';
 import type { CommissionDetailDtoPreferredContactMethod } from './commissionDetailDtoPreferredContactMethod';
 import type { CommissionDetailDtoStatus } from './commissionDetailDtoStatus';
+import type { CommissionQuoteDraft } from './commissionQuoteDraft';
 import type { CommissionStatusHistoryDto } from './commissionStatusHistoryDto';
 import type { CommissionStepsDto } from './commissionStepsDto';
 import type { OrderAnswerDto } from './orderAnswerDto';
@@ -104,6 +105,10 @@ export interface CommissionDetailDto {
      * @nullable
      */
   declineEmailSentAt: string | null;
+  /** @nullable */
+  quoteAgreedAt: string | null;
+  /** Where the AI quote draft stands; null when there is none */
+  quoteDraft: CommissionQuoteDraft | null;
   /** When the status last changed, or when it was sent */
   statusChangedAt: string;
   clientName: string;

@@ -8,6 +8,7 @@ import { CommissionAttachmentsModule } from '@/modules/commission-attachments/co
 import { CommissionPurgeModule } from '@/modules/commission-purge/commission-purge.module';
 import { CommissionDeclineModule } from '@/modules/commission-decline/commission-decline.module';
 import { OrderFormsModule } from '@/modules/order-forms/order-forms.module';
+import { CommissionQuoteModule } from '@/modules/commission-quote/commission-quote.module';
 import { CommissionPlanModule } from '@/modules/commission-plan/commission-plan.module';
 import { CommissionsController } from '@/modules/commissions/commissions.controller';
 import { CommissionsService } from '@/modules/commissions/services/commissions.service';
@@ -24,6 +25,7 @@ import { CommissionsService } from '@/modules/commissions/services/commissions.s
     CommissionDeclineModule,
     OrderFormsModule,
     CommissionPlanModule,
+    CommissionQuoteModule,
   ],
   controllers: [CommissionsController],
   providers: [CommissionsService],

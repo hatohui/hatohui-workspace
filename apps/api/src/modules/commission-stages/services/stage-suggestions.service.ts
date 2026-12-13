@@ -93,7 +93,7 @@ export class StageSuggestionsService {
   ): Promise<StageSuggestionsDto> {
     const [latest, finishedOrders, limitReached] = await Promise.all([
       this.db.aiSuggestion.findFirst({
-        where: { artistId, commissionTypeId },
+        where: { artistId, commissionTypeId, commissionId: null },
         orderBy: { createdAt: 'desc' },
       }),
       this.countFinished(artistId, commissionTypeId),

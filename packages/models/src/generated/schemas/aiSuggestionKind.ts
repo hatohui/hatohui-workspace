@@ -12,4 +12,5 @@ export type AiSuggestionKind = typeof AiSuggestionKind[keyof typeof AiSuggestion
 export const AiSuggestionKind = {
   TYPE_STAGES: 'TYPE_STAGES',
   HISTORY: 'HISTORY',
+  ORDER_DRAFT: 'ORDER_DRAFT',
 } as const;

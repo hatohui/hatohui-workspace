@@ -6,7 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 
-export interface SendConfirmationEmailDto {
-  /** Required if the quote changed since this commission was accepted — explains why to the client */
-  note?: string;
+export interface QuoteStageDto {
+  /** Key payment steps point at */
+  key: string;
+  label: string;
+  /** @nullable */
+  days: number | null;
 }

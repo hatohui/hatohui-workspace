@@ -87,8 +87,6 @@ export const NEW_COMMISSION_EMAIL_TEMPLATE_CONFIG_TYPE =
   'art.commissionreceived.templateid';
 export const DELIVERY_EMAIL_TEMPLATE_CONFIG_TYPE =
   'art.commissiondelivered.templateid';
-export const CONFIRMATION_EMAIL_TEMPLATE_CONFIG_TYPE =
-  'art.commissionconfirmation.templateid';
 export const QUOTE_EMAIL_TEMPLATE_CONFIG_TYPE =
   'art.commissionquote.templateid';
 

@@ -10,6 +10,11 @@ import type { PaymentAmountMode } from './paymentAmountMode';
 export interface OrderPaymentDto {
   id: string;
   /**
+     * The artist's name for the step, such as "Deposit"
+     * @nullable
+     */
+  label: string | null;
+  /**
      * The stage it is due at; null means before delivery
      * @nullable
      */

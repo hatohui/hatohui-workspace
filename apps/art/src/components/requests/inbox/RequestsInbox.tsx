@@ -162,6 +162,7 @@ export function RequestsInbox() {
                   <AcceptedStatus
                     name={row.name}
                     quoteSentOn={row.quoteSentOn}
+                    quoteDraft={row.quoteDraft}
                     changedAgo={row.changedAgo}
                   />
                 }
@@ -249,10 +250,12 @@ export function RequestsInbox() {
 function AcceptedStatus({
   name,
   quoteSentOn,
+  quoteDraft,
   changedAgo,
 }: {
   name: string;
   quoteSentOn: string | null;
+  quoteDraft: RequestFacts['quoteDraft'];
   changedAgo: string;
 }) {
   const { t } = useTranslation('art');
@@ -268,7 +271,17 @@ function AcceptedStatus({
   }
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:justify-end">
-      <StatusPill tone="coral">{t('app.inbox.accepted.needsQuote')}</StatusPill>
+      {quoteDraft === 'DRAFTING' ? (
+        <StatusPill>{t('app.inbox.accepted.drafting')}</StatusPill>
+      ) : (
+        <StatusPill tone="coral">
+          {t(
+            quoteDraft === 'READY'
+              ? 'app.inbox.accepted.quoteReady'
+              : 'app.inbox.accepted.needsQuote',
+          )}
+        </StatusPill>
+      )}
       <span className="nums text-[13px] text-text-2">
         {t('app.inbox.accepted.acceptedAgo', { ago: changedAgo })}
       </span>
