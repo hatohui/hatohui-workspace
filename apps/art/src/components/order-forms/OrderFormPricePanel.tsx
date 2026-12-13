@@ -118,7 +118,8 @@ export function OrderFormPricePanel({
         </label>
         <OrderFormNumberBox
           id={baseId}
-          value={basePrice}
+          value={basePrice || null}
+          placeholder="0"
           parse={money.parse}
           format={money.toInput}
           prefix={money.symbol}
