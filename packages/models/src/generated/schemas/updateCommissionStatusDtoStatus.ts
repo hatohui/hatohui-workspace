@@ -12,6 +12,7 @@ export type UpdateCommissionStatusDtoStatus = typeof UpdateCommissionStatusDtoSt
 export const UpdateCommissionStatusDtoStatus = {
   PENDING: 'PENDING',
   ACCEPTED: 'ACCEPTED',
+  IN_PROGRESS: 'IN_PROGRESS',
   DECLINED: 'DECLINED',
   NOT_YET_STARTED: 'NOT_YET_STARTED',
   QUEUED: 'QUEUED',

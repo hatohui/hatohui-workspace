@@ -1,6 +1,5 @@
 import { randomUUID } from 'node:crypto';
 import {
-  DELIVERY_STAGE_KEY,
   STAGE_LIMITS,
   SUGGESTION_LIMITS,
 } from '@/modules/commission-stages/commission-stages.constants';
@@ -9,6 +8,10 @@ import {
   type StageIdeaDto,
 } from '@/modules/commission-stages/dto/stage-suggestions.dto';
 import type { StageDto } from '@/modules/commission-stages/dto/stage-plan.dto';
+import {
+  stageSlug,
+  uniqueStageKey,
+} from '@/modules/commission-stages/utils/stage-key';
 
 export interface RawStageIdea {
   label?: unknown;
@@ -20,27 +23,6 @@ export interface RawStageIdea {
 
 const text = (value: unknown, max: number): string =>
   typeof value === 'string' ? value.trim().slice(0, max) : '';
-
-function slug(label: string): string {
-  return (
-    label
-      .normalize('NFKD')
-      .replace(/[̀-ͯ]/g, '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '')
-      .slice(0, STAGE_LIMITS.key - 4) || 'stage'
-  );
-}
-
-function uniqueKey(base: string, taken: Set<string>): string {
-  let key = base;
-  for (let n = 2; taken.has(key) || key === DELIVERY_STAGE_KEY; n += 1) {
-    key = `${base}-${n}`;
-  }
-  taken.add(key);
-  return key;
-}
 
 /**
  * Turns what the AI sent into ideas the editor can add as they are: known
@@ -76,7 +58,7 @@ export function cleanStageIdeas(
 
     ideas.push({
       id: randomUUID(),
-      key: uniqueKey(slug(label), keys),
+      key: uniqueStageKey(stageSlug(label), keys),
       label,
       description: text(item.description, STAGE_LIMITS.description) || null,
       days,

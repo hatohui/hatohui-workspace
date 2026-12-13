@@ -7,6 +7,7 @@ import { ClientsModule } from '@/modules/clients/clients.module';
 import { CommissionAttachmentsModule } from '@/modules/commission-attachments/commission-attachments.module';
 import { CommissionPurgeModule } from '@/modules/commission-purge/commission-purge.module';
 import { OrderFormsModule } from '@/modules/order-forms/order-forms.module';
+import { CommissionPlanModule } from '@/modules/commission-plan/commission-plan.module';
 import { CommissionsController } from '@/modules/commissions/commissions.controller';
 import { CommissionsService } from '@/modules/commissions/services/commissions.service';
 
@@ -20,6 +21,7 @@ import { CommissionsService } from '@/modules/commissions/services/commissions.s
     CommissionAttachmentsModule,
     CommissionPurgeModule,
     OrderFormsModule,
+    CommissionPlanModule,
   ],
   controllers: [CommissionsController],
   providers: [CommissionsService],

@@ -407,6 +407,8 @@ model ProcessQueue {
 enum CommissionStatus {
   PENDING
   ACCEPTED
+  /// Work under way; the order's current stage says where
+  IN_PROGRESS
   DECLINED
   NOT_YET_STARTED
   QUEUED
@@ -717,6 +719,9 @@ model Commission {
   allowGalleryPost Boolean   @default(true)
   purgedAt         DateTime?
 
+  /// The stage being worked on; null before work starts or once every stage is done
+  currentStageId String?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -726,6 +731,8 @@ model Commission {
   comments Comment[]
   history  CommissionStatusHistory[]
   progress CommissionProgress[]
+  stages   CommissionStage[]
+  payments CommissionPayment[]
 
   @@unique([artistId, publicCode])
   @@index([artistId, status])
@@ -1544,4 +1551,54 @@ model AiSuggestion {
   updatedAt      DateTime         @updatedAt
 
   @@index([artistId, commissionTypeId, createdAt])
+}
+
+/// One stage of an order, copied from the artist's list when work is planned.
+/// Later edits to the artist's list never change it.
+model CommissionStage {
+  id           String     @id @default(cuid())
+  commissionId String
+  commission   Commission @relation(fields: [commissionId], references: [id], onDelete: Cascade)
+
+  /// Key from the artist's list, so payment steps can point at it
+  key       String
+  label     String
+  /// Typical working days, copied from the artist's list
+  days      Int?
+  position  Int
+  startedAt DateTime?
+  doneAt    DateTime?
+  skipped   Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  payments CommissionPayment[]
+
+  @@unique([commissionId, key])
+  @@index([commissionId, position])
+}
+
+/// An amount due on an order, resolved from the artist's payment policy.
+/// stageId null with stageKey "delivery" means before the final files.
+model CommissionPayment {
+  id           String     @id @default(cuid())
+  commissionId String
+  commission   Commission @relation(fields: [commissionId], references: [id], onDelete: Cascade)
+
+  stageId   String?
+  stage     CommissionStage?  @relation(fields: [stageId], references: [id], onDelete: SetNull)
+  stageKey  String
+  /// How the policy set it, kept so unpaid steps can follow a new quote
+  mode      PaymentAmountMode
+  /// Percent (1 to 100), or a sum in the currency's smallest unit
+  value     Int
+  /// What is owed, in the currency's smallest unit
+  amount    Int
+  position  Int
+  paidAt    DateTime?
+  note      String?
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  @@index([commissionId, position])
 }

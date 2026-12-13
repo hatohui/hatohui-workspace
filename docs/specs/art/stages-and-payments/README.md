@@ -125,6 +125,24 @@ requires.
   `art.ai.dailylimit` system parameter (scope ART, default 10). With 5 or more
   finished orders a run also gets their timings (median days per status, total
   days, how many went back a status); no notes, names or client text.
-- Still to come: the "How long stages really take" panel, which needs the order
-  stage snapshots, and those snapshots (`CommissionStage`, `CommissionPayment`) with the status migration,
-  which arrive with the artist and client order pages.
+
+## What is built (artist order page, #120 and #102)
+
+- `CommissionStage` and `CommissionPayment` hold each order's own copy of the
+  stages and payment steps. They are copied when the quote is sent or when the
+  artist starts work, whichever comes first. A step tied to a stage the order
+  leaves out moves to the next copied stage, or to delivery.
+- `IN_PROGRESS` joins `CommissionStatus`; `Commission.currentStageId` says
+  where the work is. The old status values stay until the #103 migration.
+- `/commissions/:id/plan` reads the plan and takes the artist's actions:
+  start work, finish the current stage, move to a stage, add, rename, skip or
+  bring back a stage, and mark a step paid or not paid. The order's payment
+  status follows its steps. Percent steps not paid yet follow quote changes.
+- A final update or a delivery marks every stage done. The queue shows an
+  `IN_PROGRESS` order as Sketching while it is on its first stage.
+- The order page shows the header with the stage strip, the "Now" card with
+  the next action, the request, payments, history and updates with private
+  notes. History is built from status changes, finished stages and paid steps.
+- Still to come: the client order page (#121), the "How long stages really
+  take" panel, the ask to recalculate paid steps when a quote changes (#122),
+  and the status migration (#103).

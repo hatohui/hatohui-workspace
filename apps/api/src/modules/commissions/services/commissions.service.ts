@@ -1,3 +1,4 @@
+import { OrderPlanService } from '@/modules/commission-plan/services/order-plan.service';
 import { OrderFormsService } from '@/modules/order-forms/services/order-forms.service';
 import type { OrderAnswerDto } from '@/modules/order-forms/dto/order-form.dto';
 import {
@@ -75,6 +76,7 @@ import {
   QUOTE_EMAIL_TEMPLATE_CONFIG_TYPE,
   QUEUE_STAGE_BY_STATUS,
   QUEUE_STAGES,
+  type QueueStage,
   QUEUE_STATUSES,
   QUEUE_STATUS_RANK,
   MY_ORDER_ACTIVE_STATUSES,
@@ -106,7 +108,11 @@ const DEFAULT_CURRENCY = 'USD';
 type CommissionWithRelations = Commission & {
   detail: (CommissionDetail & { commissionType: CommissionType | null }) | null;
   client: Client;
+  /** Only loaded for the queue, where they decide the column */
+  stages?: QueueStageRow[];
 };
+
+type QueueStageRow = { id: string; doneAt: Date | null; skipped: boolean };
 
 const commissionInclude = {
   detail: { include: { commissionType: true } },
@@ -126,6 +132,7 @@ export class CommissionsService {
     private readonly attachments: CommissionAttachmentsService,
     private readonly purge: CommissionPurgeService,
     private readonly orderForms: OrderFormsService,
+    private readonly orderPlan: OrderPlanService,
   ) {}
 
   async submit(
@@ -559,13 +566,24 @@ export class CommissionsService {
   ): Promise<CommissionWithRelations[]> {
     const commissions = await this.db.commission.findMany({
       where: { artistId, status: { in: QUEUE_STATUSES } },
-      include: commissionInclude,
+      include: {
+        ...commissionInclude,
+        stages: {
+          orderBy: { position: 'asc' },
+          select: { id: true, doneAt: true, skipped: true },
+        },
+      },
       orderBy: { createdAt: 'asc' },
     });
+    // Closest to done first: by column, then by how far the order has got.
+    const columnRank = (commission: CommissionWithRelations) =>
+      QUEUE_STAGES.length - 1 - QUEUE_STAGES.indexOf(queueStageOf(commission));
     return [...commissions].sort((a, b) => {
       const rankDiff =
+        columnRank(a) - columnRank(b) ||
         (QUEUE_STATUS_RANK.get(a.status) ?? 0) -
-        (QUEUE_STATUS_RANK.get(b.status) ?? 0);
+          (QUEUE_STATUS_RANK.get(b.status) ?? 0) ||
+        stagesDone(b) - stagesDone(a);
       return rankDiff !== 0
         ? rankDiff
         : a.createdAt.getTime() - b.createdAt.getTime();
@@ -722,6 +740,9 @@ export class CommissionsService {
         quote: dto.quote === undefined ? undefined : dto.quote,
       },
     });
+    if (typeof dto.quote === 'number') {
+      await this.orderPlan.followQuote(id, dto.quote);
+    }
     const commission = await this.findOwnedOrThrow(artistId, id);
     return toCommissionDto(commission);
   }
@@ -766,6 +787,7 @@ export class CommissionsService {
         data: { deliveredAt: new Date() },
       }),
     ]);
+    await this.orderPlan.finishAll(id);
 
     const commission = await this.findOwnedOrThrow(artistId, id);
 
@@ -872,6 +894,10 @@ export class CommissionsService {
           ]
         : []),
     ]);
+
+    // The quote fixes the order's stages and payment steps.
+    await this.orderPlan.ensurePlanned(artistId, id);
+    await this.orderPlan.followQuote(id, dto.amount);
 
     const accepting = dto.accept === true && existing.status !== 'ACCEPTED';
     const result = accepting
@@ -1247,7 +1273,7 @@ function toPlacement(
   index: number,
   total: number,
 ): CommissionQueuePlacementDto {
-  const stage = QUEUE_STAGE_BY_STATUS[commission.status] ?? 'WAITING';
+  const stage = queueStageOf(commission);
   return {
     position: index + 1,
     total,
@@ -1263,10 +1289,32 @@ function toPlacement(
 function progressStepOf(commission: CommissionWithRelations): number {
   if (commission.status === CommissionStatus.COMPLETED)
     return PROGRESS_STEP_COUNT;
-  const stage = QUEUE_STAGE_BY_STATUS[commission.status];
+  const stage = queueStageOf(commission);
   if (stage === 'SKETCHING') return 2;
-  if (stage === 'IN_PROGRESS') return commission.detail?.lineDoneAt ? 4 : 3;
-  return 1;
+  if (stage !== 'IN_PROGRESS') return 1;
+  if (commission.status === CommissionStatus.IN_PROGRESS) {
+    return stagesDone(commission) >= 0.5 ? 4 : 3;
+  }
+  return commission.detail?.lineDoneAt ? 4 : 3;
+}
+
+/** Orders on their own stages sit under Sketching while on the first one. */
+function queueStageOf(commission: CommissionWithRelations): QueueStage {
+  if (commission.status !== CommissionStatus.IN_PROGRESS) {
+    return QUEUE_STAGE_BY_STATUS[commission.status] ?? 'WAITING';
+  }
+  const open = (commission.stages ?? []).filter((stage) => !stage.skipped);
+  const index = open.findIndex(
+    (stage) => stage.id === commission.currentStageId,
+  );
+  return index === 0 ? 'SKETCHING' : 'IN_PROGRESS';
+}
+
+/** Share of the order's stages that are done, 0 to 1. */
+function stagesDone(commission: CommissionWithRelations): number {
+  const open = (commission.stages ?? []).filter((stage) => !stage.skipped);
+  if (open.length === 0) return 0;
+  return open.filter((stage) => stage.doneAt !== null).length / open.length;
 }
 
 function toHistoryDto(history: {
