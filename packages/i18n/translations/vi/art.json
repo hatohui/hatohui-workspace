@@ -304,15 +304,11 @@
     }
   },
   "orders": {
-    "deliverables": "Tác phẩm hoàn thiện",
     "deliveredAt": "Đã giao vào {{date}}",
     "backToQueue": "Hàng đợi",
     "greeting": "Chào {{name}}, đây là commission của bạn",
-    "position": "Thứ {{position}} / {{total}} trong hàng đợi",
     "facts": {
-      "price": "Giá",
-      "payment": "Thanh toán",
-      "deadline": "Hạn chót"
+      "price": "Giá"
     },
     "tabs": {
       "updates": "Cập nhật",
@@ -336,11 +332,7 @@
     },
     "requestPost": "Đã gửi yêu cầu",
     "approval": {
-      "prompt": "Họa sĩ đang nhờ bạn duyệt bản phác này.",
-      "changesHint": "Muốn chỉnh sửa? Hãy để lại bình luận.",
-      "approve": "Duyệt bản phác",
-      "approving": "Đang duyệt…",
-      "approved": "Bạn đã duyệt bản phác này ngày {{date}}."
+      "approving": "Đang duyệt…"
     },
     "addLink": "Thêm liên kết",
     "addLinkLabel": "Hoặc dán liên kết",
@@ -353,11 +345,129 @@
       "contact": "Cách liên hệ bạn",
       "contactHint": "Nơi họa sĩ liên hệ với bạn về đơn này.",
       "contactSaved": "Đã lưu. Họa sĩ sẽ dùng thông tin này từ bây giờ.",
-      "contactValuePlaceholder": "Tên người dùng của bạn",
-      "galleryPost": "Đăng lên thư viện",
-      "galleryPostHint": "Cho phép họa sĩ đăng tác phẩm hoàn thành lên thư viện. Tên và thông tin của bạn không bao giờ được hiển thị."
+      "contactValuePlaceholder": "Tên người dùng của bạn"
     },
-    "purgeNotice": "Tin nhắn, cập nhật và tệp bạn tải lên sẽ bị xóa vào {{date}}. Hãy lưu tác phẩm cuối cùng trước thời điểm đó."
+    "purgeNotice": "Tin nhắn, cập nhật và tệp bạn tải lên sẽ bị xóa vào {{date}}. Hãy lưu tác phẩm cuối cùng trước thời điểm đó.",
+    "page": {
+      "stageNow": "Giai đoạn {{stage}}",
+      "openQuote": "Mở báo giá",
+      "yourIdea": "Ý tưởng của bạn",
+      "approvedOn": "Bạn đã duyệt {{title}} này vào {{date}}",
+      "sort": "Sắp xếp cập nhật: {{order}}",
+      "galleryPost": "Cho phép tôi đăng tác phẩm hoàn chỉnh lên thư viện",
+      "galleryPostHint": "Tên và thông tin của bạn không bao giờ được hiển thị.",
+      "changes": {
+        "title": "Bạn muốn thay đổi gì?",
+        "close": "Đóng",
+        "addPictures": "Thêm ảnh",
+        "sendTo": "Gửi cho {{name}}",
+        "send": "Gửi"
+      },
+      "now": {
+        "yourTurn": "Đến lượt bạn",
+        "update": "Cập nhật",
+        "reading": "Tôi đang đọc yêu cầu của bạn",
+        "readingBody": "Hiện bạn chưa cần làm gì. Báo giá sẽ được gửi đến {{email}}, kèm giá và những gì bao gồm.",
+        "lockIn": "Giữ chỗ của bạn",
+        "lockInDeposit": "Báo giá đã ở trong hộp thư của bạn. Gửi khoản đặt cọc trong đó là chỗ này thuộc về bạn.",
+        "lockInReply": "Báo giá đã ở trong hộp thư của bạn. Trả lời để đồng ý là chỗ này thuộc về bạn.",
+        "ready": "{{title}} của bạn đã xong",
+        "readyBody": "Duyệt để tôi bắt đầu phần {{next}}. Nếu có gì chưa ổn, hãy cho tôi biết cần đổi gì.",
+        "readyBodyLast": "Duyệt để tôi làm tiếp. Nếu có gì chưa ổn, hãy cho tôi biết cần đổi gì.",
+        "approve": "Duyệt {{title}}",
+        "approveAsIs": "Duyệt {{title}} như hiện tại",
+        "approveFailed": "Chưa duyệt được. Hãy thử lại.",
+        "askChanges": "Yêu cầu chỉnh sửa",
+        "changes": "Tôi đang chỉnh theo yêu cầu của bạn",
+        "changesBody": "Bạn đã yêu cầu: “{{request}}” Bản mới sẽ hiện ở đây.",
+        "changesBodyPictures": "Bạn đã gửi ảnh về chỗ cần đổi. Bản mới sẽ hiện ở đây.",
+        "approved": "{{title}} đã được duyệt. Tôi đang làm phần {{stage}}",
+        "approvedNoStage": "{{title}} đã được duyệt",
+        "seeItHere": "Khi xong bạn sẽ thấy ở đây.",
+        "working": "Tôi đang làm phần {{stage}}",
+        "startingSoon": "Chỗ của bạn đã được giữ. Tôi sẽ sớm bắt đầu",
+        "paymentDue": "Đến hạn thanh toán {{amount}}",
+        "paymentDueBody": "Cách thanh toán có trong báo giá.",
+        "finished": "Tác phẩm của bạn đã hoàn thành",
+        "finishedBody": "Gửi khoản thanh toán cuối trong báo giá và tôi sẽ gửi các tệp kích thước đầy đủ.",
+        "deliveredOn": "Đã giao {{date}}",
+        "delivered": "Tác phẩm của bạn đây",
+        "deliveredBody": "Cảm ơn {{name}} đã tin tưởng giao tác phẩm này cho tôi.",
+        "download": "Tải tác phẩm",
+        "closed": {
+          "DECLINED": "Yêu cầu này đã bị từ chối",
+          "CANCELLED": "Đơn này đã bị huỷ"
+        },
+        "closedBody": "Bạn vẫn có thể đọc mọi thứ bên dưới."
+      },
+      "next": {
+        "title": "Tiếp theo là gì",
+        "deposit": "Gửi tiền đặt cọc",
+        "depositBody": "Theo thông tin trong báo giá.",
+        "markPaid": "Tôi đánh dấu đã nhận",
+        "markPaidBody": "Thế là chỗ này thuộc về bạn.",
+        "start": "Tôi bắt đầu phần {{stage}}",
+        "startWork": "Tôi bắt đầu vẽ",
+        "startBody": "Nó sẽ hiện ở đây để bạn xem.",
+        "reply": "Trả lời báo giá",
+        "replyBody": "Đồng ý, hoặc hỏi về bất cứ điều gì trong đó."
+      },
+      "progress": {
+        "title": "Tiến độ",
+        "state": {
+          "done": "Xong",
+          "current": "Hiện tại",
+          "next": "Sắp tới"
+        },
+        "request": "Đã gửi yêu cầu",
+        "quote": "Báo giá",
+        "quoteAmount": "Báo giá, {{amount}}",
+        "quoteComing": "Sắp có",
+        "waitingForOk": "Chờ bạn duyệt",
+        "working": "Đang làm",
+        "paidOn": "Đã trả {{date}}",
+        "dueNow": "Đến hạn",
+        "before": "Trước {{stage}}",
+        "payment": {
+          "deposit": "Đặt cọc, {{amount}}",
+          "final": "Thanh toán cuối, {{amount}}",
+          "middle": "Thanh toán, {{amount}}",
+          "only": "Thanh toán, {{amount}}"
+        },
+        "step": "Bước {{step}}/{{count}}",
+        "showAll": "Xem mọi bước"
+      },
+      "price": {
+        "noRush": "Không gấp",
+        "soon": "Có trong báo giá",
+        "paid": "Đã trả",
+        "paidOf": "{{paid}} / {{total}}",
+        "neededBy": "Cần trước"
+      },
+      "quote": {
+        "title": "Báo giá của bạn",
+        "sentTo": "Đã gửi đến {{email}} vào {{date}}.",
+        "inbox": "Đã gửi đến {{email}}.",
+        "delivery": "Giao hàng",
+        "step": "{{amount}} khi {{stage}}",
+        "howToPay": "Cách thanh toán có trong email báo giá."
+      },
+      "tied": {
+        "title": "Đơn này gắn với một email khác",
+        "body": "Bạn đang đăng nhập bằng {{email}}."
+      },
+      "missing": {
+        "title": "Tôi không tìm thấy đơn này",
+        "body": "Có thể liên kết đã cũ, hoặc đơn đã bị xoá. Đăng nhập bằng email bạn đã dùng để đặt để xem mọi đơn của bạn.",
+        "signIn": "Đăng nhập",
+        "back": "Về hàng chờ"
+      },
+      "failed": {
+        "title": "Chưa tải được đơn của bạn",
+        "body": "Hãy kiểm tra kết nối rồi thử lại.",
+        "retry": "Thử lại"
+      }
+    }
   },
   "commission": {
     "gallery": {

@@ -1,6 +1,5 @@
 'use client';
 
-import { MessageCircle } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
 import {
   Button,
@@ -10,7 +9,14 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Spinner,
+  cn,
 } from '@hatohui/ui';
+import {
+  CARD_CLASS,
+  FIELD_SCOPE_CLASS,
+  OUTLINE_BUTTON_CLASS,
+} from '@/constants/ui';
 import type { useClientPreferences } from '@/hooks/useClientPreferences';
 import { EMAIL_CONTACT_PLATFORM } from '@/constants/commission';
 
@@ -22,20 +28,22 @@ export function OrderContactCard({
   const { t } = useTranslation('art');
 
   return (
-    <section className="space-y-3 rounded-xl border border-border p-5">
-      <div className="flex items-start gap-3">
-        <MessageCircle
-          className="mt-0.5 size-5 shrink-0 text-muted-foreground"
-          aria-hidden
-        />
-        <div className="min-w-0 flex-1 space-y-0.5">
-          <h2 className="font-medium">{t('orders.settings.contact')}</h2>
-          <p className="text-sm text-muted-foreground">
-            {preferences.justSaved
-              ? t('orders.settings.contactSaved')
-              : t('orders.settings.contactHint')}
-          </p>
-        </div>
+    <section
+      className={cn(
+        CARD_CLASS,
+        FIELD_SCOPE_CLASS,
+        'space-y-4 px-5 py-5 sm:px-6',
+      )}
+    >
+      <div className="space-y-1">
+        <h2 className="text-[15px] font-semibold">
+          {t('orders.settings.contact')}
+        </h2>
+        <p className="text-[14px] text-text-2" aria-live="polite">
+          {preferences.justSaved
+            ? t('orders.settings.contactSaved')
+            : t('orders.settings.contactHint')}
+        </p>
       </div>
       <div className="grid gap-2 sm:grid-cols-[12rem_1fr_auto]">
         <Select
@@ -70,7 +78,9 @@ export function OrderContactCard({
           variant="outline"
           disabled={!preferences.canSaveContact || preferences.isSaving}
           onClick={preferences.saveContact}
+          className={OUTLINE_BUTTON_CLASS}
         >
+          {preferences.isSaving && <Spinner />}
           {t('orders.passcode.save')}
         </Button>
       </div>

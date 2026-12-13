@@ -305,15 +305,11 @@
     }
   },
   "orders": {
-    "deliverables": "完成イラスト",
     "deliveredAt": "{{date}} に納品済み",
     "backToQueue": "キュー",
     "greeting": "{{name}}さん、あなたの依頼です",
-    "position": "キューの{{total}}件中{{position}}番目",
     "facts": {
-      "price": "料金",
-      "payment": "お支払い",
-      "deadline": "締め切り"
+      "price": "料金"
     },
     "tabs": {
       "updates": "進捗",
@@ -337,11 +333,7 @@
     },
     "requestPost": "依頼を送信しました",
     "approval": {
-      "prompt": "アーティストがこのラフの承認をお願いしています。",
-      "changesHint": "修正したい場合はコメントを残してください。",
-      "approve": "ラフを承認",
-      "approving": "承認中…",
-      "approved": "{{date}}にこのラフを承認しました。"
+      "approving": "承認中…"
     },
     "addLink": "リンクを追加",
     "addLinkLabel": "またはリンクを貼り付け",
@@ -354,11 +346,129 @@
       "contact": "連絡方法",
       "contactHint": "この依頼についてアーティストが連絡する先です。",
       "contactSaved": "保存しました。今後はこちらに連絡します。",
-      "contactValuePlaceholder": "ユーザー名・ID",
-      "galleryPost": "ギャラリー掲載",
-      "galleryPostHint": "完成作品をアーティストのギャラリーに掲載することを許可します。お名前や詳細は表示されません。"
+      "contactValuePlaceholder": "ユーザー名・ID"
     },
-    "purgeNotice": "チャット、更新、アップロードしたファイルは{{date}}に削除されます。それまでに完成作品を保存してください。"
+    "purgeNotice": "チャット、更新、アップロードしたファイルは{{date}}に削除されます。それまでに完成作品を保存してください。",
+    "page": {
+      "stageNow": "{{stage}}の段階",
+      "openQuote": "見積もりを開く",
+      "yourIdea": "あなたのアイデア",
+      "approvedOn": "{{date}}にこの{{title}}を承認しました",
+      "sort": "更新の並び順：{{order}}",
+      "galleryPost": "完成した作品をギャラリーに載せてもよい",
+      "galleryPostHint": "お名前や詳細は表示されません。",
+      "changes": {
+        "title": "どこを変えたいですか？",
+        "close": "閉じる",
+        "addPictures": "画像を追加",
+        "sendTo": "{{name}}に送る",
+        "send": "送る"
+      },
+      "now": {
+        "yourTurn": "あなたの番です",
+        "update": "更新",
+        "reading": "依頼を読んでいます",
+        "readingBody": "今はすることはありません。見積もりは価格と内容を添えて{{email}}に届きます。",
+        "lockIn": "枠を確保しましょう",
+        "lockInDeposit": "見積もりがメールで届いています。記載の前金を送ると枠が確保されます。",
+        "lockInReply": "見積もりがメールで届いています。返信で了承すると枠が確保されます。",
+        "ready": "{{title}}ができました",
+        "readyBody": "承認いただければ{{next}}に進みます。気になる点があれば変えたいところを教えてください。",
+        "readyBodyLast": "承認いただければ作業を続けます。気になる点があれば変えたいところを教えてください。",
+        "approve": "{{title}}を承認",
+        "approveAsIs": "このまま{{title}}を承認",
+        "approveFailed": "承認できませんでした。もう一度お試しください。",
+        "askChanges": "修正を依頼",
+        "changes": "修正に取り組んでいます",
+        "changesBody": "ご依頼：「{{request}}」新しいものはここに表示されます。",
+        "changesBodyPictures": "修正したい箇所の画像を受け取りました。新しいものはここに表示されます。",
+        "approved": "{{title}}を承認いただきました。今は{{stage}}に取り組んでいます",
+        "approvedNoStage": "{{title}}を承認いただきました",
+        "seeItHere": "できあがったらここに表示されます。",
+        "working": "{{stage}}に取り組んでいます",
+        "startingSoon": "枠は確保されています。まもなく始めます",
+        "paymentDue": "{{amount}}のお支払い時期です",
+        "paymentDueBody": "支払い方法は見積もりに書いてあります。",
+        "finished": "作品が完成しました",
+        "finishedBody": "見積もりにある最終のお支払いを送っていただければ、フルサイズのファイルをお送りします。",
+        "deliveredOn": "{{date}}に納品",
+        "delivered": "作品が届きました",
+        "deliveredBody": "{{name}}さん、この作品を任せていただきありがとうございました。",
+        "download": "作品をダウンロード",
+        "closed": {
+          "DECLINED": "この依頼はお断りしました",
+          "CANCELLED": "この注文はキャンセルされました"
+        },
+        "closedBody": "下の内容はこれまでどおり読めます。"
+      },
+      "next": {
+        "title": "この後の流れ",
+        "deposit": "前金を送る",
+        "depositBody": "見積もりに記載の方法で。",
+        "markPaid": "入金を確認します",
+        "markPaidBody": "それで枠が確保されます。",
+        "start": "{{stage}}を始めます",
+        "startWork": "制作を始めます",
+        "startBody": "ここに表示されるので確認できます。",
+        "reply": "見積もりに返信",
+        "replyBody": "了承の返事や、気になる点の質問をどうぞ。"
+      },
+      "progress": {
+        "title": "進み具合",
+        "state": {
+          "done": "完了",
+          "current": "いま",
+          "next": "この先"
+        },
+        "request": "依頼送信",
+        "quote": "見積もり",
+        "quoteAmount": "見積もり、{{amount}}",
+        "quoteComing": "まもなく届きます",
+        "waitingForOk": "あなたの承認待ち",
+        "working": "作業中",
+        "paidOn": "{{date}}に支払い済み",
+        "dueNow": "お支払い時期です",
+        "before": "{{stage}}の前",
+        "payment": {
+          "deposit": "前金、{{amount}}",
+          "final": "最終のお支払い、{{amount}}",
+          "middle": "お支払い、{{amount}}",
+          "only": "お支払い、{{amount}}"
+        },
+        "step": "{{count}}ステップ中{{step}}",
+        "showAll": "すべてのステップを表示"
+      },
+      "price": {
+        "noRush": "急ぎません",
+        "soon": "見積もりでお知らせ",
+        "paid": "支払い済み",
+        "paidOf": "{{total}}中{{paid}}",
+        "neededBy": "希望納期"
+      },
+      "quote": {
+        "title": "見積もり",
+        "sentTo": "{{date}}に{{email}}へ送りました。",
+        "inbox": "{{email}}へ送りました。",
+        "delivery": "納品",
+        "step": "{{stage}}で{{amount}}",
+        "howToPay": "支払い方法は見積もりのメールに書いてあります。"
+      },
+      "tied": {
+        "title": "この注文は別のメールアドレスに紐づいています",
+        "body": "{{email}}でサインインしています。"
+      },
+      "missing": {
+        "title": "この注文が見つかりません",
+        "body": "リンクが古いか、注文が削除された可能性があります。注文したメールアドレスでサインインすると、すべての注文を見られます。",
+        "signIn": "サインイン",
+        "back": "キューに戻る"
+      },
+      "failed": {
+        "title": "注文を読み込めませんでした",
+        "body": "接続を確認して、もう一度お試しください。",
+        "retry": "もう一度試す"
+      }
+    }
   },
   "commission": {
     "gallery": {

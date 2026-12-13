@@ -122,6 +122,7 @@ export class CommissionsController {
   }
 
   @Get('lookup/code/:code')
+  @UseGuards(OptionalAuthGuard)
   @ApiOperation({
     operationId: 'lookupCommissionByCode',
     summary: "Get a client's commission by their private access code",
@@ -129,8 +130,9 @@ export class CommissionsController {
   @ApiOkResponse({ type: CommissionPublicDetailDto })
   lookupByCode(
     @Param('code') code: string,
+    @OptionalCurrentUser() viewer: User | null,
   ): Promise<CommissionPublicDetailDto> {
-    return this.commissionsService.findByAccessCode(code);
+    return this.commissionsService.findByAccessCode(code, viewer);
   }
 
   @Post('lookup/code/:code/reference-assets')

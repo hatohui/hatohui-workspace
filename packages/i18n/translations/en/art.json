@@ -322,15 +322,11 @@
     }
   },
   "orders": {
-    "deliverables": "Final artwork",
     "deliveredAt": "Delivered on {{date}}",
     "backToQueue": "Queue",
     "greeting": "Hi {{name}}, here is your commission",
-    "position": "#{{position}} of {{total}} in the queue",
     "facts": {
-      "price": "Price",
-      "payment": "Payment",
-      "deadline": "Deadline"
+      "price": "Price"
     },
     "tabs": {
       "updates": "Updates",
@@ -354,11 +350,7 @@
     },
     "requestPost": "Request sent",
     "approval": {
-      "prompt": "The artist is asking you to approve this sketch.",
-      "changesHint": "Want changes? Leave a comment instead.",
-      "approve": "Approve sketch",
-      "approving": "Approving…",
-      "approved": "You approved this sketch on {{date}}."
+      "approving": "Approving…"
     },
     "addLink": "Add link",
     "addLinkLabel": "Or paste a link",
@@ -371,11 +363,129 @@
       "contact": "How to reach you",
       "contactHint": "Where the artist should contact you about this commission.",
       "contactSaved": "Saved. The artist will use this from now on.",
-      "contactValuePlaceholder": "Your handle or username",
-      "galleryPost": "Gallery posting",
-      "galleryPostHint": "Let the artist post the finished artwork in their gallery. Your name and details are never shown."
+      "contactValuePlaceholder": "Your handle or username"
     },
-    "purgeNotice": "Your chat, updates and uploaded files will be deleted on {{date}}. Save your final artwork before then."
+    "purgeNotice": "Your chat, updates and uploaded files will be deleted on {{date}}. Save your final artwork before then.",
+    "page": {
+      "stageNow": "{{stage}} stage",
+      "openQuote": "Open the quote",
+      "yourIdea": "Your idea",
+      "approvedOn": "You approved this {{title}} on {{date}}",
+      "sort": "Sort updates: {{order}}",
+      "galleryPost": "Let me post the finished artwork in my gallery",
+      "galleryPostHint": "Your name and details are never shown.",
+      "changes": {
+        "title": "What would you like changed?",
+        "close": "Close",
+        "addPictures": "Add pictures",
+        "sendTo": "Send to {{name}}",
+        "send": "Send"
+      },
+      "now": {
+        "yourTurn": "Your turn",
+        "update": "Update",
+        "reading": "I'm reading your request",
+        "readingBody": "Nothing to do yet. Your quote will come to {{email}}, with the price and what it includes.",
+        "lockIn": "Lock in your spot",
+        "lockInDeposit": "Your quote is in your inbox. Send the deposit it asks for and the slot is yours.",
+        "lockInReply": "Your quote is in your inbox. Reply to it to say yes and the slot is yours.",
+        "ready": "Your {{title}} is ready",
+        "readyBody": "Approve it and I will start the {{next}}. If something feels off, tell me what to change.",
+        "readyBodyLast": "Approve it and I will carry on. If something feels off, tell me what to change.",
+        "approve": "Approve {{title}}",
+        "approveAsIs": "Approve {{title}} as it is",
+        "approveFailed": "Couldn't approve it. Try again.",
+        "askChanges": "Ask for changes",
+        "changes": "I'm working on your changes",
+        "changesBody": "You asked: “{{request}}” The new version will show up here.",
+        "changesBodyPictures": "You sent pictures of what to change. The new version will show up here.",
+        "approved": "{{title}} approved. I'm on the {{stage}} now",
+        "approvedNoStage": "{{title}} approved",
+        "seeItHere": "You'll see it here when it's ready.",
+        "working": "I'm working on the {{stage}}",
+        "startingSoon": "Your spot is saved. I'll start soon",
+        "paymentDue": "A payment of {{amount}} is due",
+        "paymentDueBody": "How to pay is in your quote.",
+        "finished": "Your artwork is finished",
+        "finishedBody": "Send the final payment from your quote and I'll send the full-size files.",
+        "deliveredOn": "Delivered {{date}}",
+        "delivered": "Your artwork is here",
+        "deliveredBody": "Thank you for trusting me with this one, {{name}}.",
+        "download": "Download artwork",
+        "closed": {
+          "DECLINED": "This request was declined",
+          "CANCELLED": "This order was cancelled"
+        },
+        "closedBody": "You can still read everything below."
+      },
+      "next": {
+        "title": "What happens next",
+        "deposit": "Send the deposit",
+        "depositBody": "Using the details in your quote.",
+        "markPaid": "I mark it paid",
+        "markPaidBody": "Then the slot is yours.",
+        "start": "I start your {{stage}}",
+        "startWork": "I start your piece",
+        "startBody": "It shows up here for you to look at.",
+        "reply": "Reply to the quote",
+        "replyBody": "Say yes, or ask about anything in it."
+      },
+      "progress": {
+        "title": "Progress",
+        "state": {
+          "done": "Done",
+          "current": "Now",
+          "next": "Coming up"
+        },
+        "request": "Request sent",
+        "quote": "Quote",
+        "quoteAmount": "Quote, {{amount}}",
+        "quoteComing": "Coming soon",
+        "waitingForOk": "Waiting for your OK",
+        "working": "In progress",
+        "paidOn": "Paid {{date}}",
+        "dueNow": "Due now",
+        "before": "Before {{stage}}",
+        "payment": {
+          "deposit": "Deposit, {{amount}}",
+          "final": "Final payment, {{amount}}",
+          "middle": "Payment, {{amount}}",
+          "only": "Payment, {{amount}}"
+        },
+        "step": "Step {{step}} of {{count}}",
+        "showAll": "Show every step"
+      },
+      "price": {
+        "noRush": "No rush",
+        "soon": "With the quote",
+        "paid": "Paid",
+        "paidOf": "{{paid}} of {{total}}",
+        "neededBy": "Needed by"
+      },
+      "quote": {
+        "title": "Your quote",
+        "sentTo": "Sent to {{email}} on {{date}}.",
+        "inbox": "Sent to {{email}}.",
+        "delivery": "Delivery",
+        "step": "{{amount}} at {{stage}}",
+        "howToPay": "How to pay is in the quote email."
+      },
+      "tied": {
+        "title": "This order is tied to another email",
+        "body": "You are signed in as {{email}}."
+      },
+      "missing": {
+        "title": "I can't find this order",
+        "body": "The link may be old, or the order was removed. Sign in with the email you ordered with to see all your orders.",
+        "signIn": "Sign in",
+        "back": "Back to queue"
+      },
+      "failed": {
+        "title": "Your order didn't load",
+        "body": "Check your connection and try again.",
+        "retry": "Try again"
+      }
+    }
   },
   "commission": {
     "gallery": {

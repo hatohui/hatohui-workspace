@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  ApiError,
   useLookupCommissionByCode,
   useAddClientCommissionNote,
   useApproveCommissionProgress,
@@ -8,6 +9,7 @@ import {
   getCommissionProgressByCodeQueryKey,
 } from '@hatohui/models';
 import { useQueryClient } from '@tanstack/react-query';
+import { HTTP_NOT_FOUND } from '@/constants/queue';
 import type { CommentInput } from './useCommentComposer';
 
 export function useCommissionCodeLookup(code: string) {
@@ -21,7 +23,9 @@ export function useCommissionCodeLookup(code: string) {
       queryKey: getCommissionProgressByCodeQueryKey(code),
     });
 
-  const detailQuery = useLookupCommissionByCode(code);
+  const detailQuery = useLookupCommissionByCode(code, {
+    query: { retry: false },
+  });
   const addNote = useAddClientCommissionNote({
     mutation: { onSuccess: invalidate },
   });
@@ -34,6 +38,12 @@ export function useCommissionCodeLookup(code: string) {
   return {
     commission: detailQuery.data?.data,
     isLoading: detailQuery.isPending,
+    isMissing:
+      detailQuery.error instanceof ApiError &&
+      detailQuery.error.status === HTTP_NOT_FOUND,
+    hasFailed: detailQuery.isError,
+    isRetrying: detailQuery.isFetching,
+    retry: () => void detailQuery.refetch(),
 
     addNote: async (input: CommentInput, progressId?: string) => {
       await addNote.mutateAsync({ code, data: { ...input, progressId } });

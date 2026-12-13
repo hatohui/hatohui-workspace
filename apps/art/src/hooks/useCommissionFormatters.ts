@@ -10,6 +10,15 @@ export function useCommissionFormatters() {
     date: (value: string | null) =>
       value ? new Date(value).toLocaleDateString(i18n.language) : EMPTY_VALUE,
 
+    /** "Dec 8": day and month only, for dates close to now. */
+    shortDate: (value: string | null) =>
+      value
+        ? new Date(value).toLocaleDateString(i18n.language, {
+            month: 'short',
+            day: 'numeric',
+          })
+        : EMPTY_VALUE,
+
     dateTime: (value: string | null) =>
       value
         ? new Date(value).toLocaleString(i18n.language, {

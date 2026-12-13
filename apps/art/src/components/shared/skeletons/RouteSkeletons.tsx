@@ -6,6 +6,8 @@ import { GallerySkeletonGrid } from '@/components/gallery/GallerySkeletonGrid';
 import { GalleryTagSkeleton } from '@/components/gallery/GalleryTagSkeleton';
 import { OrderFormSkeleton } from '@/components/commission/order/OrderFormSkeleton';
 import { QueueColumnsSkeleton } from '@/components/queue/QueueBoard';
+import { ClientOrderSkeleton } from '@/components/orders/ClientOrderSkeleton';
+import { ORDER_PAGE_MAIN_CLASS } from '@/constants/queue';
 import { HeaderSkeleton } from './SkeletonParts';
 import { LoadingRegion } from './LoadingRegion';
 
@@ -109,12 +111,8 @@ export function QueuePageSkeleton() {
 /** A client's order page. */
 export function OrderPageSkeleton() {
   return (
-    <main className="mx-auto max-w-2xl px-6 py-10">
-      <LoadingRegion className="space-y-4">
-        <Skeleton className="h-10 w-2/3" />
-        <Skeleton className="h-24 w-full rounded-xl" />
-        <Skeleton className="h-64 w-full rounded-xl" />
-      </LoadingRegion>
+    <main className={ORDER_PAGE_MAIN_CLASS}>
+      <ClientOrderSkeleton />
     </main>
   );
 }
