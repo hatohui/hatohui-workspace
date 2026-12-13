@@ -12,6 +12,7 @@ export type CommissionStatus = typeof CommissionStatus[keyof typeof CommissionSt
 export const CommissionStatus = {
   PENDING: 'PENDING',
   ACCEPTED: 'ACCEPTED',
+  IN_PROGRESS: 'IN_PROGRESS',
   DECLINED: 'DECLINED',
   NOT_YET_STARTED: 'NOT_YET_STARTED',
   QUEUED: 'QUEUED',

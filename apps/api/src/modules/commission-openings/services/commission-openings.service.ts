@@ -21,6 +21,7 @@ import {
 /// theirs back.
 const SLOT_TAKEN_STATUSES: CommissionStatus[] = [
   CommissionStatus.ACCEPTED,
+  CommissionStatus.IN_PROGRESS,
   CommissionStatus.NOT_YET_STARTED,
   CommissionStatus.QUEUED,
   CommissionStatus.SKETCH,

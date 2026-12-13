@@ -5061,6 +5061,7 @@
               "enum": [
                 "PENDING",
                 "ACCEPTED",
+                "IN_PROGRESS",
                 "DECLINED",
                 "NOT_YET_STARTED",
                 "QUEUED",
@@ -6827,16 +6828,16 @@
         ]
       }
     },
-    "/commission-types": {
+    "/commissions/{id}/plan": {
       "get": {
-        "operationId": "commissionTypes",
+        "operationId": "orderPlan",
         "parameters": [
           {
-            "name": "includeInactive",
-            "required": false,
-            "in": "query",
+            "name": "id",
+            "required": true,
+            "in": "path",
             "schema": {
-              "type": "boolean"
+              "type": "string"
             }
           }
         ],
@@ -6846,57 +6847,24 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/CommissionTypeDto"
-                  }
+                  "$ref": "#/components/schemas/OrderPlanDto"
                 }
               }
             }
           }
         },
-        "summary": "List the platform commission-type catalog (active only unless includeInactive=true)",
+        "summary": "One of your orders' stages and payment steps",
         "tags": [
-          "commission-types"
+          "commission-plan"
         ]
-      },
+      }
+    },
+    "/commissions/{id}/plan/start": {
       "post": {
-        "operationId": "createCommissionType",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpsertCommissionTypeDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CommissionTypeDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Add a commission type to the platform catalog (also creates/reuses its linked Tag)",
-        "tags": [
-          "commission-types"
-        ]
-      }
-    },
-    "/commission-types/by-artist/{artistId}": {
-      "get": {
-        "operationId": "commissionTypesByArtist",
+        "operationId": "startOrderWork",
         "parameters": [
           {
-            "name": "artistId",
+            "name": "id",
             "required": true,
             "in": "path",
             "schema": {
@@ -6910,49 +6878,52 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/CommissionTypeDto"
-                  }
+                  "$ref": "#/components/schemas/OrderPlanDto"
                 }
               }
             }
           }
         },
-        "summary": "List one artist's enabled commission types (public storefront view)",
+        "summary": "Copy your stages and payment steps onto the order if needed and start its first stage",
         "tags": [
-          "commission-types"
+          "commission-plan"
         ]
       }
     },
-    "/commission-types/mine": {
-      "get": {
-        "operationId": "myCommissionTypes",
-        "parameters": [],
+    "/commissions/{id}/plan/finish-stage": {
+      "post": {
+        "operationId": "finishOrderStage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ArtistCommissionTypeDto"
-                  }
+                  "$ref": "#/components/schemas/OrderPlanDto"
                 }
               }
             }
           }
         },
-        "summary": "List the catalog joined with your own enablement of each entry",
+        "summary": "Mark the current stage done and start the next one",
         "tags": [
-          "commission-types"
+          "commission-plan"
         ]
       }
     },
-    "/commission-types/{id}/enable": {
-      "put": {
-        "operationId": "setArtistCommissionTypeEnabled",
+    "/commissions/{id}/plan/stages": {
+      "post": {
+        "operationId": "addOrderStage",
         "parameters": [
           {
             "name": "id",
@@ -6968,7 +6939,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpsertArtistCommissionTypeDto"
+                "$ref": "#/components/schemas/AddOrderStageDto"
               }
             }
           }
@@ -6979,24 +6950,32 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ArtistCommissionTypeDto"
+                  "$ref": "#/components/schemas/OrderPlanDto"
                 }
               }
             }
           }
         },
-        "summary": "Enable/disable a catalog type for yourself, and set its order",
+        "summary": "Add a stage to this order only",
         "tags": [
-          "commission-types"
+          "commission-plan"
         ]
       }
     },
-    "/commission-types/{id}": {
-      "put": {
-        "operationId": "updateCommissionType",
+    "/commissions/{id}/plan/stages/{stageId}": {
+      "patch": {
+        "operationId": "updateOrderStage",
         "parameters": [
           {
             "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stageId",
             "required": true,
             "in": "path",
             "schema": {
@@ -7009,7 +6988,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpsertCommissionTypeDto"
+                "$ref": "#/components/schemas/UpdateOrderStageDto"
               }
             }
           }
@@ -7020,19 +6999,107 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CommissionTypeDto"
+                  "$ref": "#/components/schemas/OrderPlanDto"
                 }
               }
             }
           }
         },
-        "summary": "Update a catalog commission type",
+        "summary": "Rename, skip or bring back a stage on this order",
         "tags": [
-          "commission-types"
+          "commission-plan"
+        ]
+      }
+    },
+    "/commissions/{id}/plan/stages/{stageId}/current": {
+      "post": {
+        "operationId": "moveOrderToStage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPlanDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Make a stage the one being worked on",
+        "tags": [
+          "commission-plan"
+        ]
+      }
+    },
+    "/commissions/{id}/plan/payments/{paymentId}/paid": {
+      "post": {
+        "operationId": "markOrderPaymentPaid",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "paymentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarkPaymentPaidDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPlanDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Mark a payment step paid",
+        "tags": [
+          "commission-plan"
         ]
       },
       "delete": {
-        "operationId": "deleteCommissionType",
+        "operationId": "markOrderPaymentUnpaid",
         "parameters": [
           {
             "name": "id",
@@ -7041,16 +7108,31 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "paymentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
-          "204": {
-            "description": ""
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPlanDto"
+                }
+              }
+            }
           }
         },
-        "summary": "Remove a commission type from the platform catalog",
+        "summary": "Mark a payment step not paid",
         "tags": [
-          "commission-types"
+          "commission-plan"
         ]
       }
     },
@@ -7296,6 +7378,233 @@
         "summary": "Dismiss an idea",
         "tags": [
           "commission-stages"
+        ]
+      }
+    },
+    "/commission-types": {
+      "get": {
+        "operationId": "commissionTypes",
+        "parameters": [
+          {
+            "name": "includeInactive",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CommissionTypeDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List the platform commission-type catalog (active only unless includeInactive=true)",
+        "tags": [
+          "commission-types"
+        ]
+      },
+      "post": {
+        "operationId": "createCommissionType",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertCommissionTypeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommissionTypeDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a commission type to the platform catalog (also creates/reuses its linked Tag)",
+        "tags": [
+          "commission-types"
+        ]
+      }
+    },
+    "/commission-types/by-artist/{artistId}": {
+      "get": {
+        "operationId": "commissionTypesByArtist",
+        "parameters": [
+          {
+            "name": "artistId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CommissionTypeDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List one artist's enabled commission types (public storefront view)",
+        "tags": [
+          "commission-types"
+        ]
+      }
+    },
+    "/commission-types/mine": {
+      "get": {
+        "operationId": "myCommissionTypes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ArtistCommissionTypeDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List the catalog joined with your own enablement of each entry",
+        "tags": [
+          "commission-types"
+        ]
+      }
+    },
+    "/commission-types/{id}/enable": {
+      "put": {
+        "operationId": "setArtistCommissionTypeEnabled",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertArtistCommissionTypeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtistCommissionTypeDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Enable/disable a catalog type for yourself, and set its order",
+        "tags": [
+          "commission-types"
+        ]
+      }
+    },
+    "/commission-types/{id}": {
+      "put": {
+        "operationId": "updateCommissionType",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertCommissionTypeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommissionTypeDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Update a catalog commission type",
+        "tags": [
+          "commission-types"
+        ]
+      },
+      "delete": {
+        "operationId": "deleteCommissionType",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Remove a commission type from the platform catalog",
+        "tags": [
+          "commission-types"
         ]
       }
     },
@@ -14930,6 +15239,7 @@
             "enum": [
               "PENDING",
               "ACCEPTED",
+              "IN_PROGRESS",
               "DECLINED",
               "NOT_YET_STARTED",
               "QUEUED",
@@ -15284,6 +15594,7 @@
             "enum": [
               "PENDING",
               "ACCEPTED",
+              "IN_PROGRESS",
               "DECLINED",
               "NOT_YET_STARTED",
               "QUEUED",
@@ -15612,6 +15923,7 @@
         "enum": [
           "PENDING",
           "ACCEPTED",
+          "IN_PROGRESS",
           "DECLINED",
           "NOT_YET_STARTED",
           "QUEUED",
@@ -15887,6 +16199,7 @@
             "enum": [
               "PENDING",
               "ACCEPTED",
+              "IN_PROGRESS",
               "DECLINED",
               "NOT_YET_STARTED",
               "QUEUED",
@@ -16077,6 +16390,7 @@
             "enum": [
               "PENDING",
               "ACCEPTED",
+              "IN_PROGRESS",
               "DECLINED",
               "NOT_YET_STARTED",
               "QUEUED",
@@ -16280,6 +16594,7 @@
             "enum": [
               "PENDING",
               "ACCEPTED",
+              "IN_PROGRESS",
               "DECLINED",
               "NOT_YET_STARTED",
               "QUEUED",
@@ -16296,6 +16611,7 @@
             "enum": [
               "PENDING",
               "ACCEPTED",
+              "IN_PROGRESS",
               "DECLINED",
               "NOT_YET_STARTED",
               "QUEUED",
@@ -16364,6 +16680,7 @@
             "enum": [
               "PENDING",
               "ACCEPTED",
+              "IN_PROGRESS",
               "DECLINED",
               "NOT_YET_STARTED",
               "QUEUED",
@@ -16613,6 +16930,7 @@
             "enum": [
               "PENDING",
               "ACCEPTED",
+              "IN_PROGRESS",
               "DECLINED",
               "NOT_YET_STARTED",
               "QUEUED",
@@ -17547,6 +17865,7 @@
             "enum": [
               "PENDING",
               "ACCEPTED",
+              "IN_PROGRESS",
               "DECLINED",
               "NOT_YET_STARTED",
               "QUEUED",
@@ -18028,144 +18347,235 @@
           "fields"
         ]
       },
-      "CommissionTypeDto": {
+      "PaymentStatus": {
+        "type": "string",
+        "enum": [
+          "NOT_YET",
+          "REQUESTED",
+          "PARTIAL",
+          "FULL"
+        ],
+        "description": "From the steps; null when there are none"
+      },
+      "OrderStageState": {
+        "type": "string",
+        "enum": [
+          "DONE",
+          "CURRENT",
+          "NEXT",
+          "SKIPPED"
+        ]
+      },
+      "OrderStageDto": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string"
           },
           "key": {
-            "type": "string",
-            "example": "ICON",
-            "description": "Internal slug, derived from label at creation"
+            "type": "string"
           },
           "label": {
-            "type": "string",
-            "example": "Icon"
+            "type": "string"
           },
-          "no": {
+          "days": {
             "type": "number",
-            "description": "Display order, ascending"
+            "nullable": true,
+            "description": "Typical working days"
           },
-          "active": {
-            "type": "boolean",
-            "description": "Whether this type exists in the platform catalog at all"
+          "position": {
+            "type": "number"
           },
-          "tagId": {
+          "startedAt": {
             "type": "string",
             "nullable": true
           },
-          "tagName": {
+          "doneAt": {
             "type": "string",
-            "nullable": true,
-            "description": "Name of the linked Tag, used for gallery filtering"
+            "nullable": true
           },
-          "createdAt": {
-            "type": "string"
-          },
-          "updatedAt": {
-            "type": "string"
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderStageState"
+              }
+            ]
           }
         },
         "required": [
           "id",
           "key",
           "label",
-          "no",
-          "active",
-          "tagId",
-          "tagName",
-          "createdAt",
-          "updatedAt"
+          "days",
+          "position",
+          "startedAt",
+          "doneAt",
+          "state"
         ]
       },
-      "ArtistCommissionTypeDto": {
+      "PaymentAmountMode": {
+        "type": "string",
+        "enum": [
+          "PERCENT",
+          "FIXED"
+        ]
+      },
+      "OrderPaymentDto": {
         "type": "object",
         "properties": {
           "id": {
-            "type": "string",
-            "nullable": true,
-            "description": "Id of the ArtistCommissionType row, null if never enabled"
-          },
-          "commissionTypeId": {
             "type": "string"
           },
-          "key": {
+          "stageId": {
             "type": "string",
-            "example": "ICON"
+            "nullable": true,
+            "description": "The stage it is due at; null means before delivery"
           },
-          "label": {
+          "stageLabel": {
             "type": "string",
-            "example": "Icon"
+            "nullable": true,
+            "description": "Label of that stage; null means before delivery"
           },
-          "no": {
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentAmountMode"
+              }
+            ]
+          },
+          "value": {
             "type": "number",
-            "description": "Display order, ascending"
+            "description": "Percent, or a sum in the currency's smallest unit"
           },
-          "enabled": {
+          "amount": {
+            "type": "number",
+            "description": "What is owed, in the currency's smallest unit"
+          },
+          "paidAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "isDue": {
             "type": "boolean",
-            "description": "Whether the artist has this type turned on"
-          },
-          "optionCount": {
-            "type": "number",
-            "description": "How many options the artist has configured under this type"
-          },
-          "startingPrice": {
-            "type": "number",
-            "nullable": true,
-            "description": "Lowest priced option's price in the artist's currency's smallest unit; null when nothing under this type is priced yet"
-          },
-          "tagName": {
-            "type": "string",
-            "nullable": true,
-            "description": "Gallery tag whose images show as examples for this type on the request form"
+            "description": "Whether the order has reached its stage"
           }
         },
         "required": [
           "id",
-          "commissionTypeId",
-          "key",
-          "label",
-          "no",
-          "enabled",
-          "optionCount",
-          "startingPrice",
-          "tagName"
+          "stageId",
+          "stageLabel",
+          "mode",
+          "value",
+          "amount",
+          "paidAt",
+          "note",
+          "isDue"
         ]
       },
-      "UpsertArtistCommissionTypeDto": {
+      "OrderPlanDto": {
         "type": "object",
         "properties": {
-          "active": {
-            "type": "boolean"
+          "commissionId": {
+            "type": "string"
           },
-          "no": {
-            "type": "number"
+          "planned": {
+            "type": "boolean",
+            "description": "Whether stages were copied onto the order"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "currentStageId": {
+            "type": "string",
+            "nullable": true,
+            "description": "The stage being worked on; null before work or once all are done"
+          },
+          "allDone": {
+            "type": "boolean",
+            "description": "Work started and every stage is done or skipped"
+          },
+          "total": {
+            "type": "number",
+            "description": "Sum of the steps, in the currency's smallest unit"
+          },
+          "paid": {
+            "type": "number",
+            "description": "Sum of paid steps, in the currency's smallest unit"
+          },
+          "paymentStatus": {
+            "nullable": true,
+            "description": "From the steps; null when there are none",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentStatus"
+              }
+            ]
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderStageDto"
+            }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderPaymentDto"
+            }
           }
         },
         "required": [
-          "active"
+          "commissionId",
+          "planned",
+          "currency",
+          "currentStageId",
+          "allDone",
+          "total",
+          "paid",
+          "paymentStatus",
+          "stages",
+          "payments"
         ]
       },
-      "UpsertCommissionTypeDto": {
+      "AddOrderStageDto": {
         "type": "object",
         "properties": {
           "label": {
+            "type": "string"
+          },
+          "afterStageId": {
             "type": "string",
-            "example": "Icon"
-          },
-          "no": {
-            "type": "number",
-            "default": 0
-          },
-          "active": {
-            "type": "boolean",
-            "default": true
+            "nullable": true,
+            "description": "Stage to add it after; null or left out adds it first"
           }
         },
         "required": [
           "label"
         ]
+      },
+      "UpdateOrderStageDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "skipped": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MarkPaymentPaidDto": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "description": "Such as how it was paid"
+          }
+        }
       },
       "StageDto": {
         "type": "object",
@@ -18197,13 +18607,6 @@
           "description",
           "days",
           "active"
-        ]
-      },
-      "PaymentAmountMode": {
-        "type": "string",
-        "enum": [
-          "PERCENT",
-          "FIXED"
         ]
       },
       "PaymentStepDto": {
@@ -18471,6 +18874,145 @@
           "finishedOrders",
           "limitReached",
           "failed"
+        ]
+      },
+      "CommissionTypeDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "example": "ICON",
+            "description": "Internal slug, derived from label at creation"
+          },
+          "label": {
+            "type": "string",
+            "example": "Icon"
+          },
+          "no": {
+            "type": "number",
+            "description": "Display order, ascending"
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether this type exists in the platform catalog at all"
+          },
+          "tagId": {
+            "type": "string",
+            "nullable": true
+          },
+          "tagName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Name of the linked Tag, used for gallery filtering"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "label",
+          "no",
+          "active",
+          "tagId",
+          "tagName",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "ArtistCommissionTypeDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true,
+            "description": "Id of the ArtistCommissionType row, null if never enabled"
+          },
+          "commissionTypeId": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "example": "ICON"
+          },
+          "label": {
+            "type": "string",
+            "example": "Icon"
+          },
+          "no": {
+            "type": "number",
+            "description": "Display order, ascending"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the artist has this type turned on"
+          },
+          "optionCount": {
+            "type": "number",
+            "description": "How many options the artist has configured under this type"
+          },
+          "startingPrice": {
+            "type": "number",
+            "nullable": true,
+            "description": "Lowest priced option's price in the artist's currency's smallest unit; null when nothing under this type is priced yet"
+          },
+          "tagName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Gallery tag whose images show as examples for this type on the request form"
+          }
+        },
+        "required": [
+          "id",
+          "commissionTypeId",
+          "key",
+          "label",
+          "no",
+          "enabled",
+          "optionCount",
+          "startingPrice",
+          "tagName"
+        ]
+      },
+      "UpsertArtistCommissionTypeDto": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "no": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "active"
+        ]
+      },
+      "UpsertCommissionTypeDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "example": "Icon"
+          },
+          "no": {
+            "type": "number",
+            "default": 0
+          },
+          "active": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "label"
         ]
       },
       "ProjectArtworkDto": {

@@ -10,6 +10,7 @@ import {
   useDeliverCommission,
   useCreateCommissionNote,
   getCommissionQueryKey,
+  getOrderPlanQueryKey,
   type UpdateCommissionStatusDtoStatus,
   type UpdatePaymentStatusDtoPaymentStatus,
   type CreateCommentDtoVisibility,
@@ -21,7 +22,10 @@ import type { CommissionStepKey } from '@/constants/commission';
 export function useCommissionDetail(id: string) {
   const queryClient = useQueryClient();
   const invalidate = () =>
-    queryClient.invalidateQueries({ queryKey: getCommissionQueryKey(id) });
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: getCommissionQueryKey(id) }),
+      queryClient.invalidateQueries({ queryKey: getOrderPlanQueryKey(id) }),
+    ]);
 
   const commissionQuery = useCommission(id);
   const updateStatus = useUpdateCommissionStatus({

@@ -6,6 +6,7 @@ import {
 import { Database } from '@/infra/db';
 import { Storage } from '@/infra/storage';
 import { AssetsService } from '@/modules/assets/services/assets.service';
+import { OrderPlanService } from '@/modules/commission-plan/services/order-plan.service';
 import { CommissionAttachmentsService } from '@/modules/commission-attachments/services/commission-attachments.service';
 import {
   CommissionStatus,
@@ -32,6 +33,7 @@ export class CommissionProgressService {
     private readonly storage: Storage,
     private readonly assets: AssetsService,
     private readonly attachments: CommissionAttachmentsService,
+    private readonly orderPlan: OrderPlanService,
   ) {}
 
   /// Full timeline for the owning artist — includes INTERNAL entries.
@@ -155,6 +157,7 @@ export class CommissionProgressService {
         where: { commissionId: dto.commissionId },
         data: { deliveredAt: new Date() },
       });
+      await this.orderPlan.finishAll(dto.commissionId);
     }
     return toDto(row);
   }
@@ -198,6 +201,7 @@ export class CommissionProgressService {
       where: { commissionId: existing.commissionId },
       data: { deliveredAt: new Date() },
     });
+    await this.orderPlan.finishAll(existing.commissionId);
     if (projectId)
       await this.linkImagesToProject(artistId, projectId, row.images);
     return toDto(row);

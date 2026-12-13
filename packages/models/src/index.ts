@@ -25,6 +25,7 @@ export * from './generated/artist-dashboard/artist-dashboard';
 export * from './generated/travel/travel';
 export * from './generated/order-forms/order-forms';
 export * from './generated/commission-stages/commission-stages';
+export * from './generated/commission-plan/commission-plan';
 export * from './generated/schemas';
 export {
   setApiBaseUrl,

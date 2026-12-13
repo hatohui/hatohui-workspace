@@ -1,4 +1,4 @@
-import { CommissionDetailAdmin } from '@/components/commission/CommissionDetailAdmin';
+import { ArtistOrderPage } from '@/components/order-detail/ArtistOrderPage';
 
 export default async function CommissionDetailPage({
   params,
@@ -6,5 +6,5 @@ export default async function CommissionDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  return <CommissionDetailAdmin id={id} />;
+  return <ArtistOrderPage id={id} />;
 }

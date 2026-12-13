@@ -22,6 +22,7 @@ export const COMMISSION_STEP_KEYS = [
 export type CommissionStepKey = (typeof COMMISSION_STEP_KEYS)[number];
 
 export const QUEUE_STATUSES: CommissionStatus[] = [
+  CommissionStatus.IN_PROGRESS,
   CommissionStatus.NOT_YET_STARTED,
   CommissionStatus.QUEUED,
   CommissionStatus.SKETCH,
@@ -41,6 +42,7 @@ export const CLIENT_PASSCODE_STATUSES: CommissionStatus[] = [
 ];
 
 export const QUEUE_WORK_ORDER: CommissionStatus[] = [
+  CommissionStatus.IN_PROGRESS,
   CommissionStatus.ONGOING,
   CommissionStatus.CONFIRMED,
   CommissionStatus.SKETCH,

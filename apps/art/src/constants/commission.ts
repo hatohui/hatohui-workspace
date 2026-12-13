@@ -13,6 +13,7 @@ export const PAYMENT_STATUS_OPTIONS = Object.values(CommissionDtoPaymentStatus);
 
 export const COMMISSION_KANBAN_COLUMNS: CommissionDtoStatus[] = [
   CommissionDtoStatus.ACCEPTED,
+  CommissionDtoStatus.IN_PROGRESS,
   CommissionDtoStatus.NOT_YET_STARTED,
   CommissionDtoStatus.QUEUED,
   CommissionDtoStatus.SKETCH,
@@ -98,6 +99,7 @@ export const EMPTY_COMMISSION_IDEA: { type: string; content: never[] } = {
 export const COMMISSION_STATUS_TONES: Record<CommissionDtoStatus, string> = {
   PENDING: 'bg-primary/10 text-primary',
   ACCEPTED: 'bg-secondary text-secondary-foreground',
+  IN_PROGRESS: 'bg-tint-coral text-accent-foreground',
   DECLINED: 'bg-muted text-muted-foreground',
   NOT_YET_STARTED: 'bg-secondary text-secondary-foreground',
   QUEUED: 'bg-secondary text-secondary-foreground',

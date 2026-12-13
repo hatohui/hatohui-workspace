@@ -13,6 +13,8 @@ export function useProgressPostForm(
   create: (
     data: Omit<CreateCommissionProgressDto, 'commissionId'>,
   ) => Promise<unknown>,
+  /** Used as the title when the artist leaves it empty. */
+  defaultTitle?: string,
 ) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -32,7 +34,7 @@ export function useProgressPostForm(
     try {
       const uploaded = await Promise.all(files.map((file) => upload(file)));
       await create({
-        title: title.trim() || undefined,
+        title: title.trim() || defaultTitle || undefined,
         description: description.trim() || undefined,
         images: uploaded.map((image) => image.key),
         visibility,
