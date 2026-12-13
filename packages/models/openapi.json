@@ -7054,6 +7054,101 @@
         ]
       }
     },
+    "/commission-stages/mine": {
+      "get": {
+        "operationId": "myStagePlan",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the shared list",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StagePlanDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The stages and payment steps a commission type follows",
+        "tags": [
+          "commission-stages"
+        ]
+      },
+      "put": {
+        "operationId": "saveStagePlan",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the shared list",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveStagePlanDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StagePlanDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Save every stage and payment step, in order; for a type this makes the type's own list",
+        "tags": [
+          "commission-stages"
+        ]
+      },
+      "delete": {
+        "operationId": "useSharedStagePlan",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": true,
+            "in": "query",
+            "description": "Leave out for the shared list",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Delete a type's own list so it follows the shared one again",
+        "tags": [
+          "commission-stages"
+        ]
+      }
+    },
     "/projects": {
       "get": {
         "operationId": "projects",
@@ -17920,6 +18015,136 @@
         },
         "required": [
           "label"
+        ]
+      },
+      "StageDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Stable key payment steps point at; never \"delivery\""
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "days": {
+            "type": "number",
+            "nullable": true,
+            "description": "Typical working days"
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Off stages are left out of new orders"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "description",
+          "days",
+          "active"
+        ]
+      },
+      "PaymentAmountMode": {
+        "type": "string",
+        "enum": [
+          "PERCENT",
+          "FIXED"
+        ]
+      },
+      "PaymentStepDto": {
+        "type": "object",
+        "properties": {
+          "stageKey": {
+            "type": "string",
+            "description": "A stage key, or \"delivery\""
+          },
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentAmountMode"
+              }
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "description": "Percent of the quote, or a sum in the currency's smallest unit"
+          }
+        },
+        "required": [
+          "stageKey",
+          "mode",
+          "amount"
+        ]
+      },
+      "StagePlanDto": {
+        "type": "object",
+        "properties": {
+          "commissionTypeId": {
+            "type": "string",
+            "nullable": true,
+            "description": "The type asked for, or null for the shared list"
+          },
+          "ownList": {
+            "type": "boolean",
+            "description": "Whether this type has its own list rather than the shared one"
+          },
+          "isStarter": {
+            "type": "boolean",
+            "description": "True until the artist saves a list; the stages are a starter"
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StageDto"
+            }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaymentStepDto"
+            }
+          },
+          "sharedTypeIds": {
+            "description": "The artist's types that use the shared list",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "commissionTypeId",
+          "ownList",
+          "isStarter",
+          "stages",
+          "payments",
+          "sharedTypeIds"
+        ]
+      },
+      "SaveStagePlanDto": {
+        "type": "object",
+        "properties": {
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StageDto"
+            }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaymentStepDto"
+            }
+          }
+        },
+        "required": [
+          "stages",
+          "payments"
         ]
       },
       "ProjectArtworkDto": {

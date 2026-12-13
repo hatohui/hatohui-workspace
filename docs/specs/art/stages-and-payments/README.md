@@ -96,3 +96,27 @@ requires.
 - Order detail: stage tracker the artist moves forward, payment panel with
   "mark paid".
 - Client order page: stage tracker and payment steps.
+
+## What is built (stage and payment editor)
+
+- `ArtistStage` and `PaymentPolicyStep` exist, with `key`, `description` and
+  `days` on stages so the editor can show "~3 days" and payments can point at
+  a stage by key. `label` on payment steps is left out for now.
+- `GET / PUT / DELETE /commission-stages/mine?commissionTypeId=` read, replace
+  and drop a list. A type with no rows of its own follows the shared list
+  (`commissionTypeId` null); an artist with no rows at all sees a starter list
+  (Sketch, Line art, Flat colours, Rendering; 50% at Sketch, 50% at delivery)
+  until the first save.
+- The editor is the "Stages and payments" tab of Order forms. It saves on its
+  own after a pause and is not part of form publishing, but publishing waits
+  while percent steps add up to more or less than 100%. With a fixed sum in the
+  plan, only going over 100% stops publishing, since the share depends on the
+  quote.
+- A type on the shared list edits that list. "Make its own copy" forks it for
+  the type; "Use the shared list" deletes the type's own rows after a confirm.
+- Switching a stage off keeps it in the list for orders already using it and
+  leaves it out of new ones.
+- Still to come: AI suggestions and real durations
+  ([`../ai-suggestions/`](../ai-suggestions/README.md)), and the order
+  snapshots (`CommissionStage`, `CommissionPayment`) with the status migration,
+  which arrive with the artist and client order pages.

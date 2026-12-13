@@ -28,6 +28,7 @@ import { CommissionsModule } from '@/modules/commissions/commissions.module';
 import { CommissionTypesModule } from '@/modules/commission-types/commission-types.module';
 import { CommissionPricingModule } from '@/modules/commission-pricing/commission-pricing.module';
 import { OrderFormsModule } from '@/modules/order-forms/order-forms.module';
+import { CommissionStagesModule } from '@/modules/commission-stages/commission-stages.module';
 import { ProjectsModule } from '@/modules/projects/projects.module';
 import { CommissionOpeningsModule } from '@/modules/commission-openings/commission-openings.module';
 import { ArtistDashboardModule } from '@/modules/artist-dashboard/artist-dashboard.module';
@@ -91,6 +92,7 @@ import { AiModule } from '@/modules/ai/ai.module';
     CommissionTypesModule,
     CommissionPricingModule,
     OrderFormsModule,
+    CommissionStagesModule,
     ProjectsModule,
     CommissionOpeningsModule,
     ArtistDashboardModule,

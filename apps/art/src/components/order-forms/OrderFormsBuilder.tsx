@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { arrayMove } from '@dnd-kit/sortable';
 import { Check, Send, Undo2 } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
@@ -22,6 +22,7 @@ import {
 } from '@/hooks/useOrderFormBuilder';
 import { useOrderFormMoney } from '@/hooks/useOrderFormMoney';
 import { useOrderFormScopes } from '@/hooks/useOrderFormScopes';
+import { useStagePlan } from '@/hooks/useStagePlan';
 import {
   duplicateField,
   newChoice,
@@ -32,6 +33,7 @@ import {
   type BuilderField,
   type QuestionStyle,
 } from '@/lib/order-form-builder';
+import { blocksPublishing } from '@/lib/stage-plan';
 import type { QuestionActions } from './OrderFormQuestionEditor';
 import { OrderFormNoForm } from './OrderFormNoForm';
 import { OrderFormPreview } from './OrderFormPreview';
@@ -40,7 +42,9 @@ import { OrderFormPublishDialog } from './OrderFormPublishDialog';
 import { OrderFormQuestionList } from './OrderFormQuestionList';
 import { OrderFormSaveStatus } from './OrderFormSaveStatus';
 import { OrderFormSegmented } from './OrderFormSegmented';
+import { OrderFormTabs, type BuilderTab } from './OrderFormTabs';
 import { OrderFormTypeChips } from './OrderFormTypeChips';
+import { StagePlanEditor } from './stages/StagePlanEditor';
 
 type Mode = 'edit' | 'preview';
 
@@ -77,14 +81,20 @@ export function OrderFormsBuilder() {
   const starter = useStartTypeForm(scopes.artistId);
   const labels = useCommissionPriceLabels(scopes.catalog);
   const money = useOrderFormMoney(scopes.catalog.currency);
+  const stagePlan = useStagePlan(scope, !scopes.isLoading && ownForm);
+  const panelId = useId();
 
   const [mode, setMode] = useState<Mode>('edit');
+  const [tab, setTab] = useState<BuilderTab>('questions');
   const [openKey, setOpenKey] = useState<string | null>(null);
   const [focusKey, setFocusKey] = useState<string | null>(null);
   const [publishOpen, setPublishOpen] = useState(false);
   const [publishFailed, setPublishFailed] = useState(false);
   const [startFailed, setStartFailed] = useState(false);
-  const { doc, change, undo, undoLabel } = builder;
+  const { doc, change } = builder;
+  const onStages = tab === 'stages';
+  const undo = onStages ? stagePlan.undo : builder.undo;
+  const undoLabel = onStages ? stagePlan.undoLabel : builder.undoLabel;
 
   const typeName = (id: string | null) =>
     id === null
@@ -250,6 +260,7 @@ export function OrderFormsBuilder() {
 
   const goTo = (fieldKey: string) => {
     setPublishOpen(false);
+    setTab('questions');
     setMode('edit');
     setOpenKey(fieldKey);
     setFocusKey(fieldKey);
@@ -306,6 +317,15 @@ export function OrderFormsBuilder() {
   const missingPrices = builder.problems.filter(
     (problem) => problem.target === 'amount' || problem.target === 'maxAmount',
   ).length;
+  const paymentProblem =
+    stagePlan.check && blocksPublishing(stagePlan.check)
+      ? t('app.orderForms.stages.problem', {
+          percent:
+            stagePlan.check.kind === 'short' || stagePlan.check.kind === 'over'
+              ? stagePlan.check.percent
+              : 0,
+        })
+      : null;
   const visibleFields =
     doc?.fields.filter((field) => field.kind !== 'CONTACT') ?? [];
 
@@ -345,15 +365,20 @@ export function OrderFormsBuilder() {
                 </TooltipContent>
               </Tooltip>
             )}
-            <OrderFormSegmented
-              label={t('app.orderForms.mode.label')}
-              value={mode}
-              options={[
-                { value: 'edit', label: t('app.orderForms.mode.edit') },
-                { value: 'preview', label: t('app.orderForms.mode.preview') },
-              ]}
-              onChange={setMode}
-            />
+            {!onStages && (
+              <OrderFormSegmented
+                label={t('app.orderForms.mode.label')}
+                value={mode}
+                options={[
+                  { value: 'edit', label: t('app.orderForms.mode.edit') },
+                  {
+                    value: 'preview',
+                    label: t('app.orderForms.mode.preview'),
+                  },
+                ]}
+                onChange={setMode}
+              />
+            )}
             {canPublish ? (
               <Button
                 type="button"
@@ -390,63 +415,90 @@ export function OrderFormsBuilder() {
         />
       )}
 
-      {isLoading ? (
-        <div
-          aria-busy
-          className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]"
-        >
-          <div className="space-y-2">
-            {[0, 1, 2, 3].map((row) => (
-              <Skeleton key={row} className="h-16 rounded-xl" />
-            ))}
-          </div>
-          <Skeleton className="h-48 rounded-xl" />
-        </div>
-      ) : !ownForm && scope ? (
-        <OrderFormNoForm
-          typeName={typeName(scope)}
-          isStarting={starter.isStarting}
-          failed={startFailed}
-          onMake={() => void makeTypeForm()}
-          onEditDefault={() => pickScope(null)}
+      {!scopes.isLoading && ownForm && doc && (
+        <OrderFormTabs
+          label={t('app.orderForms.tabs.label')}
+          value={tab}
+          panelId={panelId}
+          tabs={[
+            { value: 'questions', label: t('app.orderForms.tabs.questions') },
+            { value: 'stages', label: t('app.orderForms.tabs.stages') },
+          ]}
+          onChange={setTab}
         />
-      ) : doc && builder.price ? (
-        mode === 'preview' ? (
-          <OrderFormPreview doc={doc} money={money} labels={labels} />
-        ) : (
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-            <OrderFormQuestionList
-              fields={visibleFields}
-              openKey={openKey}
-              focusKey={focusKey}
-              problems={builder.problems}
-              money={money}
-              actionsFor={actionsFor}
-              onOpen={(key) => {
-                setOpenKey(key);
-                setFocusKey(null);
-              }}
-              onMove={moveQuestion}
-              onAdd={addQuestion}
-            />
-            <aside className="lg:sticky lg:top-6">
-              <OrderFormPricePanel
-                price={builder.price}
-                basePrice={doc.basePrice}
-                missingPrices={missingPrices}
-                money={money}
-                onBasePrice={(basePrice) =>
-                  change(
-                    t('app.orderForms.history.basePrice'),
-                    (current) => ({ ...current, basePrice }),
-                    'basePrice',
-                  )
-                }
-              />
-            </aside>
+      )}
+
+      <div
+        id={panelId}
+        role={ownForm && doc ? 'tabpanel' : undefined}
+        aria-labelledby={ownForm && doc ? `${panelId}-${tab}` : undefined}
+      >
+        {isLoading ? (
+          <div
+            aria-busy
+            className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]"
+          >
+            <div className="space-y-2">
+              {[0, 1, 2, 3].map((row) => (
+                <Skeleton key={row} className="h-16 rounded-xl" />
+              ))}
+            </div>
+            <Skeleton className="h-48 rounded-xl" />
           </div>
-        )
-      ) : null}
+        ) : !ownForm && scope ? (
+          <OrderFormNoForm
+            typeName={typeName(scope)}
+            isStarting={starter.isStarting}
+            failed={startFailed}
+            onMake={() => void makeTypeForm()}
+            onEditDefault={() => pickScope(null)}
+          />
+        ) : doc && builder.price ? (
+          onStages ? (
+            <StagePlanEditor
+              plan={stagePlan}
+              scope={scope}
+              typeName={typeName(scope)}
+              types={scopes.types}
+              money={money}
+            />
+          ) : mode === 'preview' ? (
+            <OrderFormPreview doc={doc} money={money} labels={labels} />
+          ) : (
+            <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+              <OrderFormQuestionList
+                fields={visibleFields}
+                openKey={openKey}
+                focusKey={focusKey}
+                problems={builder.problems}
+                money={money}
+                actionsFor={actionsFor}
+                onOpen={(key) => {
+                  setOpenKey(key);
+                  setFocusKey(null);
+                }}
+                onMove={moveQuestion}
+                onAdd={addQuestion}
+              />
+              <aside className="lg:sticky lg:top-6">
+                <OrderFormPricePanel
+                  price={builder.price}
+                  basePrice={doc.basePrice}
+                  missingPrices={missingPrices}
+                  money={money}
+                  onBasePrice={(basePrice) =>
+                    change(
+                      t('app.orderForms.history.basePrice'),
+                      (current) => ({ ...current, basePrice }),
+                      'basePrice',
+                    )
+                  }
+                />
+              </aside>
+            </div>
+          )
+        ) : null}
+      </div>
 
       {doc && (
         <OrderFormPublishDialog
@@ -456,12 +508,17 @@ export function OrderFormsBuilder() {
           changes={builder.changes}
           isFirst={isFirst}
           problems={builder.problems}
+          paymentProblem={paymentProblem}
           money={money}
           failed={publishFailed}
           isPublishing={builder.isPublishing}
           onClose={() => setPublishOpen(false)}
           onPublish={() => void publish()}
           onGoTo={goTo}
+          onGoToPayments={() => {
+            setPublishOpen(false);
+            setTab('stages');
+          }}
         />
       )}
     </div>

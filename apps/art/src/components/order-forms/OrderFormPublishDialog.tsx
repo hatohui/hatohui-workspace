@@ -143,12 +143,14 @@ export function OrderFormPublishDialog({
   changes,
   isFirst,
   problems,
+  paymentProblem,
   money,
   failed,
   isPublishing,
   onClose,
   onPublish,
   onGoTo,
+  onGoToPayments,
 }: {
   open: boolean;
   formName: string;
@@ -156,22 +158,26 @@ export function OrderFormPublishDialog({
   changes: FormChange[];
   isFirst: boolean;
   problems: BuilderProblem[];
+  /** Why the payment steps stop publishing, when they do */
+  paymentProblem: string | null;
   money: OrderFormMoney;
   failed: boolean;
   isPublishing: boolean;
   onClose: () => void;
   onPublish: () => void;
   onGoTo: (fieldKey: string) => void;
+  onGoToPayments: () => void;
 }) {
   const { t } = useTranslation('art');
   const toLines = useChangeLines(money);
   const problemText = useProblemText();
   const fieldsWithProblems = [...new Set(problems.map((p) => p.fieldKey))];
-  const hasProblems = fieldsWithProblems.length > 0;
+  const hasProblems = fieldsWithProblems.length > 0 || !!paymentProblem;
+  const problemCount = problems.length + (paymentProblem ? 1 : 0);
   const lines = isFirst ? [] : toLines(changes);
 
   const title = hasProblems
-    ? t('app.orderForms.publishDialog.fix', { count: problems.length })
+    ? t('app.orderForms.publishDialog.fix', { count: problemCount })
     : isFirst || changes.length === 0
       ? t('app.orderForms.publishDialog.titleFirst', { form: formName })
       : t('app.orderForms.publishDialog.title', {
@@ -226,6 +232,33 @@ export function OrderFormPublishDialog({
                 </li>
               );
             })}
+            {paymentProblem && (
+              <li className="flex items-center gap-3 rounded-lg bg-destructive/10 p-3">
+                <TriangleAlert
+                  aria-hidden
+                  className="size-5 shrink-0 text-destructive"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[15px] font-semibold">
+                    {t('app.orderForms.stages.payments.title')}
+                  </p>
+                  <p className="text-[13px] text-destructive">
+                    {paymentProblem}
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={onGoToPayments}
+                  className={OUTLINE_BUTTON_CLASS}
+                >
+                  <ArrowRight aria-hidden />
+                  {t('app.orderForms.publishDialog.goTo', {
+                    label: t('app.orderForms.stages.payments.title'),
+                  })}
+                </Button>
+              </li>
+            )}
           </ul>
         ) : (
           lines.length > 0 && (
