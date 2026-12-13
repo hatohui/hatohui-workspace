@@ -117,7 +117,12 @@ export class OrderFormsController {
     @Query('commissionTypeId') commissionTypeId?: string,
   ): Promise<OrderFormDto> {
     await this.assertArtist(user);
-    return this.forms.saveDraft(user.id, commissionTypeId || null, dto.fields);
+    return this.forms.saveDraft(
+      user.id,
+      commissionTypeId || null,
+      dto.fields,
+      dto.basePrice,
+    );
   }
 
   @Delete('mine/draft')

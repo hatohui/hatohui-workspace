@@ -6,15 +6,21 @@ import { cn } from '../../lib/utils';
 
 type ToastVariant = 'success' | 'error' | 'info' | 'loading';
 
+export interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
+
 interface ToastRecord {
   id: number;
   message: string;
   variant: ToastVariant;
   progress?: number;
+  action?: ToastAction;
 }
 
 interface ToastApi {
-  success: (message: string) => number;
+  success: (message: string, action?: ToastAction) => number;
   error: (message: string) => number;
   info: (message: string) => number;
   loading: (message: string, progress?: number) => number;
@@ -60,13 +66,18 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   );
 
   const push = React.useCallback(
-    (message: string, variant: ToastVariant, progress?: number) => {
+    (
+      message: string,
+      variant: ToastVariant,
+      progress?: number,
+      action?: ToastAction,
+    ) => {
       const id = Date.now() + Math.random();
       const nextProgress =
         variant === 'loading' ? clampProgress(progress) : undefined;
       setToasts((current) => [
         ...current,
-        { id, message, variant, progress: nextProgress },
+        { id, message, variant, progress: nextProgress, action },
       ]);
       if (variant !== 'loading') {
         scheduleDismiss(id);
@@ -115,7 +126,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 
   const api = React.useMemo<ToastApi>(
     () => ({
-      success: (message) => push(message, 'success'),
+      success: (message, action) => push(message, 'success', undefined, action),
       error: (message) => push(message, 'error'),
       info: (message) => push(message, 'info'),
       loading: (message, progress) => push(message, 'loading', progress),
@@ -178,6 +189,18 @@ function ToastItem({
         aria-hidden
       />
       <span className="flex-1 leading-snug">{toast.message}</span>
+      {toast.action && (
+        <button
+          type="button"
+          onClick={() => {
+            toast.action?.onClick();
+            onDismiss(toast.id);
+          }}
+          className="-my-1 shrink-0 cursor-pointer rounded-sm px-1 py-1 font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          {toast.action.label}
+        </button>
+      )}
       <button
         type="button"
         aria-label="Dismiss"

@@ -17264,6 +17264,7 @@
             "type": "string",
             "enum": [
               "CARDS",
+              "PICTURES",
               "DROPDOWN"
             ]
           }
@@ -17405,6 +17406,10 @@
           "updatedAt": {
             "type": "string"
           },
+          "basePrice": {
+            "type": "number",
+            "description": "Price every order starts from, in the currency's smallest unit"
+          },
           "fields": {
             "type": "array",
             "items": {
@@ -17420,6 +17425,7 @@
           "version",
           "publishedAt",
           "updatedAt",
+          "basePrice",
           "fields"
         ]
       },
@@ -17591,6 +17597,10 @@
       "SaveOrderFormDto": {
         "type": "object",
         "properties": {
+          "basePrice": {
+            "type": "number",
+            "description": "Price every order starts from, in the currency's smallest unit"
+          },
           "fields": {
             "description": "Every question in the order clients see them",
             "type": "array",

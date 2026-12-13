@@ -25,7 +25,7 @@ import {
 } from '@prisma/client';
 import { ORDER_FORM_LIMITS } from '@/modules/order-forms/order-forms.constants';
 
-export const CHOICE_DISPLAYS = ['CARDS', 'DROPDOWN'] as const;
+export const CHOICE_DISPLAYS = ['CARDS', 'PICTURES', 'DROPDOWN'] as const;
 export type ChoiceDisplay = (typeof CHOICE_DISPLAYS)[number];
 
 export class OrderFormFieldConfigDto {
@@ -173,6 +173,12 @@ export class OrderFormDto {
   @ApiProperty()
   updatedAt: string;
 
+  @ApiProperty({
+    description:
+      "Price every order starts from, in the currency's smallest unit",
+  })
+  basePrice: number;
+
   @ApiProperty({ type: [OrderFormFieldDto] })
   fields: OrderFormFieldDto[];
 }
@@ -263,6 +269,17 @@ export class SaveOrderFormFieldDto {
 }
 
 export class SaveOrderFormDto {
+  @ApiProperty({
+    required: false,
+    description:
+      "Price every order starts from, in the currency's smallest unit",
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(ORDER_FORM_LIMITS.amount)
+  basePrice?: number;
+
   @ApiProperty({
     type: [SaveOrderFormFieldDto],
     description: 'Every question in the order clients see them',

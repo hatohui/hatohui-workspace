@@ -8,6 +8,8 @@
 import type { SaveOrderFormFieldDto } from './saveOrderFormFieldDto';
 
 export interface SaveOrderFormDto {
+  /** Price every order starts from, in the currency's smallest unit */
+  basePrice?: number;
   /** Every question in the order clients see them */
   fields: SaveOrderFormFieldDto[];
 }

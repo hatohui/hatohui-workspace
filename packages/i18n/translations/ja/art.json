@@ -874,7 +874,8 @@
       "more": "増やす：{{label}}",
       "times": "{{label}} × {{count}}",
       "formLoadError": "このタイプの質問を読み込めませんでした。",
-      "answers": "回答"
+      "answers": "回答",
+      "startingPrice": "基本料金"
     },
     "sent": {
       "title": "{{name}}さん、ありがとうございます！",
@@ -919,7 +920,8 @@
       "groups": "グループ",
       "configure": "設定",
       "about": "自己紹介ページ",
-      "faq": "Q&A"
+      "faq": "Q&A",
+      "orderForms": "注文フォーム"
     },
     "commissionSettings": {
       "title": "コミッション設定",
@@ -1141,6 +1143,205 @@
       "save": "保存",
       "saved": "Q&Aを保存しました",
       "saveFailed": "Q&Aを保存できませんでした"
+    },
+    "orderForms": {
+      "title": "注文フォーム",
+      "loadError": "注文フォームを読み込めませんでした。",
+      "retry": "もう一度試す",
+      "status": {
+        "saving": "保存中…",
+        "saved": "保存しました",
+        "error": "保存できませんでした",
+        "blocked_one": "1件直すまで保存されません",
+        "blocked_other": "{{count}}件直すまで保存されません",
+        "changes_one": "未公開の変更 {{count}}件",
+        "changes_other": "未公開の変更 {{count}}件",
+        "unpublished": "まだ公開していません",
+        "published": "公開済み"
+      },
+      "undo": "元に戻す",
+      "undoWhat": "{{what}}を元に戻す",
+      "history": {
+        "edit": "{{label}}の変更",
+        "delete": "{{label}}の削除",
+        "add": "質問の追加",
+        "duplicate": "{{label}}の複製",
+        "move": "{{label}}の移動",
+        "basePrice": "基本料金の変更",
+        "choice": "{{label}}の選択肢の変更"
+      },
+      "mode": {
+        "label": "表示",
+        "edit": "編集",
+        "preview": "プレビュー"
+      },
+      "publish": "公開する",
+      "forms": "フォーム",
+      "newType": "新しい種類",
+      "defaultForm": "標準フォーム",
+      "noForm": {
+        "title": "{{type}}は標準フォームを使っています",
+        "body": "{{type}}を注文するお客さんは、ほかと同じ質問に答えます。{{type}}だけ質問や料金を変えたいときは専用のフォームを作ってください。",
+        "make": "{{type}}のフォームを作る",
+        "editDefault": "標準フォームを編集する",
+        "failed": "フォームを作れませんでした。もう一度お試しください。"
+      },
+      "alwaysAsked": "名前、メール、連絡先はいつも聞きます",
+      "addQuestion": "質問を追加",
+      "addQuestionHere": "ここに質問を追加",
+      "newQuestion": "新しい質問",
+      "untitled": "名前のない質問",
+      "styles": {
+        "label": "質問の種類",
+        "pictures": "画像",
+        "list": "リスト",
+        "text": "テキスト",
+        "number": "数",
+        "date": "日付"
+      },
+      "question": {
+        "label": "質問",
+        "hint": "お客さん向けのヒントを追加",
+        "hintLabel": "{{label}}のヒント",
+        "more": "{{label}}のその他の操作",
+        "duplicate": "複製",
+        "delete": "削除",
+        "required": "必須",
+        "optional": "任意",
+        "done": "完了",
+        "open": "{{label}}を編集",
+        "close": "{{label}}を閉じる",
+        "drag": "{{label}}を移動",
+        "nameMissing": "何に答えるかわかるように質問に名前をつけてください"
+      },
+      "choices": {
+        "add": "選択肢を追加",
+        "name": "選択肢の名前",
+        "nameFor": "選択肢{{number}}の名前",
+        "remove": "{{label}}を削除",
+        "nameMissing": "何を選ぶかわかるように選択肢に名前をつけてください",
+        "addPicture": "画像を追加",
+        "changePicture": "{{label}}の画像を変える",
+        "uploading": "アップロード中…",
+        "uploadFailed": "画像をアップロードできませんでした。もう一度お試しください。",
+        "many": "複数選べる",
+        "none": "選択肢を1つ以上追加してください",
+        "tick": "チェックする項目"
+      },
+      "price": {
+        "modes": {
+          "FIXED": "追加",
+          "STARTING_FROM": "最低でも追加",
+          "RANGE": "範囲で追加",
+          "PERCENTAGE": "割合で追加"
+        },
+        "amountFor": "{{label}}の料金",
+        "modeFor": "{{label}}の料金のつけ方",
+        "topFor": "{{label}}の上限料金",
+        "and": "〜",
+        "missing": "0以上の料金を入れてください",
+        "topMissing": "最初の料金より高い上限を入れてください",
+        "percentTooHigh": "500%以下にしてください"
+      },
+      "text": {
+        "long": "長い回答",
+        "maxLength": "最大文字数",
+        "noLimit": "制限なし"
+      },
+      "number": {
+        "unit": "1つあたりの料金",
+        "min": "最小",
+        "max": "最大",
+        "rangeProblem": "最小を最大より小さくしてください"
+      },
+      "date": {
+        "rushAmount": "特急料金",
+        "rushDays": "この日数より早いとき"
+      },
+      "references": {
+        "maxFiles": "画像の最大枚数"
+      },
+      "gallery": {
+        "privateFee": "ギャラリーに載せないときの料金"
+      },
+      "summary": {
+        "each": "1つにつき+{{price}}",
+        "rush_one": "{{count}}日以内で+{{price}}",
+        "rush_other": "{{count}}日以内で+{{price}}",
+        "private": "非公開で+{{price}}",
+        "percent": "+{{percent}}%",
+        "single": "+{{price}}",
+        "from": "+{{price}}から",
+        "range": "+{{low}}〜{{high}}"
+      },
+      "panel": {
+        "clientsPay": "お客さんの支払い",
+        "range": "{{low}}〜{{high}}",
+        "from": "{{low}}から",
+        "startingPrice": "基本料金",
+        "addsUp": "{{range}}の内訳",
+        "showAddsUp": "{{range}}の内訳を見る",
+        "lowest": "最低",
+        "highest": "最高",
+        "noTop": "上限なし",
+        "missing_one": "料金が{{count}}件ありません",
+        "missing_other": "料金が{{count}}件ありません",
+        "percent": "最大+{{percent}}%"
+      },
+      "publishDialog": {
+        "title_one": "{{form}}の変更{{count}}件を公開しますか？",
+        "title_other": "{{form}}の変更{{count}}件を公開しますか？",
+        "titleFirst": "{{form}}を公開しますか？",
+        "body": "新しい依頼からすぐに新しい質問と料金が使われます。送信済みの注文はそのままです。",
+        "confirm": "変更を公開",
+        "cancel": "キャンセル",
+        "fix_one": "公開する前に{{count}}件直してください",
+        "fix_other": "公開する前に{{count}}件直してください",
+        "goTo": "{{label}}へ",
+        "close": "閉じる",
+        "failed": "公開できませんでした。変更は下書きとして保存されています。",
+        "done_one": "{{count}}件の変更を公開しました",
+        "done_other": "{{count}}件の変更を公開しました",
+        "doneFirst": "フォームを公開しました"
+      },
+      "problems": {
+        "label": "名前がありません",
+        "choiceLabel": "{{choice}}に名前がありません",
+        "unnamedChoice": "名前のない選択肢があります",
+        "amount": "{{choice}}に料金がありません",
+        "maxAmount": "{{choice}}に上限料金が必要です",
+        "choices": "選択肢がまだありません",
+        "range": "最小が最大より大きくなっています"
+      },
+      "changes": {
+        "basePrice": "基本料金: {{from}} → {{to}}",
+        "added": "新しい質問",
+        "removed": "削除",
+        "renamed": "{{from}}から名前を変更",
+        "required": "必須になりました",
+        "optional": "任意になりました",
+        "choiceAdded": "新しい選択肢: {{choice}}",
+        "choiceRemoved": "削除した選択肢: {{choice}}",
+        "choicePrice": "{{choice}}: {{from}} → {{to}}",
+        "edited": "設定を変更",
+        "reordered": "質問の順番を変更",
+        "startingPrice": "基本料金",
+        "order": "質問の順番",
+        "firstVersion": "最初の版"
+      },
+      "toasts": {
+        "deleted": "{{label}}を削除しました",
+        "duplicated": "{{label}}を「{{copy}}」として複製しました",
+        "copy": "{{label}}（コピー）"
+      },
+      "preview": {
+        "title": "お客さんに見える画面",
+        "estimate": "見積もり",
+        "keepPrivate": "ギャラリーに載せない",
+        "contact": "名前、メール、連絡先",
+        "images": "ここに画像を{{count}}枚まで追加できます",
+        "terms": "ここで規約に同意します"
+      }
     }
   },
   "imageViewer": {

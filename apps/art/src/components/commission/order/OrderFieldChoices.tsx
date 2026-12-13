@@ -90,7 +90,10 @@ export function OrderFieldChoices({
     );
   }
 
-  if (field.choices.some((choice) => choice.imageUrl)) {
+  const showPictures =
+    field.config.display === 'PICTURES' ||
+    (!field.config.display && field.choices.some((choice) => choice.imageUrl));
+  if (showPictures) {
     return (
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {field.choices.map((choice, index) => (
