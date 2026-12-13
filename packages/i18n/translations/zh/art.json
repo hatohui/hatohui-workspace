@@ -693,7 +693,8 @@
         "review": "确认",
         "done": "{{step}}，已完成",
         "idea": "你的想法",
-        "count": "{{current}} / {{total}}"
+        "count": "{{current}} / {{total}}",
+        "position": "第 {{current}} / {{total}} 步"
       },
       "examples": "作品示例",
       "ideaPlaceholder": "描述你想要的内容",

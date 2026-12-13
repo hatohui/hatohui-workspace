@@ -40,7 +40,7 @@ export function OrderStepper({
                 }
                 onClick={() => steps.goTo(step)}
                 className={cn(
-                  'flex min-h-11 items-center gap-2 rounded-lg text-[15px] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
+                  'flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg text-[15px] sm:min-w-0 sm:justify-start focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
                   isDone && 'cursor-pointer text-text-2 hover:text-foreground',
                   isCurrent && 'font-semibold text-foreground',
                   !isDone && !isCurrent && 'text-text-2',
@@ -61,10 +61,8 @@ export function OrderStepper({
                     index + 1
                   )}
                 </span>
-                {/* Four labels don't fit a phone; the current one always shows. */}
-                <span className={cn(!isCurrent && 'sr-only sm:not-sr-only')}>
-                  {label}
-                </span>
+                {/* Labels sit under the bar on a phone so the circles stay evenly spaced. */}
+                <span className="sr-only sm:not-sr-only">{label}</span>
               </button>
               {index < ORDER_STEPS.length - 1 && (
                 <span aria-hidden className="h-px min-w-3 flex-1 bg-edge" />
@@ -73,6 +71,21 @@ export function OrderStepper({
           );
         })}
       </ol>
+      <p
+        aria-hidden
+        className="mt-1 flex min-w-0 gap-1.5 text-[15px] sm:hidden"
+      >
+        <span className="shrink-0 text-text-2">
+          {t('commission.order.steps.position', {
+            current: steps.index + 1,
+            total: steps.count,
+          })}
+        </span>
+        <span className="shrink-0 text-text-2">·</span>
+        <span className="truncate font-semibold text-foreground">
+          {t(`commission.order.steps.${steps.step}`)}
+        </span>
+      </p>
     </nav>
   );
 }

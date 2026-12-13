@@ -829,7 +829,8 @@
         "review": "Review",
         "done": "{{step}}, done",
         "idea": "Your idea",
-        "count": "{{current}} of {{total}}"
+        "count": "{{current}} of {{total}}",
+        "position": "Step {{current}} of {{total}}"
       },
       "examples": "Examples",
       "ideaPlaceholder": "Describe what you'd like",

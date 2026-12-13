@@ -810,7 +810,8 @@
         "review": "確認",
         "done": "{{step}}、完了",
         "idea": "アイデア",
-        "count": "{{current}} / {{total}}"
+        "count": "{{current}} / {{total}}",
+        "position": "ステップ {{current}} / {{total}}"
       },
       "examples": "作例",
       "ideaPlaceholder": "描いてほしい内容を書いてください",
