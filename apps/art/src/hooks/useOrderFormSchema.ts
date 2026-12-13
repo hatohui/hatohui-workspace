@@ -1,7 +1,11 @@
 'use client';
 
-import { useMemo } from 'react';
-import { usePublishedOrderForm } from '@hatohui/models';
+import { useEffect, useMemo } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import {
+  getPublishedOrderFormQueryOptions,
+  usePublishedOrderForm,
+} from '@hatohui/models';
 import { COMMISSION_PRICING_STALE_MS } from '@/constants/commission';
 import { layoutOf } from '@/lib/order-form';
 
@@ -13,8 +17,25 @@ export function useOrderFormSchema(
   artistId: string,
   commissionTypeId: string,
   enabled: boolean,
+  /** Types to fetch ahead, so picking one shows its questions at once. */
+  aheadTypeIds: readonly string[] = [],
 ) {
+  const queryClient = useQueryClient();
   const isEnabled = Boolean(artistId) && enabled;
+  const ahead = aheadTypeIds.join(',');
+
+  useEffect(() => {
+    if (!artistId || !ahead) return;
+    for (const typeId of ahead.split(',')) {
+      void queryClient.prefetchQuery(
+        getPublishedOrderFormQueryOptions(
+          { artistId, commissionTypeId: typeId },
+          { query: { staleTime: COMMISSION_PRICING_STALE_MS } },
+        ),
+      );
+    }
+  }, [artistId, ahead, queryClient]);
+
   const query = usePublishedOrderForm(
     {
       artistId,

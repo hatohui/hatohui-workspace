@@ -153,6 +153,7 @@ export function useCommissionForm(artistId: string) {
     artistId,
     state.commissionTypeId,
     !catalog.isLoading && (!needsType || Boolean(state.commissionTypeId)),
+    catalog.types.map((type) => type.id),
   );
   const { layout } = schema;
   const answers = useMemo(
@@ -175,7 +176,10 @@ export function useCommissionForm(artistId: string) {
     types: catalog.types,
     currency: catalog.currency,
     needsType,
-    isLoading: catalog.isLoading || schema.isLoading,
+    // The whole step waits only on first load; a new type's questions load
+    // in place under the type choice.
+    isLoading: catalog.isLoading || (!needsType && schema.isLoading),
+    isFormLoading: schema.isLoading,
     isError: schema.isError,
     retry: schema.refetch,
     rush,
