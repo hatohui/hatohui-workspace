@@ -67,6 +67,8 @@ model User {
   commissionOptions           CommissionOption[]          @relation("ArtistCommissionOptions")
   commissionAddons            CommissionAddon[]           @relation("ArtistCommissionAddons")
   orderForms                  OrderForm[]                 @relation("ArtistOrderForms")
+  stages                      ArtistStage[]               @relation("ArtistStages")
+  paymentSteps                PaymentPolicyStep[]         @relation("ArtistPaymentSteps")
   commissionFollowers         CommissionFollower[]        @relation("ArtistFollowers")
   clientAccount               Client?                     @relation("ClientAccount")
   commissionStatusChanges     CommissionStatusHistory[]   @relation("CommissionStatusChangedBy")
@@ -495,10 +497,12 @@ model CommissionType {
   tagId String?
   tag   Tag?    @relation(fields: [tagId], references: [id], onDelete: SetNull)
 
-  artistTypes ArtistCommissionType[]
-  options     CommissionOption[]
-  details     CommissionDetail[]
-  orderForms  OrderForm[]
+  artistTypes  ArtistCommissionType[]
+  options      CommissionOption[]
+  details      CommissionDetail[]
+  orderForms   OrderForm[]
+  stages       ArtistStage[]
+  paymentSteps PaymentPolicyStep[]
 }
 
 /// An artist's enablement of a platform CommissionType. Existing only for
@@ -1455,4 +1459,56 @@ model TravelActivityMedia {
   createdAt    DateTime       @default(now())
 
   @@index([activityId])
+}
+
+/// How a payment step's amount is set: a percent of the quote or a fixed sum
+enum PaymentAmountMode {
+  PERCENT
+  FIXED
+}
+
+/// One stage of an artist's work, in order. Rows with a null
+/// commissionTypeId are the artist's shared list; a type with rows of its
+/// own uses those instead. Delivery is implied and never stored.
+model ArtistStage {
+  id       String @id @default(cuid())
+  artistId String
+  artist   User   @relation("ArtistStages", fields: [artistId], references: [id], onDelete: Cascade)
+
+  commissionTypeId String?
+  commissionType   CommissionType? @relation(fields: [commissionTypeId], references: [id], onDelete: Cascade)
+
+  /// Stable key payment steps point at, so they survive renames and moves
+  key         String
+  label       String
+  description String?
+  /// Typical working days, shown as "~3 days"
+  days        Int?
+  position    Int
+  /// Off stages stay in the list but are left out of new orders
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([artistId, commissionTypeId])
+}
+
+/// An amount due when an order reaches a stage. stageKey is an ArtistStage
+/// key from the same list, or "delivery" for before the final files.
+model PaymentPolicyStep {
+  id       String @id @default(cuid())
+  artistId String
+  artist   User   @relation("ArtistPaymentSteps", fields: [artistId], references: [id], onDelete: Cascade)
+
+  commissionTypeId String?
+  commissionType   CommissionType? @relation(fields: [commissionTypeId], references: [id], onDelete: Cascade)
+
+  stageKey  String
+  mode      PaymentAmountMode
+  /// Percent (1 to 100), or a sum in the currency's smallest unit
+  amount    Int
+  position  Int
+  createdAt DateTime          @default(now())
+
+  @@index([artistId, commissionTypeId])
 }
