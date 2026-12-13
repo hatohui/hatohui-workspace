@@ -6,12 +6,8 @@ export const QUEUE_STAGE_ORDER: QueueStage[] = [
   QueueStage.IN_PROGRESS,
 ];
 
-/** Board columns, left to right, nearest to done first */
-export const QUEUE_COLUMN_ORDER: QueueStage[] = [
-  QueueStage.IN_PROGRESS,
-  QueueStage.SKETCHING,
-  QueueStage.WAITING,
-];
+/** Board columns, left to right (top to bottom on phone), in the order a piece moves */
+export const QUEUE_COLUMN_ORDER: QueueStage[] = QUEUE_STAGE_ORDER;
 
 /** i18n keys under queue.progress, in the order a piece moves through them */
 export const ORDER_PROGRESS_STEPS = [

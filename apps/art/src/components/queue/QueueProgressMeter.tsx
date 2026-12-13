@@ -23,7 +23,7 @@ export function QueueProgressMeter({
           key={index}
           className={cn(
             'h-1.5 w-3.5 rounded-full',
-            index < step ? 'bg-primary' : 'bg-edge',
+            index < step ? 'bg-primary' : 'bg-meter-off',
           )}
         />
       ))}

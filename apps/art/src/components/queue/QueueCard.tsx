@@ -8,7 +8,7 @@ import { useCommissionFormatters } from '@/hooks/useCommissionFormatters';
 import { QueueProgressMeter } from './QueueProgressMeter';
 
 const CARD_BASE =
-  'relative flex min-h-[70px] w-full items-center gap-4 overflow-hidden rounded-lg bg-surface px-4 py-3 text-left shadow-card';
+  'relative flex min-h-[70px] w-full items-center gap-4 overflow-hidden rounded-lg border border-edge bg-surface px-4 py-3 text-left shadow-card';
 const CARD_ACTION =
   'cursor-pointer transition-[background-color,box-shadow] duration-200 ease-out hover:shadow-raised focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
 

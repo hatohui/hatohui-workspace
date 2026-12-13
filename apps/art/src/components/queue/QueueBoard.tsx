@@ -9,7 +9,7 @@ import type { useCommissionQueue } from '@/hooks/useCommissionQueue';
 import { LoadingRegion } from '@/components/shared/skeletons/LoadingRegion';
 import { QueueColumn } from './QueueColumn';
 
-const SKELETON_CARDS = [2, 2, 3];
+const SKELETON_CARDS = [3, 2, 2];
 
 export function QueueBoard({
   queue,
@@ -78,7 +78,7 @@ export function QueueColumnsSkeleton() {
       {QUEUE_COLUMN_ORDER.map((stage, column) => (
         <div
           key={stage}
-          className="space-y-3 lg:rounded-xl lg:bg-sunken/70 lg:p-3"
+          className="space-y-3 lg:rounded-xl lg:bg-column lg:p-3"
         >
           <Skeleton className="mx-1 mt-1 h-5 w-28" />
           {Array.from({ length: SKELETON_CARDS[column] }).map((_, index) => (

@@ -22,7 +22,7 @@ export function GallerySkeletonGrid({ rows = 2 }: { rows?: number }) {
         <Skeleton
           key={index}
           style={{ aspectRatio: aspect }}
-          className="w-full rounded-xl bg-sunken"
+          className="w-full rounded-xl"
         />
       ))}
     </div>

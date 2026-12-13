@@ -18,7 +18,7 @@ export function CommissionIntake({
   if (isLoading) {
     return (
       <div className="mx-auto max-w-[640px] space-y-6 px-4 pt-5 pb-6 sm:px-10 sm:pt-8 lg:max-w-[1216px] lg:px-6 lg:pt-10">
-        <Skeleton className="h-8 w-56 rounded-lg bg-sunken lg:h-5 lg:w-40" />
+        <Skeleton className="h-8 w-56 rounded-lg lg:h-5 lg:w-40" />
         <OrderFormSkeleton />
       </div>
     );
