@@ -1414,7 +1414,8 @@
           "add": "việc thêm giai đoạn",
           "payment": "thay đổi thanh toán",
           "removePayment": "việc xóa thanh toán",
-          "addPayment": "việc thêm thanh toán"
+          "addPayment": "việc thêm thanh toán",
+          "addIdea": "việc thêm {{label}}"
         },
         "payment": {
           "title": "Bước thanh toán",
@@ -1437,6 +1438,17 @@
           "over": "Tổng là {{percent}}%. Bớt {{extra}}% ở một bước.",
           "mixed": "{{percent}}% báo giá cộng {{fixed}}",
           "fixedOnly": "{{fixed}} số tiền cố định"
+        },
+        "ai": {
+          "idea": "Công đoạn gợi ý:",
+          "dismiss": "Bỏ qua",
+          "add": "Thêm công đoạn",
+          "suggest": "Gợi ý công đoạn",
+          "lookingOrders_other": "Đang xem {{count}} đơn gần nhất của bạn…",
+          "lookingStages": "Đang xem các công đoạn của bạn…",
+          "failed": "Chưa lấy được gợi ý lúc này. Các công đoạn của bạn vẫn giữ nguyên.",
+          "limit": "Bạn đã dùng hết lượt gợi ý hôm nay. Sáng mai sẽ có thêm.",
+          "none": "Không có gợi ý mới cho các công đoạn này."
         }
       }
     }

@@ -1197,7 +1197,8 @@
           "add": "添加阶段",
           "payment": "付款更改",
           "removePayment": "删除付款",
-          "addPayment": "添加付款"
+          "addPayment": "添加付款",
+          "addIdea": "添加{{label}}"
         },
         "payment": {
           "title": "付款步骤",
@@ -1220,6 +1221,17 @@
           "over": "合计{{percent}}%。请从某一步减去{{extra}}%。",
           "mixed": "报价的{{percent}}%加{{fixed}}",
           "fixedOnly": "固定金额{{fixed}}"
+        },
+        "ai": {
+          "idea": "建议的阶段：",
+          "dismiss": "忽略",
+          "add": "添加阶段",
+          "suggest": "建议阶段",
+          "lookingOrders_other": "正在查看你最近的 {{count}} 个订单…",
+          "lookingStages": "正在查看你的阶段…",
+          "failed": "暂时无法获取建议。你的阶段没有变化。",
+          "limit": "今天的建议次数已用完，明天早上会恢复。",
+          "none": "这些阶段暂无新建议。"
         }
       }
     }

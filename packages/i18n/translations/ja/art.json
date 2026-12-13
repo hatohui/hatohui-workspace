@@ -1413,7 +1413,8 @@
           "add": "工程の追加",
           "payment": "支払いの変更",
           "removePayment": "支払いの削除",
-          "addPayment": "支払いの追加"
+          "addPayment": "支払いの追加",
+          "addIdea": "{{label}}の追加"
         },
         "payment": {
           "title": "支払いステップ",
@@ -1436,6 +1437,17 @@
           "over": "合計{{percent}}%です。どれかのステップから{{extra}}%減らしてください。",
           "mixed": "見積もりの{{percent}}% ＋ {{fixed}}",
           "fixedOnly": "固定額 {{fixed}}"
+        },
+        "ai": {
+          "idea": "提案された工程：",
+          "dismiss": "閉じる",
+          "add": "工程を追加",
+          "suggest": "工程を提案",
+          "lookingStages": "工程を確認しています…",
+          "failed": "今は提案を取得できませんでした。工程は変更されていません。",
+          "limit": "今日の提案はすべて使いました。明日の朝にまた使えます。",
+          "none": "この工程に新しい提案はありません。",
+          "lookingOrders_other": "直近{{count}}件の注文を確認しています…"
         }
       }
     }

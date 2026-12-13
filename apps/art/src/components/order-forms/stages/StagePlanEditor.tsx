@@ -2,7 +2,15 @@
 
 import { useState } from 'react';
 import { arrayMove } from '@dnd-kit/sortable';
-import { Loader2, Lock, TriangleAlert, Users } from 'lucide-react';
+import {
+  Clock,
+  Info,
+  Loader2,
+  Lock,
+  Sparkles,
+  TriangleAlert,
+  Users,
+} from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
 import { PaymentAmountMode } from '@hatohui/models';
 import { Button, ErrorState, Skeleton, cn, useToast } from '@hatohui/ui';
@@ -11,6 +19,7 @@ import { QUIET_BUTTON_CLASS } from '@/constants/ui';
 import type { OrderFormMoney } from '@/hooks/useOrderFormMoney';
 import type { FormScope } from '@/hooks/useOrderFormScopes';
 import type { useStagePlan } from '@/hooks/useStagePlan';
+import { useStageSuggestions } from '@/hooks/useStageSuggestions';
 import {
   DELIVERY_KEY,
   STAGE_PLAN_LIMITS,
@@ -21,7 +30,7 @@ import {
   type EditorStage,
   type StagePlanDoc,
 } from '@/lib/stage-plan';
-import { StageList, type StageActions } from './StageList';
+import { StageList, type IdeaActions, type StageActions } from './StageList';
 import { StagePaymentsPanel, type PaymentActions } from './StagePaymentsPanel';
 
 type StagePlan = ReturnType<typeof useStagePlan>;
@@ -87,6 +96,62 @@ function SaveLine({ plan }: { plan: StagePlan }) {
   return null;
 }
 
+type Suggestions = ReturnType<typeof useStageSuggestions>;
+
+/** What the AI ideas are doing, when that's worth a line. */
+function SuggestionLine({ ai }: { ai: Suggestions }) {
+  const { t } = useTranslation('art');
+  const line = 'flex min-h-11 items-center gap-2 text-[13px] text-text-2';
+  if (ai.status === 'running')
+    return (
+      <p role="status" className={line}>
+        <Loader2 aria-hidden className="size-4 animate-spin text-primary" />
+        {ai.finishedOrders > 0
+          ? t('app.orderForms.stages.ai.lookingOrders', {
+              count: ai.finishedOrders,
+            })
+          : t('app.orderForms.stages.ai.lookingStages')}
+      </p>
+    );
+  if (ai.status === 'failed')
+    return (
+      <div
+        role="status"
+        className="flex flex-wrap items-center justify-between gap-x-4 rounded-xl bg-sunken px-4 py-1"
+      >
+        <p className={cn(line, 'text-foreground')}>
+          <Info aria-hidden className="size-4 shrink-0 text-text-2" />
+          {t('app.orderForms.stages.ai.failed')}
+        </p>
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={ai.run}
+          className={QUIET_BUTTON_CLASS}
+        >
+          {t('app.orderForms.retry')}
+        </Button>
+      </div>
+    );
+  if (ai.status === 'limit')
+    return (
+      <p
+        role="status"
+        className={cn(line, 'rounded-xl bg-sunken px-4 text-foreground')}
+      >
+        <Clock aria-hidden className="size-4 shrink-0 text-text-2" />
+        {t('app.orderForms.stages.ai.limit')}
+      </p>
+    );
+  if (ai.status === 'none')
+    return (
+      <p role="status" className={line}>
+        {t('app.orderForms.stages.ai.none')}
+      </p>
+    );
+  return null;
+}
+
 /** The stages every order of a type goes through, and what's paid at each. */
 export function StagePlanEditor({
   plan,
@@ -108,6 +173,11 @@ export function StagePlanEditor({
   const [paymentOpen, setPaymentOpen] = useState<string | null>(null);
   const [confirmShared, setConfirmShared] = useState(false);
   const { doc, check, change } = plan;
+  // Ideas belong to the list being edited: the type's own, or the shared one.
+  const ai = useStageSuggestions(
+    scope !== null && plan.ownList ? scope : null,
+    !!doc,
+  );
 
   if (plan.isError)
     return (
@@ -196,6 +266,45 @@ export function StagePlanEditor({
     },
   };
 
+  const ideas: IdeaActions = {
+    ideas: ai.ideas,
+    isLoading: ai.status === 'running',
+    add: (idea) => {
+      const taken = doc.stages.some((stage) => stage.key === idea.key);
+      const stage: EditorStage = {
+        key: taken ? newStageKey() : idea.key,
+        label: idea.label,
+        description: idea.description ?? '',
+        days: idea.days ?? null,
+        active: true,
+      };
+      change(
+        t('app.orderForms.stages.history.addIdea', { label: idea.label }),
+        (current) => {
+          const after = current.stages.findIndex(
+            (item) => item.key === idea.afterKey,
+          );
+          const at =
+            idea.afterKey === null
+              ? 0
+              : after < 0
+                ? current.stages.length
+                : after + 1;
+          return {
+            ...current,
+            stages: [
+              ...current.stages.slice(0, at),
+              stage,
+              ...current.stages.slice(at),
+            ],
+          };
+        },
+      );
+      ai.markAdded(idea);
+    },
+    dismiss: ai.dismiss,
+  };
+
   const payments: PaymentActions = {
     openId: paymentOpen,
     setOpenId: setPaymentOpen,
@@ -249,8 +358,23 @@ export function StagePlanEditor({
             <Lock aria-hidden className="size-4" />
             {t('app.orderForms.stages.startsAtQuote')}
           </p>
-          <SaveLine plan={plan} />
+          <div className="flex items-center gap-2">
+            <SaveLine plan={plan} />
+            {ai.isReady && (ai.status === 'idle' || ai.status === 'none') && (
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={ai.run}
+                className={QUIET_BUTTON_CLASS}
+              >
+                <Sparkles aria-hidden />
+                {t('app.orderForms.stages.ai.suggest')}
+              </Button>
+            )}
+          </div>
         </div>
+
+        <SuggestionLine ai={ai} />
 
         {onShared && (scope !== null || sharedNames.length > 1) && (
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl bg-sunken px-4 py-1">
@@ -286,6 +410,7 @@ export function StagePlanEditor({
           money={money}
           stages={stages}
           payments={payments}
+          ideas={ideas}
         />
 
         {scope !== null && plan.ownList && (

@@ -7149,6 +7149,156 @@
         ]
       }
     },
+    "/commission-stages/mine/suggestions": {
+      "get": {
+        "operationId": "myStageSuggestions",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the shared list",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StageSuggestionsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The latest AI stage ideas for a list, and whether today's runs are used up",
+        "tags": [
+          "commission-stages"
+        ]
+      },
+      "post": {
+        "operationId": "runStageSuggestions",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the shared list",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunStageSuggestionsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StageSuggestionRunDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Ask the AI for stage ideas; the list itself is not changed",
+        "tags": [
+          "commission-stages"
+        ]
+      }
+    },
+    "/commission-stages/mine/suggestions/{suggestionId}/ideas/{ideaId}/added": {
+      "post": {
+        "operationId": "markStageIdeaAdded",
+        "parameters": [
+          {
+            "name": "suggestionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ideaId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StageSuggestionDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Record that an idea was added to the list",
+        "tags": [
+          "commission-stages"
+        ]
+      }
+    },
+    "/commission-stages/mine/suggestions/{suggestionId}/ideas/{ideaId}/dismissed": {
+      "post": {
+        "operationId": "dismissStageIdea",
+        "parameters": [
+          {
+            "name": "suggestionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ideaId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StageSuggestionDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Dismiss an idea",
+        "tags": [
+          "commission-stages"
+        ]
+      }
+    },
     "/projects": {
       "get": {
         "operationId": "projects",
@@ -18145,6 +18295,182 @@
         "required": [
           "stages",
           "payments"
+        ]
+      },
+      "AiSuggestionKind": {
+        "type": "string",
+        "enum": [
+          "TYPE_STAGES",
+          "HISTORY"
+        ]
+      },
+      "StageIdeaStatus": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "ADDED",
+          "DISMISSED"
+        ]
+      },
+      "StageIdeaDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "description": "Stage key to use if the idea is added"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "days": {
+            "type": "number",
+            "nullable": true
+          },
+          "afterKey": {
+            "type": "string",
+            "nullable": true,
+            "description": "Stage key the idea goes after; null for first"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why, in one short line"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StageIdeaStatus"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "label",
+          "description",
+          "days",
+          "afterKey",
+          "reason",
+          "status"
+        ]
+      },
+      "StageSuggestionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AiSuggestionKind"
+              }
+            ]
+          },
+          "finishedOrders": {
+            "type": "number",
+            "description": "Finished orders the run looked at"
+          },
+          "ideas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StageIdeaDto"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "finishedOrders",
+          "ideas",
+          "createdAt"
+        ]
+      },
+      "StageSuggestionsDto": {
+        "type": "object",
+        "properties": {
+          "latest": {
+            "nullable": true,
+            "description": "The latest run for this list; null if it never ran",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StageSuggestionDto"
+              }
+            ]
+          },
+          "finishedOrders": {
+            "type": "number",
+            "description": "Finished orders a new run would look at"
+          },
+          "limitReached": {
+            "type": "boolean",
+            "description": "Whether today's runs are used up"
+          }
+        },
+        "required": [
+          "latest",
+          "finishedOrders",
+          "limitReached"
+        ]
+      },
+      "RunStageSuggestionsDto": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "vi",
+              "zh",
+              "ja"
+            ],
+            "description": "Language for the ideas; English if left out"
+          }
+        }
+      },
+      "StageSuggestionRunDto": {
+        "type": "object",
+        "properties": {
+          "latest": {
+            "nullable": true,
+            "description": "The latest run for this list; null if it never ran",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StageSuggestionDto"
+              }
+            ]
+          },
+          "finishedOrders": {
+            "type": "number",
+            "description": "Finished orders a new run would look at"
+          },
+          "limitReached": {
+            "type": "boolean",
+            "description": "Whether today's runs are used up"
+          },
+          "failed": {
+            "type": "boolean",
+            "description": "True when the AI gave no usable ideas; nothing changed"
+          }
+        },
+        "required": [
+          "latest",
+          "finishedOrders",
+          "limitReached",
+          "failed"
         ]
       },
       "ProjectArtworkDto": {

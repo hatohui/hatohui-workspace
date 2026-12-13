@@ -26,9 +26,15 @@ import type {
 
 import type {
   MyStagePlanParams,
+  MyStageSuggestionsParams,
+  RunStageSuggestionsDto,
+  RunStageSuggestionsParams,
   SaveStagePlanDto,
   SaveStagePlanParams,
   StagePlanDto,
+  StageSuggestionDto,
+  StageSuggestionRunDto,
+  StageSuggestionsDto,
   UseSharedStagePlanParams
 } from '../schemas';
 
@@ -351,4 +357,381 @@ export const useUseSharedStagePlan = <TError = unknown,
         TContext
       > => {
       return useMutation(getUseSharedStagePlanMutationOptions(options), queryClient);
+    }
+    export type myStageSuggestionsResponse200 = {
+  data: StageSuggestionsDto
+  status: 200
+}
+
+export type myStageSuggestionsResponseSuccess = (myStageSuggestionsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type myStageSuggestionsResponse = (myStageSuggestionsResponseSuccess)
+
+export const getMyStageSuggestionsUrl = (params?: MyStageSuggestionsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/commission-stages/mine/suggestions?${stringifiedParams}` : `/commission-stages/mine/suggestions`
+}
+
+/**
+ * @summary The latest AI stage ideas for a list, and whether today's runs are used up
+ */
+export const myStageSuggestions = async (params?: MyStageSuggestionsParams, options?: RequestInit): Promise<myStageSuggestionsResponse> => {
+
+  return customFetch<myStageSuggestionsResponse>(getMyStageSuggestionsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getMyStageSuggestionsQueryKey = (params?: MyStageSuggestionsParams,) => {
+    return [
+    `/commission-stages/mine/suggestions`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getMyStageSuggestionsQueryOptions = <TData = Awaited<ReturnType<typeof myStageSuggestions>>, TError = unknown>(params?: MyStageSuggestionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myStageSuggestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getMyStageSuggestionsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof myStageSuggestions>>> = ({ signal }) => myStageSuggestions(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof myStageSuggestions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type MyStageSuggestionsQueryResult = NonNullable<Awaited<ReturnType<typeof myStageSuggestions>>>
+export type MyStageSuggestionsQueryError = unknown
+
+
+export function useMyStageSuggestions<TData = Awaited<ReturnType<typeof myStageSuggestions>>, TError = unknown>(
+ params: undefined |  MyStageSuggestionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof myStageSuggestions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof myStageSuggestions>>,
+          TError,
+          Awaited<ReturnType<typeof myStageSuggestions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMyStageSuggestions<TData = Awaited<ReturnType<typeof myStageSuggestions>>, TError = unknown>(
+ params?: MyStageSuggestionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myStageSuggestions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof myStageSuggestions>>,
+          TError,
+          Awaited<ReturnType<typeof myStageSuggestions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMyStageSuggestions<TData = Awaited<ReturnType<typeof myStageSuggestions>>, TError = unknown>(
+ params?: MyStageSuggestionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myStageSuggestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary The latest AI stage ideas for a list, and whether today's runs are used up
+ */
+
+export function useMyStageSuggestions<TData = Awaited<ReturnType<typeof myStageSuggestions>>, TError = unknown>(
+ params?: MyStageSuggestionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myStageSuggestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getMyStageSuggestionsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type runStageSuggestionsResponse200 = {
+  data: StageSuggestionRunDto
+  status: 200
+}
+
+export type runStageSuggestionsResponseSuccess = (runStageSuggestionsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type runStageSuggestionsResponse = (runStageSuggestionsResponseSuccess)
+
+export const getRunStageSuggestionsUrl = (params?: RunStageSuggestionsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/commission-stages/mine/suggestions?${stringifiedParams}` : `/commission-stages/mine/suggestions`
+}
+
+/**
+ * @summary Ask the AI for stage ideas; the list itself is not changed
+ */
+export const runStageSuggestions = async (runStageSuggestionsDto: RunStageSuggestionsDto,
+    params?: RunStageSuggestionsParams, options?: RequestInit): Promise<runStageSuggestionsResponse> => {
+
+  return customFetch<runStageSuggestionsResponse>(getRunStageSuggestionsUrl(params),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(runStageSuggestionsDto)
+  }
+);}
+
+
+
+
+
+export const getRunStageSuggestionsMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof runStageSuggestions>>, TError,{data: RunStageSuggestionsDto;params?: RunStageSuggestionsParams}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof runStageSuggestions>>, TError,{data: RunStageSuggestionsDto;params?: RunStageSuggestionsParams}, TContext> => {
+
+const mutationKey = ['runStageSuggestions'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof runStageSuggestions>>, {data: RunStageSuggestionsDto;params?: RunStageSuggestionsParams}> = (props) => {
+          const {data,params} = props ?? {};
+
+          return  runStageSuggestions(data,params,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RunStageSuggestionsMutationResult = NonNullable<Awaited<ReturnType<typeof runStageSuggestions>>>
+    export type RunStageSuggestionsMutationBody = RunStageSuggestionsDto
+    export type RunStageSuggestionsMutationError = unknown
+
+    /**
+ * @summary Ask the AI for stage ideas; the list itself is not changed
+ */
+export const useRunStageSuggestions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof runStageSuggestions>>, TError,{data: RunStageSuggestionsDto;params?: RunStageSuggestionsParams}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof runStageSuggestions>>,
+        TError,
+        {data: RunStageSuggestionsDto;params?: RunStageSuggestionsParams},
+        TContext
+      > => {
+      return useMutation(getRunStageSuggestionsMutationOptions(options), queryClient);
+    }
+    export type markStageIdeaAddedResponse200 = {
+  data: StageSuggestionDto
+  status: 200
+}
+
+export type markStageIdeaAddedResponseSuccess = (markStageIdeaAddedResponse200) & {
+  headers: Headers;
+};
+;
+
+export type markStageIdeaAddedResponse = (markStageIdeaAddedResponseSuccess)
+
+export const getMarkStageIdeaAddedUrl = (suggestionId: string,
+    ideaId: string,) => {
+
+
+
+
+  return `/commission-stages/mine/suggestions/${suggestionId}/ideas/${ideaId}/added`
+}
+
+/**
+ * @summary Record that an idea was added to the list
+ */
+export const markStageIdeaAdded = async (suggestionId: string,
+    ideaId: string, options?: RequestInit): Promise<markStageIdeaAddedResponse> => {
+
+  return customFetch<markStageIdeaAddedResponse>(getMarkStageIdeaAddedUrl(suggestionId,ideaId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getMarkStageIdeaAddedMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markStageIdeaAdded>>, TError,{suggestionId: string;ideaId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof markStageIdeaAdded>>, TError,{suggestionId: string;ideaId: string}, TContext> => {
+
+const mutationKey = ['markStageIdeaAdded'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof markStageIdeaAdded>>, {suggestionId: string;ideaId: string}> = (props) => {
+          const {suggestionId,ideaId} = props ?? {};
+
+          return  markStageIdeaAdded(suggestionId,ideaId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MarkStageIdeaAddedMutationResult = NonNullable<Awaited<ReturnType<typeof markStageIdeaAdded>>>
+
+    export type MarkStageIdeaAddedMutationError = unknown
+
+    /**
+ * @summary Record that an idea was added to the list
+ */
+export const useMarkStageIdeaAdded = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markStageIdeaAdded>>, TError,{suggestionId: string;ideaId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof markStageIdeaAdded>>,
+        TError,
+        {suggestionId: string;ideaId: string},
+        TContext
+      > => {
+      return useMutation(getMarkStageIdeaAddedMutationOptions(options), queryClient);
+    }
+    export type dismissStageIdeaResponse200 = {
+  data: StageSuggestionDto
+  status: 200
+}
+
+export type dismissStageIdeaResponseSuccess = (dismissStageIdeaResponse200) & {
+  headers: Headers;
+};
+;
+
+export type dismissStageIdeaResponse = (dismissStageIdeaResponseSuccess)
+
+export const getDismissStageIdeaUrl = (suggestionId: string,
+    ideaId: string,) => {
+
+
+
+
+  return `/commission-stages/mine/suggestions/${suggestionId}/ideas/${ideaId}/dismissed`
+}
+
+/**
+ * @summary Dismiss an idea
+ */
+export const dismissStageIdea = async (suggestionId: string,
+    ideaId: string, options?: RequestInit): Promise<dismissStageIdeaResponse> => {
+
+  return customFetch<dismissStageIdeaResponse>(getDismissStageIdeaUrl(suggestionId,ideaId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getDismissStageIdeaMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof dismissStageIdea>>, TError,{suggestionId: string;ideaId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof dismissStageIdea>>, TError,{suggestionId: string;ideaId: string}, TContext> => {
+
+const mutationKey = ['dismissStageIdea'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof dismissStageIdea>>, {suggestionId: string;ideaId: string}> = (props) => {
+          const {suggestionId,ideaId} = props ?? {};
+
+          return  dismissStageIdea(suggestionId,ideaId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DismissStageIdeaMutationResult = NonNullable<Awaited<ReturnType<typeof dismissStageIdea>>>
+
+    export type DismissStageIdeaMutationError = unknown
+
+    /**
+ * @summary Dismiss an idea
+ */
+export const useDismissStageIdea = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof dismissStageIdea>>, TError,{suggestionId: string;ideaId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof dismissStageIdea>>,
+        TError,
+        {suggestionId: string;ideaId: string},
+        TContext
+      > => {
+      return useMutation(getDismissStageIdeaMutationOptions(options), queryClient);
     }

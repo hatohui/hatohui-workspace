@@ -1,5 +1,6 @@
 'use client';
 
+import { Fragment } from 'react';
 import {
   DndContext,
   KeyboardSensor,
@@ -18,6 +19,7 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { Plus } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
+import type { StageIdeaDto } from '@hatohui/models';
 import { Button, cn } from '@hatohui/ui';
 import { OUTLINE_BUTTON_CLASS } from '@/constants/ui';
 import type { OrderFormMoney } from '@/hooks/useOrderFormMoney';
@@ -28,6 +30,14 @@ import {
 } from '@/lib/stage-plan';
 import type { PaymentActions } from './StagePaymentsPanel';
 import { DeliveryRow, StageEditor, StageRow } from './StageRow';
+import { StageIdeaPlaceholder, StageIdeaRow } from './StageIdeaRow';
+
+export interface IdeaActions {
+  ideas: StageIdeaDto[];
+  isLoading: boolean;
+  add: (idea: StageIdeaDto) => void;
+  dismiss: (idea: StageIdeaDto) => void;
+}
 
 export interface StageActions {
   openKey: string | null;
@@ -104,11 +114,13 @@ export function StageList({
   money,
   stages,
   payments,
+  ideas,
 }: {
   doc: StagePlanDoc;
   money: OrderFormMoney;
   stages: StageActions;
   payments: PaymentActions;
+  ideas: IdeaActions;
 }) {
   const { t } = useTranslation('art');
   const sensors = useSensors(
@@ -118,6 +130,26 @@ export function StageList({
     }),
   );
   const canAdd = doc.stages.length < STAGE_PLAN_LIMITS.stages;
+
+  // Each idea sits after the stage it names; one whose stage is gone goes last.
+  const keys = new Set(doc.stages.map((stage) => stage.key));
+  const lastKey = doc.stages.at(-1)?.key ?? null;
+  const ideasAfter = (key: string | null) =>
+    ideas.ideas
+      .filter((idea) =>
+        idea.afterKey === null || keys.has(idea.afterKey)
+          ? idea.afterKey === key
+          : key === lastKey,
+      )
+      .map((idea) => (
+        <StageIdeaRow
+          key={idea.id}
+          idea={idea}
+          canAdd={canAdd}
+          onAdd={() => ideas.add(idea)}
+          onDismiss={() => ideas.dismiss(idea)}
+        />
+      ));
 
   const handleDragEnd = ({ active, over }: DragEndEvent) => {
     if (over && active.id !== over.id)
@@ -139,17 +171,21 @@ export function StageList({
             aria-label={t('app.orderForms.stages.listLabel')}
             className="space-y-2"
           >
+            {ideasAfter(null)}
             {doc.stages.map((stage, index) => (
-              <SortableStage
-                key={stage.key}
-                stage={stage}
-                index={index}
-                doc={doc}
-                money={money}
-                stages={stages}
-                payments={payments}
-              />
+              <Fragment key={stage.key}>
+                <SortableStage
+                  stage={stage}
+                  index={index}
+                  doc={doc}
+                  money={money}
+                  stages={stages}
+                  payments={payments}
+                />
+                {ideasAfter(stage.key)}
+              </Fragment>
             ))}
+            {ideas.isLoading && <StageIdeaPlaceholder />}
           </ol>
         </SortableContext>
       </DndContext>
