@@ -4,6 +4,7 @@ import { useTranslation } from '@hatohui/i18n';
 import { useProjects } from '@/hooks/useProjects';
 import { useStaggerReveal } from '@/hooks/useStaggerReveal';
 import { ProjectCard } from './ProjectCard';
+import { ProjectsGridSkeleton } from './ProjectsGridSkeleton';
 
 export function ProjectsSection({
   artistId,
@@ -18,8 +19,7 @@ export function ProjectsSection({
   const { items, isLoading } = useProjects(artistId);
   const gridRef = useStaggerReveal<HTMLDivElement>('[data-reveal]', [items]);
 
-  if (isLoading)
-    return <p className="text-muted-foreground">{t('common:loading')}</p>;
+  if (isLoading) return <ProjectsGridSkeleton />;
   if (items.length === 0) {
     return (
       <p className="mt-10 text-center text-muted-foreground">

@@ -6,6 +6,7 @@ import { Button, Card, CardContent, Input, Label } from '@hatohui/ui';
 import type { CommissionGroupDto } from '@hatohui/models';
 import { useCommissionGroupsAdmin } from '@/hooks/useCommissionGroupsAdmin';
 import { GROUPS_ROUTE } from '@/constants/navigation';
+import { GroupCardsSkeleton } from './GroupsSkeleton';
 
 function AddMemberForm({
   onAdd,
@@ -150,7 +151,7 @@ export function CommissionGroupsAdmin() {
       </div>
 
       {isLoading ? (
-        <p className="text-muted-foreground">{t('common:loading')}</p>
+        <GroupCardsSkeleton />
       ) : items.length === 0 ? (
         <p className="text-muted-foreground">
           {t('commission.groupsAdmin.empty')}

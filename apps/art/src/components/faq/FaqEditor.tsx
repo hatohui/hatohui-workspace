@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
+import { EditorPageSkeleton } from '@/components/shared/skeletons/EditorPageSkeleton';
 import { FAQ_ROUTE } from '@/constants/navigation';
 import { useFaqEditor } from '@/hooks/useFaqEditor';
 import { FaqEditorForm } from './FaqEditorForm';
@@ -34,7 +35,7 @@ export function FaqEditor() {
           onSave={editor.save}
         />
       ) : (
-        <p className="text-muted-foreground">{t('common:loading')}</p>
+        <EditorPageSkeleton fields={4} tall={2} />
       )}
     </div>
   );
