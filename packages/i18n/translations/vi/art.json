@@ -810,10 +810,8 @@
         "choices": "Lựa chọn",
         "details": "Chi tiết",
         "review": "Xem lại",
-        "done": "{{step}}, xong",
         "idea": "Ý tưởng của bạn",
-        "count": "{{current}} / {{total}}",
-        "position": "Bước {{current}} / {{total}}"
+        "count": "{{current}} / {{total}}"
       },
       "examples": "Tác phẩm mẫu",
       "ideaPlaceholder": "Mô tả điều bạn muốn",

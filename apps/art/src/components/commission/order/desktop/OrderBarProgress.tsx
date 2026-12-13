@@ -4,16 +4,25 @@ import { useTranslation } from '@hatohui/i18n';
 import { cn } from '@hatohui/ui';
 import type { useCommissionSteps } from '@/hooks/useCommissionSteps';
 
+/** Step name, "Step 2 of 4" and a segment bar. Stacked, the bar fills the width. */
 export function OrderBarProgress({
   steps,
+  stacked = false,
 }: {
   steps: ReturnType<typeof useCommissionSteps>;
+  stacked?: boolean;
 }) {
   const { t } = useTranslation('art');
 
   return (
-    <div className="flex min-w-0 items-center gap-3" aria-live="polite">
-      <p className="nums shrink-0 text-[15px]">
+    <div
+      className={cn(
+        'flex min-w-0',
+        stacked ? 'flex-col gap-2' : 'items-center gap-3',
+      )}
+      aria-live="polite"
+    >
+      <p className="nums min-w-0 shrink-0 truncate text-[15px]">
         <span className="font-semibold">
           {t(`commission.order.steps.${steps.step}`)}
         </span>{' '}
@@ -24,12 +33,13 @@ export function OrderBarProgress({
           })}
         </span>
       </p>
-      <div aria-hidden className="flex gap-1.5">
+      <div aria-hidden className={cn('flex gap-1.5', stacked && 'w-full')}>
         {Array.from({ length: steps.count }, (_, index) => (
           <span
             key={index}
             className={cn(
-              'h-[3px] w-14 rounded-full',
+              'h-[3px] rounded-full',
+              stacked ? 'flex-1' : 'w-14',
               index <= steps.index ? 'bg-primary' : 'bg-meter-off',
             )}
           />
