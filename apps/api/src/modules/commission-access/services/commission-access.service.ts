@@ -11,9 +11,7 @@ import {
   verifyPasscode,
 } from '@/common/utils/passcode';
 import {
-  CommissionAccessMatchDto,
   CommissionPasscodeDto,
-  EmailLookupDto,
   UnlockCommissionDto,
   UnlockedCommissionDto,
 } from '@/modules/commission-access/dto/commission-access.dto';
@@ -35,28 +33,6 @@ export class CommissionAccessService {
       throw new ForbiddenException(WRONG_PASSCODE_MESSAGE);
     }
     return { accessCode: commission.accessCode };
-  }
-
-  async lookup(dto: EmailLookupDto): Promise<CommissionAccessMatchDto[]> {
-    const commissions = await this.db.commission.findMany({
-      where: {
-        artistId: dto.artistId,
-        purgedAt: null,
-        client: { email: { equals: dto.email.trim(), mode: 'insensitive' } },
-      },
-      include: { detail: { include: { commissionType: true } } },
-      orderBy: { createdAt: 'desc' },
-    });
-
-    return commissions.map((commission) => ({
-      id: commission.id,
-      accessCode: commission.passcodeHash ? null : commission.accessCode,
-      requiresPasscode: commission.passcodeHash !== null,
-      status: commission.status,
-      commissionTypeKey: commission.detail?.commissionType?.key ?? null,
-      commissionTypeLabel: commission.detail?.commissionType?.label ?? null,
-      createdAt: commission.createdAt.toISOString(),
-    }));
   }
 
   async getForArtist(

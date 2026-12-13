@@ -24,7 +24,7 @@ export function useOrderSent(order: Order) {
     (form.pricing.estimateMode === 'exact'
       ? summary.total
       : t('commission.sent.about', { total: summary.total }));
-  const details = [summary.title, summary.subtitle, total]
+  const details = [form.orderPublicCode, summary.title, summary.subtitle, total]
     .filter(Boolean)
     .join(' · ');
 

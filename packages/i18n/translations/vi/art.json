@@ -250,11 +250,8 @@
   "queue": {
     "title": "Hàng đợi",
     "empty": "Hiện chưa có gì trong hàng đợi.",
-    "hint_one": "{{count}} đơn đang chờ. Chạm vào đơn của bạn để mở.",
-    "hint_other": "{{count}} đơn đang chờ. Chạm vào đơn của bạn để mở.",
     "since": "từ {{date}}",
     "locked": "Được bảo vệ bằng mật mã",
-    "stageProgress": "Giai đoạn {{current}} / {{total}}",
     "stage": {
       "WAITING": "Đang chờ",
       "SKETCHING": "Đang phác thảo",
@@ -267,28 +264,46 @@
       "failed": "Đã có lỗi xảy ra. Vui lòng thử lại."
     },
     "unlock": {
-      "title": "#{{position}} · {{type}}",
+      "title": "{{code}} · {{type}}",
       "description": "Nhập mật mã của commission này để xem chi tiết.",
       "open": "Mở",
-      "opening": "Đang mở…",
-      "titlePosition": "#{{position}}",
-      "order": "Đơn của bạn"
+      "opening": "Đang mở…"
     },
-    "findMine": {
-      "title": "Không tìm thấy của bạn?",
-      "subtitle": "Tra cứu bằng email, hoặc dùng mã đơn riêng của bạn.",
-      "emailTab": "Email",
-      "codeTab": "Mã đơn",
-      "email": "Email",
-      "codeHint": "Mã nằm trong đường link ở email xác nhận đơn.",
-      "noMatches": "Không tìm thấy đơn nào với email này."
+    "inLine": "{{count}} đang chờ",
+    "yours": "Của bạn",
+    "columnEmpty": "Hiện chưa có ai.",
+    "loadFailed": "Không tải được hàng chờ.",
+    "progressLabel": "Bước {{step}} trên {{count}}",
+    "progress": {
+      "queued": "Đã xếp",
+      "sketch": "Phác thảo",
+      "lineArt": "Lineart",
+      "colour": "Tô màu",
+      "delivered": "Đã giao"
+    },
+    "find": {
+      "title": "Tìm đơn của tôi",
+      "body": "Đăng nhập bằng email bạn đã dùng khi gửi yêu cầu.",
+      "or": "hoặc"
+    },
+    "mine": {
+      "title": "Đơn của tôi",
+      "active_other": "{{count}} đang làm",
+      "inLine_ordinal_other": "thứ {{count}} trong hàng",
+      "requestSent": "Đã gửi yêu cầu {{date}} · đang chờ báo giá",
+      "quoteSent": "Đã gửi báo giá {{date}} · đang chờ bạn",
+      "dueBy": "Hoàn thành trước {{date}}",
+      "open": "Mở đơn",
+      "delivered": "Đã giao",
+      "switchEmail": "Đổi email",
+      "noneTitle": "Không có đơn nào cho {{email}}",
+      "noneTitleNoEmail": "Không có đơn nào cho email này",
+      "noneBody": "Bạn có gửi yêu cầu bằng email khác không?",
+      "request": "Gửi yêu cầu commission",
+      "loadFailed": "Không tải được đơn của bạn."
     }
   },
   "orders": {
-    "emailPlaceholder": "email@cua-ban.com",
-    "search": "Tìm đơn hàng",
-    "codeLabel": "Hoặc nếu bạn được cấp mã",
-    "codeGo": "Xem",
     "deliverables": "Tác phẩm hoàn thiện",
     "deliveredAt": "Đã giao vào {{date}}",
     "backToQueue": "Hàng đợi",

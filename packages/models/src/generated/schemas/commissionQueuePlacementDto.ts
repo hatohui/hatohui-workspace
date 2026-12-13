@@ -15,4 +15,7 @@ export interface CommissionQueuePlacementDto {
   /** 0-based index into QUEUE_STAGES */
   stageIndex: number;
   stageCount: number;
+  /** 1-based step of Queued, Sketch, Line art, Colour, Delivered */
+  progressStep: number;
+  progressStepCount: number;
 }

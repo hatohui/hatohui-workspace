@@ -264,11 +264,8 @@
   "queue": {
     "title": "Queue",
     "empty": "Nothing in the queue right now.",
-    "hint_one": "{{count}} commission in line. Tap yours to open it.",
-    "hint_other": "{{count}} commissions in line. Tap yours to open it.",
     "since": "since {{date}}",
     "locked": "Passcode protected",
-    "stageProgress": "Stage {{current}} of {{total}}",
     "stage": {
       "WAITING": "Waiting",
       "SKETCHING": "Sketching",
@@ -281,28 +278,50 @@
       "failed": "Something went wrong. Please try again."
     },
     "unlock": {
-      "title": "#{{position}} · {{type}}",
+      "title": "{{code}} · {{type}}",
       "description": "Enter the passcode for this commission to see its details.",
       "open": "Open",
-      "opening": "Opening…",
-      "titlePosition": "#{{position}}",
-      "order": "Your order"
+      "opening": "Opening…"
     },
-    "findMine": {
-      "title": "Can't find yours?",
-      "subtitle": "Look it up with your email, or use your private order code.",
-      "emailTab": "Email",
-      "codeTab": "Order code",
-      "email": "Email",
-      "codeHint": "The code is in the link from your order email.",
-      "noMatches": "No orders found for that email."
+    "inLine": "{{count}} in line",
+    "yours": "Yours",
+    "columnEmpty": "No one here right now.",
+    "loadFailed": "The queue didn't load.",
+    "progressLabel": "Step {{step}} of {{count}}",
+    "progress": {
+      "queued": "Queued",
+      "sketch": "Sketch",
+      "lineArt": "Line art",
+      "colour": "Colour",
+      "delivered": "Delivered"
+    },
+    "find": {
+      "title": "Find my order",
+      "body": "Sign in with the email you used for your request.",
+      "or": "or"
+    },
+    "mine": {
+      "title": "My orders",
+      "active_one": "{{count}} active",
+      "active_other": "{{count}} active",
+      "inLine_ordinal_one": "{{count}}st in line",
+      "inLine_ordinal_two": "{{count}}nd in line",
+      "inLine_ordinal_few": "{{count}}rd in line",
+      "inLine_ordinal_other": "{{count}}th in line",
+      "requestSent": "Request sent {{date}} · waiting for my quote",
+      "quoteSent": "Quote sent {{date}} · waiting for you",
+      "dueBy": "Finished piece by {{date}}",
+      "open": "Open order",
+      "delivered": "Delivered",
+      "switchEmail": "Switch email",
+      "noneTitle": "No orders for {{email}}",
+      "noneTitleNoEmail": "No orders for this email",
+      "noneBody": "Did you send your request with another email?",
+      "request": "Request a commission",
+      "loadFailed": "Your orders didn't load."
     }
   },
   "orders": {
-    "emailPlaceholder": "your@email.com",
-    "search": "Find my orders",
-    "codeLabel": "Or, if I gave you a code",
-    "codeGo": "Go",
     "deliverables": "Final artwork",
     "deliveredAt": "Delivered on {{date}}",
     "backToQueue": "Queue",

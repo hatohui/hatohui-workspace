@@ -5214,6 +5214,38 @@
         ]
       }
     },
+    "/commissions/mine": {
+      "get": {
+        "operationId": "myCommissions",
+        "parameters": [
+          {
+            "name": "artistId",
+            "required": true,
+            "in": "query",
+            "description": "Artist whose orders to list",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyCommissionsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The signed-in client's orders with an artist, found by their email",
+        "tags": [
+          "commissions"
+        ]
+      }
+    },
     "/commissions/lookup/code/{code}": {
       "get": {
         "operationId": "lookupCommissionByCode",
@@ -7906,41 +7938,6 @@
           }
         },
         "summary": "Trade a commission id and its passcode for the order access code",
-        "tags": [
-          "commission-access"
-        ]
-      }
-    },
-    "/commission-access/lookup": {
-      "post": {
-        "operationId": "lookupCommissionsByEmail",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/EmailLookupDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/CommissionAccessMatchDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "summary": "Find a client's commissions with an artist by email",
         "tags": [
           "commission-access"
         ]
@@ -14660,6 +14657,11 @@
             "type": "string",
             "example": "clx1234567890"
           },
+          "publicCode": {
+            "type": "string",
+            "example": "PLVANE",
+            "description": "Six letters shown on the queue. It never opens the order."
+          },
           "artistId": {
             "type": "string"
           },
@@ -14867,6 +14869,7 @@
         },
         "required": [
           "id",
+          "publicCode",
           "artistId",
           "clientId",
           "commissionOpeningId",
@@ -15007,6 +15010,11 @@
           "id": {
             "type": "string",
             "example": "clx1234567890"
+          },
+          "publicCode": {
+            "type": "string",
+            "example": "PLVANE",
+            "description": "Six letters shown on the queue. It never opens the order."
           },
           "artistId": {
             "type": "string"
@@ -15211,6 +15219,7 @@
         },
         "required": [
           "id",
+          "publicCode",
           "artistId",
           "clientId",
           "commissionOpeningId",
@@ -15287,6 +15296,15 @@
             "type": "number",
             "example": 4
           },
+          "progressStep": {
+            "type": "number",
+            "example": 2,
+            "description": "1-based step of Queued, Sketch, Line art, Colour, Delivered"
+          },
+          "progressStepCount": {
+            "type": "number",
+            "example": 5
+          },
           "id": {
             "type": "string",
             "example": "clx1234567890"
@@ -15304,10 +15322,10 @@
             "type": "boolean",
             "description": "Whether a passcode can open this item"
           },
-          "accessCode": {
+          "publicCode": {
             "type": "string",
-            "nullable": true,
-            "description": "Order access code, given only when no passcode is set"
+            "example": "PLVANE",
+            "description": "Six letters shown on the queue. It never opens the order."
           },
           "queuedAt": {
             "type": "string",
@@ -15320,11 +15338,13 @@
           "stage",
           "stageIndex",
           "stageCount",
+          "progressStep",
+          "progressStepCount",
           "id",
           "commissionTypeKey",
           "commissionTypeLabel",
           "isUnlockable",
-          "accessCode",
+          "publicCode",
           "queuedAt"
         ]
       },
@@ -15340,6 +15360,21 @@
         },
         "required": [
           "items"
+        ]
+      },
+      "CommissionStatus": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "ACCEPTED",
+          "DECLINED",
+          "NOT_YET_STARTED",
+          "QUEUED",
+          "SKETCH",
+          "CONFIRMED",
+          "ONGOING",
+          "COMPLETED",
+          "CANCELLED"
         ]
       },
       "CommissionQueuePlacementDto": {
@@ -15369,6 +15404,15 @@
           "stageCount": {
             "type": "number",
             "example": 4
+          },
+          "progressStep": {
+            "type": "number",
+            "example": 2,
+            "description": "1-based step of Queued, Sketch, Line art, Colour, Delivered"
+          },
+          "progressStepCount": {
+            "type": "number",
+            "example": 5
           }
         },
         "required": [
@@ -15376,7 +15420,117 @@
           "total",
           "stage",
           "stageIndex",
-          "stageCount"
+          "stageCount",
+          "progressStep",
+          "progressStepCount"
+        ]
+      },
+      "MyCommissionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "publicCode": {
+            "type": "string",
+            "example": "PLVANE"
+          },
+          "accessCode": {
+            "type": "string",
+            "description": "Private code for the order page"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommissionStatus"
+              }
+            ]
+          },
+          "commissionTypeKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "commissionTypeLabel": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Latest picture the client can see, if any"
+          },
+          "deadline": {
+            "type": "string",
+            "nullable": true
+          },
+          "quoteSentAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "deliveredAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "queue": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommissionQueuePlacementDto"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "publicCode",
+          "accessCode",
+          "status",
+          "commissionTypeKey",
+          "commissionTypeLabel",
+          "imageUrl",
+          "deadline",
+          "quoteSentAt",
+          "deliveredAt",
+          "queue",
+          "createdAt"
+        ]
+      },
+      "MyCommissionsDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "The signed-in email the orders were found by"
+          },
+          "active": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MyCommissionDto"
+            }
+          },
+          "waiting": {
+            "description": "Requests still waiting on the artist",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MyCommissionDto"
+            }
+          },
+          "delivered": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MyCommissionDto"
+            }
+          }
+        },
+        "required": [
+          "email",
+          "active",
+          "waiting",
+          "delivered"
         ]
       },
       "CommentDto": {
@@ -15464,6 +15618,10 @@
           "id": {
             "type": "string",
             "example": "clx1234567890"
+          },
+          "publicCode": {
+            "type": "string",
+            "example": "PLVANE"
           },
           "accessCode": {
             "type": "string",
@@ -15598,6 +15756,7 @@
         },
         "required": [
           "id",
+          "publicCode",
           "accessCode",
           "idea",
           "deadline",
@@ -15649,6 +15808,10 @@
           "id": {
             "type": "string",
             "example": "clx1234567890"
+          },
+          "publicCode": {
+            "type": "string",
+            "example": "PLVANE"
           },
           "accessCode": {
             "type": "string",
@@ -15758,6 +15921,7 @@
         },
         "required": [
           "id",
+          "publicCode",
           "accessCode",
           "idea",
           "deadline",
@@ -15926,6 +16090,11 @@
           "id": {
             "type": "string",
             "example": "clx1234567890"
+          },
+          "publicCode": {
+            "type": "string",
+            "example": "PLVANE",
+            "description": "Six letters shown on the queue. It never opens the order."
           },
           "artistId": {
             "type": "string"
@@ -16147,6 +16316,7 @@
         },
         "required": [
           "id",
+          "publicCode",
           "artistId",
           "clientId",
           "commissionOpeningId",
@@ -18508,75 +18678,6 @@
         },
         "required": [
           "accessCode"
-        ]
-      },
-      "EmailLookupDto": {
-        "type": "object",
-        "properties": {
-          "artistId": {
-            "type": "string",
-            "description": "Artist whose queue is being searched"
-          },
-          "email": {
-            "type": "string",
-            "example": "jane@example.com"
-          }
-        },
-        "required": [
-          "artistId",
-          "email"
-        ]
-      },
-      "CommissionAccessMatchDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "accessCode": {
-            "type": "string",
-            "nullable": true,
-            "description": "Null when the order is passcode protected"
-          },
-          "requiresPasscode": {
-            "type": "boolean"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "PENDING",
-              "ACCEPTED",
-              "DECLINED",
-              "NOT_YET_STARTED",
-              "QUEUED",
-              "SKETCH",
-              "CONFIRMED",
-              "ONGOING",
-              "COMPLETED",
-              "CANCELLED"
-            ]
-          },
-          "commissionTypeKey": {
-            "type": "string",
-            "nullable": true
-          },
-          "commissionTypeLabel": {
-            "type": "string",
-            "nullable": true
-          },
-          "createdAt": {
-            "type": "string",
-            "example": "2026-07-23T00:00:00.000Z"
-          }
-        },
-        "required": [
-          "id",
-          "accessCode",
-          "requiresPasscode",
-          "status",
-          "commissionTypeKey",
-          "commissionTypeLabel",
-          "createdAt"
         ]
       },
       "SetClientPasscodeDto": {

@@ -1,22 +1,31 @@
 'use client';
 
-import { useTranslation } from '@hatohui/i18n';
+import { useCommissionQueue } from '@/hooks/useCommissionQueue';
+import { useMyQueueOrders } from '@/hooks/useMyQueueOrders';
+import { useFindMyOrder } from '@/hooks/useFindMyOrder';
 import { useQueueUnlock } from '@/hooks/useQueueUnlock';
-import { QueueList } from './QueueList';
-import { QueueFindMine } from './QueueFindMine';
+import { QueueHeader } from './QueueHeader';
+import { QueueBoard } from './QueueBoard';
+import { MyOrders } from './MyOrders';
+import { FindMyOrderDialog } from './FindMyOrderDialog';
 import { QueueUnlockDialog } from './QueueUnlockDialog';
 
 export function QueuePageContent({ artistId }: { artistId: string }) {
-  const { t } = useTranslation('art');
+  const queue = useCommissionQueue(artistId);
+  const mine = useMyQueueOrders(artistId);
+  const find = useFindMyOrder();
   const unlock = useQueueUnlock();
 
   return (
-    <div className="space-y-12">
-      <div className="space-y-6">
-        <h1 className="font-serif text-3xl">{t('queue.title')}</h1>
-        <QueueList artistId={artistId} onSelect={unlock.openQueueItem} />
-      </div>
-      <QueueFindMine artistId={artistId} onLocked={unlock.openMatch} />
+    <div className="space-y-8">
+      <QueueHeader count={queue.items.length} mine={mine} find={find} />
+      {mine.user && <MyOrders mine={mine} find={find} />}
+      <QueueBoard
+        queue={queue}
+        accessCodeById={mine.accessCodeById}
+        onSelect={unlock.openQueueItem}
+      />
+      <FindMyOrderDialog find={find} />
       <QueueUnlockDialog unlock={unlock} />
     </div>
   );

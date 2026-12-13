@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { useTranslation } from '@hatohui/i18n';
 import {
   useUnlockQueuedCommission,
-  type CommissionAccessMatchDto,
   type CommissionQueueItemDto,
 } from '@hatohui/models';
 import { queueOrderPath } from '@/constants/queue';
@@ -50,25 +49,27 @@ export function useQueueUnlock() {
     if (result) router.push(queueOrderPath(result.data.accessCode));
   };
 
-  const openQueueItem = (item: CommissionQueueItemDto) => {
-    if (item.accessCode) {
-      router.push(queueOrderPath(item.accessCode));
+  const openQueueItem = (
+    item: CommissionQueueItemDto,
+    ownAccessCode?: string,
+  ) => {
+    if (ownAccessCode) {
+      router.push(queueOrderPath(ownAccessCode));
       return;
     }
+    if (!item.isUnlockable) return;
     const type = typeOf(item);
     open({
       id: item.id,
       title: type
-        ? t('queue.unlock.title', { position: item.position, type })
-        : t('queue.unlock.titlePosition', { position: item.position }),
+        ? t('queue.unlock.title', { code: item.publicCode, type })
+        : item.publicCode,
     });
   };
 
   return {
     target,
     openQueueItem,
-    openMatch: (match: CommissionAccessMatchDto) =>
-      open({ id: match.id, title: typeOf(match) ?? t('queue.unlock.order') }),
     close: () => setTarget(null),
     passcode,
     setPasscode,

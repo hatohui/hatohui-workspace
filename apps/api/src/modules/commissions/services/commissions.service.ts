@@ -2,6 +2,7 @@ import { OrderFormsService } from '@/modules/order-forms/services/order-forms.se
 import type { OrderAnswerDto } from '@/modules/order-forms/dto/order-form.dto';
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   Injectable,
   NotFoundException,
@@ -13,6 +14,7 @@ import { USER_SETTING_TYPES } from '@/modules/user-settings/user-settings.consta
 import { UserSettingsService } from '@/modules/user-settings/services/user-settings.service';
 import {
   AppScope,
+  CommissionStatus,
   Visibility,
   type Client,
   type Commission,
@@ -75,6 +77,11 @@ import {
   QUEUE_STAGES,
   QUEUE_STATUSES,
   QUEUE_STATUS_RANK,
+  MY_ORDER_ACTIVE_STATUSES,
+  MY_ORDER_DELIVERED_STATUSES,
+  MY_ORDER_WAITING_STATUSES,
+  PROGRESS_STEP_COUNT,
+  PUBLIC_CODE_ATTEMPTS,
   COMMISSION_MIN_DEADLINE_DAYS,
   DEADLINE_TIMEZONE_SLACK_DAYS,
 } from '@/modules/commissions/commissions.constants';
@@ -87,6 +94,12 @@ import {
   platformForContactMethod,
   type ContactPoint,
 } from '@/modules/clients/utils/contact-points';
+
+import {
+  MyCommissionDto,
+  MyCommissionsDto,
+} from '@/modules/commissions/dto/my-commissions.dto';
+import { randomPublicCode } from '@/modules/commissions/utils/public-code';
 
 const DEFAULT_CURRENCY = 'USD';
 
@@ -154,6 +167,7 @@ export class CommissionsService {
     const commission = await this.db.commission.create({
       data: {
         artistId: dto.artistId,
+        publicCode: await this.newPublicCode(dto.artistId),
         clientId: client.id,
         commissionOpeningId,
         allowGalleryPost,
@@ -206,6 +220,7 @@ export class CommissionsService {
     const commission = await this.db.commission.create({
       data: {
         artistId,
+        publicCode: await this.newPublicCode(artistId),
         clientId: client.id,
         allowGalleryPost: await this.galleryPostFor(
           artistId,
@@ -438,14 +453,105 @@ export class CommissionsService {
                 commissionTypeLabel:
                   commission.detail?.commissionType?.label ?? null,
                 isUnlockable: commission.passcodeHash !== null,
-                accessCode: commission.passcodeHash
-                  ? null
-                  : commission.accessCode,
+                publicCode: commission.publicCode,
                 queuedAt: commission.createdAt.toISOString(),
               },
             ],
       ),
     };
+  }
+
+  /** Every order the signed-in client has with this artist, by section. */
+  async mine(user: User, artistId: string): Promise<MyCommissionsDto> {
+    const [commissions, workOrder] = await Promise.all([
+      this.db.commission.findMany({
+        where: {
+          artistId,
+          purgedAt: null,
+          status: {
+            in: [
+              ...MY_ORDER_WAITING_STATUSES,
+              ...MY_ORDER_ACTIVE_STATUSES,
+              ...MY_ORDER_DELIVERED_STATUSES,
+            ],
+          },
+          client: {
+            OR: [
+              { userId: user.id },
+              { email: { equals: user.email, mode: 'insensitive' } },
+            ],
+          },
+        },
+        include: {
+          ...commissionInclude,
+          resultAssets: { take: 1, orderBy: { createdAt: 'desc' } },
+          progress: {
+            where: {
+              visibility: Visibility.CLIENT,
+              NOT: { images: { isEmpty: true } },
+            },
+            orderBy: { createdAt: 'desc' },
+            take: 1,
+          },
+        },
+        orderBy: { createdAt: 'desc' },
+      }),
+      this.workOrder(artistId),
+    ]);
+    const toMine = (
+      commission: (typeof commissions)[number],
+    ): MyCommissionDto => {
+      const index = workOrder.findIndex((item) => item.id === commission.id);
+      const result = commission.resultAssets[0];
+      return {
+        id: commission.id,
+        publicCode: commission.publicCode,
+        accessCode: commission.accessCode,
+        status: commission.status,
+        commissionTypeKey: commission.detail?.commissionType?.key ?? null,
+        commissionTypeLabel: commission.detail?.commissionType?.label ?? null,
+        imageUrl:
+          result?.thumbnailUrl ??
+          result?.previewUrl ??
+          result?.publicUrl ??
+          commission.progress[0]?.images[0] ??
+          null,
+        deadline: commission.detail?.deadline?.toISOString() ?? null,
+        quoteSentAt: commission.detail?.quoteSentAt?.toISOString() ?? null,
+        deliveredAt: commission.detail?.deliveredAt?.toISOString() ?? null,
+        queue:
+          index === -1
+            ? null
+            : toPlacement(workOrder[index], index, workOrder.length),
+        createdAt: commission.createdAt.toISOString(),
+      };
+    };
+    const inSection = (statuses: CommissionStatus[]) =>
+      commissions
+        .filter((commission) => statuses.includes(commission.status))
+        .map(toMine);
+    const active = inSection(MY_ORDER_ACTIVE_STATUSES).sort(
+      (a, b) => (a.queue?.position ?? 0) - (b.queue?.position ?? 0),
+    );
+    return {
+      email: user.email,
+      active,
+      waiting: inSection(MY_ORDER_WAITING_STATUSES),
+      delivered: inSection(MY_ORDER_DELIVERED_STATUSES),
+    };
+  }
+
+  /** A six-letter code no other order with this artist uses. */
+  private async newPublicCode(artistId: string): Promise<string> {
+    for (let attempt = 0; attempt < PUBLIC_CODE_ATTEMPTS; attempt++) {
+      const code = randomPublicCode();
+      const taken = await this.db.commission.findFirst({
+        where: { artistId, publicCode: code },
+        select: { id: true },
+      });
+      if (!taken) return code;
+    }
+    throw new ConflictException('Could not make a public code, try again');
   }
 
   private async workOrder(
@@ -1059,6 +1165,7 @@ function toCommissionDto(commission: CommissionWithRelations): CommissionDto {
   const detail = requireDetail(commission);
   return {
     id: commission.id,
+    publicCode: commission.publicCode,
     artistId: commission.artistId,
     clientId: commission.clientId,
     commissionOpeningId: commission.commissionOpeningId,
@@ -1111,6 +1218,7 @@ function toPublicDto(commission: CommissionWithRelations): CommissionPublicDto {
   const detail = requireDetail(commission);
   return {
     id: commission.id,
+    publicCode: commission.publicCode,
     accessCode: commission.accessCode,
     idea: detail.idea,
     deadline: detail.deadline?.toISOString() ?? null,
@@ -1135,7 +1243,7 @@ function toPublicDto(commission: CommissionWithRelations): CommissionPublicDto {
 }
 
 function toPlacement(
-  commission: Commission,
+  commission: CommissionWithRelations,
   index: number,
   total: number,
 ): CommissionQueuePlacementDto {
@@ -1146,7 +1254,19 @@ function toPlacement(
     stage,
     stageIndex: QUEUE_STAGES.indexOf(stage),
     stageCount: QUEUE_STAGES.length,
+    progressStep: progressStepOf(commission),
+    progressStepCount: PROGRESS_STEP_COUNT,
   };
+}
+
+/** 1-based step of Queued, Sketch, Line art, Colour, Delivered. */
+function progressStepOf(commission: CommissionWithRelations): number {
+  if (commission.status === CommissionStatus.COMPLETED)
+    return PROGRESS_STEP_COUNT;
+  const stage = QUEUE_STAGE_BY_STATUS[commission.status];
+  if (stage === 'SKETCHING') return 2;
+  if (stage === 'IN_PROGRESS') return commission.detail?.lineDoneAt ? 4 : 3;
+  return 1;
 }
 
 function toHistoryDto(history: {

@@ -6,9 +6,9 @@ import {
   type CommissionQueueItemDto,
   type QueueStage,
 } from '@hatohui/models';
+import { QUEUE_COLUMN_ORDER } from '@/constants/queue';
 
-export interface QueueStageGroup {
-  key: string;
+export interface QueueColumn {
   stage: QueueStage;
   items: CommissionQueueItemDto[];
 }
@@ -16,22 +16,20 @@ export interface QueueStageGroup {
 export function useCommissionQueue(artistId: string) {
   const query = useCommissionQueueQuery({ artistId });
   const items = useMemo(() => query.data?.data.items ?? [], [query.data]);
-  const groups = useMemo(
+  const columns = useMemo<QueueColumn[]>(
     () =>
-      items.reduce<QueueStageGroup[]>((acc, item) => {
-        const last = acc.at(-1);
-        if (last?.stage === item.stage) last.items.push(item);
-        else acc.push({ key: item.id, stage: item.stage, items: [item] });
-        return acc;
-      }, []),
+      QUEUE_COLUMN_ORDER.map((stage) => ({
+        stage,
+        items: items.filter((item) => item.stage === stage),
+      })),
     [items],
   );
-  const revealKey = items.map((item) => item.id).join(',');
 
   return {
     items,
-    groups,
-    revealKey,
+    columns,
     isLoading: query.isPending,
+    isError: query.isError,
+    retry: () => void query.refetch(),
   };
 }

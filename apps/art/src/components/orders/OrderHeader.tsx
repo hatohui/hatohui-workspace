@@ -37,6 +37,9 @@ export function OrderHeader({
         <p className="text-sm text-muted-foreground">
           {t('orders.greeting', { name: commission.clientName })}
         </p>
+        <p className="nums text-[12px] font-semibold tracking-[0.12em] text-text-2">
+          {commission.publicCode}
+        </p>
         <h1 className="font-serif text-3xl">
           {format.type(
             commission.commissionTypeKey,

@@ -66,6 +66,12 @@ export class CommissionDto {
   @ApiProperty({ example: 'clx1234567890' })
   id: string;
 
+  @ApiProperty({
+    example: 'PLVANE',
+    description: 'Six letters shown on the queue. It never opens the order.',
+  })
+  publicCode: string;
+
   @ApiProperty()
   artistId: string;
 
@@ -256,6 +262,9 @@ export class SubmittedCommissionDto extends CommissionDto {
 export class CommissionPublicDto {
   @ApiProperty({ example: 'clx1234567890' })
   id: string;
+
+  @ApiProperty({ example: 'PLVANE' })
+  publicCode: string;
 
   @ApiProperty({
     description: 'Private code used to view/manage this commission',

@@ -251,11 +251,8 @@
   "queue": {
     "title": "队列",
     "empty": "队列目前是空的。",
-    "hint_one": "队列中有 {{count}} 个委托。点击你的委托即可打开。",
-    "hint_other": "队列中有 {{count}} 个委托。点击你的委托即可打开。",
     "since": "自 {{date}}",
     "locked": "受口令保护",
-    "stageProgress": "第 {{current}} / {{total}} 阶段",
     "stage": {
       "WAITING": "等待中",
       "SKETCHING": "草图中",
@@ -268,28 +265,46 @@
       "failed": "出了点问题，请重试。"
     },
     "unlock": {
-      "title": "#{{position}} · {{type}}",
+      "title": "{{code}} · {{type}}",
       "description": "输入该委托的口令以查看详情。",
       "open": "打开",
-      "opening": "正在打开…",
-      "titlePosition": "#{{position}}",
-      "order": "你的订单"
+      "opening": "正在打开…"
     },
-    "findMine": {
-      "title": "找不到你的委托？",
-      "subtitle": "用邮箱查找，或使用你的订单码。",
-      "emailTab": "邮箱",
-      "codeTab": "订单码",
-      "email": "邮箱",
-      "codeHint": "订单码在订单邮件的链接中。",
-      "noMatches": "没有找到该邮箱的订单。"
+    "inLine": "{{count}} 位在排队",
+    "yours": "你的",
+    "columnEmpty": "目前没有。",
+    "loadFailed": "队列没有加载出来。",
+    "progressLabel": "第 {{step}} 步，共 {{count}} 步",
+    "progress": {
+      "queued": "排队",
+      "sketch": "草图",
+      "lineArt": "线稿",
+      "colour": "上色",
+      "delivered": "交付"
+    },
+    "find": {
+      "title": "查找我的订单",
+      "body": "用你提交请求时的邮箱登录。",
+      "or": "或"
+    },
+    "mine": {
+      "title": "我的订单",
+      "active_other": "{{count}} 个进行中",
+      "inLine_ordinal_other": "排第 {{count}} 位",
+      "requestSent": "{{date}} 已发送请求 · 等待我的报价",
+      "quoteSent": "{{date}} 已发送报价 · 等待你的回复",
+      "dueBy": "{{date}} 前完成",
+      "open": "打开订单",
+      "delivered": "已交付",
+      "switchEmail": "切换邮箱",
+      "noneTitle": "{{email}} 没有订单",
+      "noneTitleNoEmail": "这个邮箱没有订单",
+      "noneBody": "你是用别的邮箱提交的请求吗？",
+      "request": "提交约稿",
+      "loadFailed": "你的订单没有加载出来。"
     }
   },
   "orders": {
-    "emailPlaceholder": "your@email.com",
-    "search": "查找我的订单",
-    "codeLabel": "或者，如果我给了你一个代码",
-    "codeGo": "查看",
     "deliverables": "最终作品",
     "addLinkLabel": "或粘贴链接",
     "addLinkPlaceholder": "https://...",

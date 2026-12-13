@@ -1,12 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsEmail,
-  IsOptional,
-  IsString,
-  MaxLength,
-  MinLength,
-} from 'class-validator';
-import { CommissionStatus, PasscodeSource } from '@prisma/client';
+import { IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { PasscodeSource } from '@prisma/client';
 import {
   PASSCODE_MAX_LENGTH,
   PASSCODE_MIN_LENGTH,
@@ -26,43 +20,6 @@ export class UnlockCommissionDto {
 export class UnlockedCommissionDto {
   @ApiProperty({ description: 'Private code for the order page' })
   accessCode: string;
-}
-
-export class EmailLookupDto {
-  @ApiProperty({ description: 'Artist whose queue is being searched' })
-  @IsString()
-  artistId: string;
-
-  @ApiProperty({ example: 'jane@example.com' })
-  @IsEmail()
-  email: string;
-}
-
-export class CommissionAccessMatchDto {
-  @ApiProperty()
-  id: string;
-
-  @ApiProperty({
-    nullable: true,
-    type: String,
-    description: 'Null when the order is passcode protected',
-  })
-  accessCode: string | null;
-
-  @ApiProperty()
-  requiresPasscode: boolean;
-
-  @ApiProperty({ enum: CommissionStatus })
-  status: CommissionStatus;
-
-  @ApiProperty({ nullable: true, type: String })
-  commissionTypeKey: string | null;
-
-  @ApiProperty({ nullable: true, type: String })
-  commissionTypeLabel: string | null;
-
-  @ApiProperty({ example: '2026-07-23T00:00:00.000Z' })
-  createdAt: string;
 }
 
 export class SetArtistPasscodeDto {
