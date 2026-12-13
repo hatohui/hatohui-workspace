@@ -15,6 +15,7 @@ import { CommissionGalleryToggle } from './CommissionGalleryToggle';
 import { CommissionVisibilityToggle } from './CommissionVisibilityToggle';
 import { CommissionPurgeBanner } from './CommissionPurgeBanner';
 import { CommissionPasscodePanel } from './CommissionPasscodePanel';
+import { CommissionAnswers } from './CommissionAnswers';
 
 export function CommissionDetailAdmin({ id }: { id: string }) {
   const { t } = useTranslation('art');
@@ -79,6 +80,7 @@ function CommissionDetailBody({
   return (
     <>
       <RichTextView value={commission.idea} />
+      <CommissionAnswers commission={commission} />
 
       <CommissionStatusControl
         status={commission.status}

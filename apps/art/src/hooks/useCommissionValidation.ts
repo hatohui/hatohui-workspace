@@ -2,12 +2,20 @@
 
 import { useState, type FocusEvent } from 'react';
 import { useTranslation } from '@hatohui/i18n';
+import type { OrderFormFieldDto } from '@hatohui/models';
 import {
   COMMISSION_MIN_DEADLINE_DAYS,
   COMMISSION_REQUIRED_FIELDS,
   EMAIL_REGEX,
-  type CommissionRequiredField,
 } from '@/constants/commission';
+import {
+  answerKey,
+  answeredFields,
+  isAnswerEmpty,
+  isChoiceField,
+  type FormAnswer,
+  type OrderField,
+} from '@/lib/order-form';
 import type { useCommissionForm } from './useCommissionForm';
 import type { useCommissionContact } from './useCommissionContact';
 
@@ -16,15 +24,46 @@ export function useCommissionValidation(
   contact: ReturnType<typeof useCommissionContact>,
 ) {
   const { t } = useTranslation('art');
-  const [touched, setTouched] = useState<CommissionRequiredField[]>([]);
+  const [touched, setTouched] = useState<OrderField[]>([]);
   const [isRevealed, setIsRevealed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
-  const { state, needsIdentity } = form;
+  const { state, needsIdentity, layout } = form;
   const matched = state.matchedIdentity;
   const required = t('commission.form.errors.required');
   const email = state.clientEmail.trim();
 
-  const errors: Record<CommissionRequiredField, string | null> = {
+  const answerError = (
+    field: OrderFormFieldDto,
+    answer: FormAnswer | undefined,
+  ): string | null => {
+    if (isAnswerEmpty(answer)) {
+      if (!field.required) return null;
+      if (field.kind === 'CHECKBOX') return t('commission.order.errors.tick');
+      return isChoiceField(field)
+        ? t('commission.order.errors.pick')
+        : required;
+    }
+    const { min, max } = field.config;
+    const number = answer?.number;
+    if (
+      number != null &&
+      ((min != null && number < min) || (max != null && number > max))
+    ) {
+      return min != null && max != null
+        ? t('commission.order.errors.between', { min, max })
+        : min != null
+          ? t('commission.order.errors.atLeast', { min })
+          : t('commission.order.errors.atMost', { max });
+    }
+    return null;
+  };
+
+  const errors: Record<string, string | null> = {
+    commissionType:
+      form.pricing.needsType && !state.commissionTypeId
+        ? t('commission.order.errors.pick')
+        : null,
     clientName:
       needsIdentity && !matched && !state.clientName.trim() ? required : null,
     clientEmail:
@@ -40,45 +79,45 @@ export function useCommissionValidation(
     acceptTerms: state.acceptedTerms
       ? null
       : t('commission.form.errors.acceptTerms'),
-    deadline:
-      state.deadline &&
-      new Date(`${state.deadline}T00:00:00`) < form.earliestDeadline
+    deadline: !state.deadline
+      ? layout.deadline?.required
+        ? required
+        : null
+      : new Date(`${state.deadline}T00:00:00`) < form.earliestDeadline
         ? t('commission.form.errors.deadlineTooSoon', {
             count: COMMISSION_MIN_DEADLINE_DAYS,
           })
         : null,
   };
+  const questions = answeredFields(layout);
+  for (const field of questions) {
+    errors[answerKey(field.id)] = answerError(field, state.answers[field.id]);
+  }
+  const allFields: OrderField[] = [
+    ...questions.map((field) => answerKey(field.id)),
+    ...COMMISSION_REQUIRED_FIELDS,
+  ];
+  const errorOf = (field: OrderField) => errors[field] ?? null;
 
-  const errorFor = (field: CommissionRequiredField) =>
-    isRevealed || touched.includes(field) ? errors[field] : null;
+  const errorFor = (field: OrderField) =>
+    isRevealed || touched.includes(field) ? errorOf(field) : null;
 
-  const touch = (field: CommissionRequiredField) =>
+  const touch = (field: OrderField) =>
     setTouched((prev) => (prev.includes(field) ? prev : [...prev, field]));
 
-  const focusField = (field: CommissionRequiredField) =>
+  const focusField = (field: OrderField) =>
     document.getElementById(field)?.focus();
 
-  const validate = () => {
-    setIsRevealed(true);
-    const firstInvalid = COMMISSION_REQUIRED_FIELDS.find(
-      (field) => errors[field],
-    );
-    if (firstInvalid) focusField(firstInvalid);
-    return !firstInvalid;
-  };
-
-  const validateFields = (fields: readonly CommissionRequiredField[]) => {
+  const validateFields = (fields: readonly OrderField[]) => {
     setTouched((prev) => [...new Set([...prev, ...fields])]);
-    const firstInvalid = fields.find((field) => errors[field]);
+    setAttempt((prev) => prev + 1);
+    const firstInvalid = fields.find(errorOf);
     if (firstInvalid) focusField(firstInvalid);
     return !firstInvalid;
   };
-
-  const firstInvalid = () =>
-    COMMISSION_REQUIRED_FIELDS.find((field) => errors[field]) ?? null;
 
   const touchOnLeave =
-    (field: CommissionRequiredField) => (event: FocusEvent<HTMLElement>) => {
+    (field: OrderField) => (event: FocusEvent<HTMLElement>) => {
       if (!event.currentTarget.contains(event.relatedTarget)) touch(field);
     };
 
@@ -91,12 +130,16 @@ export function useCommissionValidation(
     errorFor,
     touch,
     touchOnLeave,
-    validate,
     validateFields,
-    firstInvalid,
-    hasError: (field: CommissionRequiredField) => errors[field] !== null,
+    firstInvalid: () => allFields.find(errorOf) ?? null,
+    hasError: (field: OrderField) => errorOf(field) !== null,
     focusField,
-    reveal: () => setIsRevealed(true),
+    /** Counts each try to move on, so a closed section can open to its error. */
+    attempt,
+    reveal: () => {
+      setIsRevealed(true);
+      setAttempt((prev) => prev + 1);
+    },
     reset,
   };
 }

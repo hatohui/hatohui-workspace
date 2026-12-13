@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { stepFields } from '@/lib/order-form';
 import { useCommissionForm } from './useCommissionForm';
 import { useCommissionContact } from './useCommissionContact';
 import { useCommissionValidation } from './useCommissionValidation';
@@ -13,12 +14,16 @@ export function useCommissionOrder(artistId: string, isDesktop: boolean) {
   const form = useCommissionForm(artistId);
   const contact = useCommissionContact(form);
   const validation = useCommissionValidation(form, contact);
-  const steps = useCommissionSteps(validation, isDesktop);
-  const labels = useCommissionPriceLabels(form.pricing);
+  const steps = useCommissionSteps(
+    validation,
+    isDesktop,
+    stepFields(form.layout, isDesktop),
+  );
+  const labels = useCommissionPriceLabels(form.catalog);
   const summary = useOrderSummary(form, labels);
   const examples = useCommissionExampleGallery(
     artistId,
-    form.pricing,
+    form.catalog,
     form.state.commissionTypeId,
   );
   const [isClearOpen, setIsClearOpen] = useState(false);

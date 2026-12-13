@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslation } from '@hatohui/i18n';
+import { useOrderFieldLabel } from '@/hooks/useOrderFieldText';
 import type { OrderStep } from '@/constants/commission';
 import type { useCommissionForm } from '@/hooks/useCommissionForm';
 import type { useCommissionPriceLabels } from '@/hooks/useCommissionPriceLabels';
@@ -23,6 +24,7 @@ export function OrderReviewStep({
   onEdit: (step: OrderStep) => void;
 }) {
   const { t } = useTranslation('art');
+  const fieldLabel = useOrderFieldLabel();
   const review = useOrderReview(form, labels);
 
   return (
@@ -41,7 +43,9 @@ export function OrderReviewStep({
           />
         </div>
       </OrderCard>
-      <OrderCard title={t('commission.order.terms')}>
+      <OrderCard
+        title={fieldLabel(form.layout.terms, t('commission.order.terms'))}
+      >
         <CommissionTermsCheckbox
           accepted={form.state.acceptedTerms}
           error={validation.errorFor('acceptTerms')}

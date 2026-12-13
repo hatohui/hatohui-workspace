@@ -136,6 +136,7 @@ export const COMMISSION_GALLERY_SKELETON_COUNT = 6;
 export const LEADING_AT_PATTERN = /^@/;
 
 export const COMMISSION_REQUIRED_FIELDS = [
+  'commissionType',
   'clientName',
   'clientEmail',
   'contactValue',
@@ -151,6 +152,7 @@ export const REFERENCE_LINK_PROTOCOLS = ['http:', 'https:'];
 export const URL_PROTOCOL_PATTERN = /^[a-z][a-z\d+.-]*:\/\//i;
 
 export const COMMISSION_MIN_DEADLINE_DAYS = 3;
+export const ORDER_ESTIMATE_DEBOUNCE_MS = 300;
 
 export const ORDER_STEPS = ['choices', 'details', 'review'] as const;
 export const ORDER_DESKTOP_STEPS = [
@@ -160,31 +162,6 @@ export const ORDER_DESKTOP_STEPS = [
   'review',
 ] as const;
 export type OrderStep = (typeof ORDER_DESKTOP_STEPS)[number];
-
-const DETAILS_FIELDS = [
-  'clientName',
-  'clientEmail',
-  'contactValue',
-  'deadline',
-] as const;
-
-export const ORDER_STEP_FIELDS: Record<
-  OrderStep,
-  readonly CommissionRequiredField[]
-> = {
-  choices: ['idea'],
-  idea: ['idea'],
-  details: DETAILS_FIELDS,
-  review: ['acceptTerms'],
-};
-
-export const ORDER_DESKTOP_STEP_FIELDS: Record<
-  OrderStep,
-  readonly CommissionRequiredField[]
-> = {
-  ...ORDER_STEP_FIELDS,
-  choices: [],
-};
 
 export const DESKTOP_MEDIA_QUERY = '(min-width: 1024px)';
 

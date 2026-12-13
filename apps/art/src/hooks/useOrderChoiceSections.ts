@@ -2,18 +2,20 @@
 
 import { useState } from 'react';
 import { useTranslation } from '@hatohui/i18n';
+import type { OrderFormFieldDto } from '@hatohui/models';
 import type { useCommissionForm } from './useCommissionForm';
 import type { useCommissionPriceLabels } from './useCommissionPriceLabels';
+import { useOrderFieldText } from './useOrderFieldText';
 
 type Form = ReturnType<typeof useCommissionForm>;
 type Labels = ReturnType<typeof useCommissionPriceLabels>;
 
-export type OrderChoiceKey = 'type' | 'option' | 'addons';
-
 export interface OrderChoiceSection {
-  key: OrderChoiceKey;
+  /** "type", or the question's id */
+  key: string;
   title: string;
   summary: string;
+  field: OrderFormFieldDto | null;
 }
 
 const joinParts = (parts: (string | null | undefined)[]) =>
@@ -21,56 +23,46 @@ const joinParts = (parts: (string | null | undefined)[]) =>
 
 export function useOrderChoiceSections(form: Form, labels: Labels) {
   const { t } = useTranslation('art');
-  const { pricing, state } = form;
-  const [chosenKey, setChosenKey] = useState<OrderChoiceKey | 'none' | null>(
-    null,
-  );
+  const text = useOrderFieldText(labels);
+  const { pricing, state, layout } = form;
+  const [chosenKey, setChosenKey] = useState<string | null>(null);
   const type = pricing.types.find((row) => row.id === state.commissionTypeId);
-  const option = pricing.selectedOption;
-  const pickedAddons = pricing.addons.filter((addon) =>
-    state.addonKeys.includes(addon.key),
-  );
+
+  const fieldSummary = (field: OrderFormFieldDto) => {
+    const answer = state.answers[field.id];
+    const chosen = field.choices.filter((choice) =>
+      answer?.choiceIds?.includes(choice.id),
+    );
+    if (chosen.length === 1 && field.kind !== 'CHECKBOX') {
+      return joinParts([chosen[0].label, labels.choicePrice(chosen[0])]);
+    }
+    return (
+      text.answer(field, answer) ??
+      (field.kind === 'MULTI_CHOICE' || field.kind === 'CHECKBOX'
+        ? t('commission.order.none')
+        : '')
+    );
+  };
 
   const sections: OrderChoiceSection[] = [
-    ...(pricing.types.length > 0
+    ...(pricing.needsType
       ? [
           {
-            key: 'type' as const,
+            key: 'type',
             title: t('commission.form.commissionTypeLabel'),
             summary: type
               ? joinParts([labels.typeName(type), labels.typePrice(type)])
               : '',
+            field: null,
           },
         ]
       : []),
-    ...(pricing.optionsForType.length > 1
-      ? [
-          {
-            key: 'option' as const,
-            title: t('commission.form.optionLabel'),
-            summary: option
-              ? joinParts([option.label, labels.optionPrice(option)])
-              : '',
-          },
-        ]
-      : []),
-    ...(pricing.addons.length > 0
-      ? [
-          {
-            key: 'addons' as const,
-            title: t('commission.form.addonsLabel'),
-            summary:
-              pickedAddons.length === 0
-                ? t('commission.order.none')
-                : pickedAddons.length === 1
-                  ? joinParts([
-                      pickedAddons[0].label,
-                      labels.addonPrice(pickedAddons[0]),
-                    ])
-                  : pickedAddons.map((addon) => addon.label).join(', '),
-          },
-        ]
-      : []),
+    ...layout.priced.map((field) => ({
+      key: field.id,
+      title: text.label(field),
+      summary: fieldSummary(field),
+      field,
+    })),
   ];
 
   const openKey =
@@ -79,7 +71,7 @@ export function useOrderChoiceSections(form: Form, labels: Labels) {
   return {
     sections,
     openKey,
-    toggle: (key: OrderChoiceKey) =>
-      setChosenKey(openKey === key ? 'none' : key),
+    open: (key: string) => setChosenKey(key),
+    toggle: (key: string) => setChosenKey(openKey === key ? 'none' : key),
   };
 }

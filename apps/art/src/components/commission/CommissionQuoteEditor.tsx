@@ -72,24 +72,28 @@ export function CommissionQuoteEditor({
         </Select>
       </div>
 
-      <div>
-        <Label>{t('commission.form.optionLabel')}</Label>
-        <Select
-          value={commission.optionKey ?? ''}
-          onValueChange={(value) => void onSaveQuote({ optionKey: value })}
-        >
-          <SelectTrigger>
-            <SelectValue placeholder={t('commission.form.optionPlaceholder')} />
-          </SelectTrigger>
-          <SelectContent>
-            {pricing.optionsForType.map((option) => (
-              <SelectItem key={option.key} value={option.key}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+      {commission.formVersion === null && (
+        <div>
+          <Label>{t('commission.form.optionLabel')}</Label>
+          <Select
+            value={commission.optionKey ?? ''}
+            onValueChange={(value) => void onSaveQuote({ optionKey: value })}
+          >
+            <SelectTrigger>
+              <SelectValue
+                placeholder={t('commission.form.optionPlaceholder')}
+              />
+            </SelectTrigger>
+            <SelectContent>
+              {pricing.optionsForType.map((option) => (
+                <SelectItem key={option.key} value={option.key}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      )}
 
       <div>
         <Label htmlFor="quote">{t('commission.form.estimateLabel')} ($)</Label>

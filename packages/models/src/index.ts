@@ -23,6 +23,7 @@ export * from './generated/commission-access/commission-access';
 export * from './generated/commission-attachments/commission-attachments';
 export * from './generated/artist-dashboard/artist-dashboard';
 export * from './generated/travel/travel';
+export * from './generated/order-forms/order-forms';
 export * from './generated/schemas';
 export {
   setApiBaseUrl,

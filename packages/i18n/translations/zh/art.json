@@ -732,7 +732,32 @@
       "draftRestored": "我保留了你上次未发送的草稿。",
       "keep": "保留",
       "seeAll_other": "查看全部 {{count}} 张",
-      "quoted": "“{{text}}”"
+      "quoted": "“{{text}}”",
+      "limits": {
+        "between": "{{min}} 到 {{max}}",
+        "atLeast": "至少 {{min}}",
+        "atMost": "最多 {{max}}",
+        "each": "每个 {{price}}",
+        "characters_one": "最多 {{count}} 个字",
+        "characters_other": "最多 {{count}} 个字",
+        "images_one": "最多 {{count}} 张图片",
+        "images_other": "最多 {{count}} 张图片"
+      },
+      "errors": {
+        "pick": "请选择一个答案。",
+        "tick": "请勾选此项以继续。",
+        "between": "请选择 {{min}} 到 {{max}} 之间的数字。",
+        "atLeast": "请选择 {{min}} 或以上。",
+        "atMost": "请选择 {{max}} 或以下。"
+      },
+      "referencesLimits": "可选 · 最多 {{images}} 张图片和 {{links}} 个链接",
+      "yes": "是",
+      "pickOne": "请选择",
+      "less": "减少：{{label}}",
+      "more": "增加：{{label}}",
+      "times": "{{label}} × {{count}}",
+      "formLoadError": "无法加载此类型的问题。",
+      "answers": "回答"
     },
     "sent": {
       "title": "谢谢你，{{name}}！",

@@ -4,6 +4,7 @@ import { useTranslation } from '@hatohui/i18n';
 import type {
   CommissionAddonPricingDto,
   CommissionOptionPricingDto,
+  OrderFormChoiceDto,
 } from '@hatohui/models';
 import type { useCommissionPricingEstimate } from './useCommissionPricingEstimate';
 
@@ -56,6 +57,17 @@ export function useCommissionPriceLabels(pricing: Pricing) {
     return money(min);
   };
 
+  const choicePrice = (
+    choice: Pick<OrderFormChoiceDto, 'priceMode' | 'amount' | 'maxAmount'>,
+  ): string | null => {
+    if (choice.priceMode === 'PERCENTAGE')
+      return choice.amount ? `+${choice.amount}%` : null;
+    if (choice.priceMode === 'RANGE')
+      return range(choice.amount, choice.maxAmount);
+    if (choice.priceMode === 'STARTING_FROM') return from(choice.amount);
+    return choice.amount ? money(choice.amount) : null;
+  };
+
   const optionsOf = (typeId: string) =>
     pricing.allOptions.filter((option) => option.commissionTypeId === typeId);
 
@@ -100,6 +112,7 @@ export function useCommissionPriceLabels(pricing: Pricing) {
     typePrice: (type: CommissionType) => typePrice(type.id),
     optionPrice,
     addonPrice,
+    choicePrice,
     typeLabel: (type: CommissionType) =>
       withPrice(typeName(type), typePrice(type.id)),
     optionLabel: (option: CommissionOptionPricingDto) =>

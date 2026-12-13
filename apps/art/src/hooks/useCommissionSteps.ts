@@ -3,11 +3,10 @@
 import { useState } from 'react';
 import {
   ORDER_DESKTOP_STEPS,
-  ORDER_DESKTOP_STEP_FIELDS,
   ORDER_STEPS,
-  ORDER_STEP_FIELDS,
   type OrderStep,
 } from '@/constants/commission';
+import type { OrderField } from '@/lib/order-form';
 import type { CommissionValidation } from './useCommissionValidation';
 
 const scrollToSteps = (isDesktop: boolean) => {
@@ -23,12 +22,12 @@ const scrollToSteps = (isDesktop: boolean) => {
 export function useCommissionSteps(
   validation: CommissionValidation,
   isDesktop: boolean,
+  fields: Record<OrderStep, readonly OrderField[]>,
 ) {
   const [chosen, setChosen] = useState<OrderStep>('choices');
   const order: readonly OrderStep[] = isDesktop
     ? ORDER_DESKTOP_STEPS
     : ORDER_STEPS;
-  const fields = isDesktop ? ORDER_DESKTOP_STEP_FIELDS : ORDER_STEP_FIELDS;
   const step = order.includes(chosen) ? chosen : 'choices';
   const index = order.indexOf(step);
 

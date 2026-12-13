@@ -3,6 +3,7 @@
 import { useTranslation } from '@hatohui/i18n';
 import type { useCommissionForm } from '@/hooks/useCommissionForm';
 import type { useCommissionPriceLabels } from '@/hooks/useCommissionPriceLabels';
+import { useOrderFieldLabel } from '@/hooks/useOrderFieldText';
 import { OrderCard } from './OrderCard';
 import { OrderSwitchRow } from './OrderSwitchRow';
 
@@ -14,6 +15,7 @@ export function OrderVisibilityCard({
   labels: ReturnType<typeof useCommissionPriceLabels>;
 }) {
   const { t } = useTranslation('art');
+  const fieldLabel = useOrderFieldLabel();
   const { privateFee, allowGalleryPost } = form.pricing;
 
   return (
@@ -25,7 +27,7 @@ export function OrderVisibilityCard({
           onChange={(value) => form.update('isPublic', value)}
         />
         <OrderSwitchRow
-          label={t('commission.order.gallery')}
+          label={fieldLabel(form.layout.gallery, t('commission.order.gallery'))}
           note={
             privateFee !== null
               ? t('commission.order.galleryFeeNote', {
