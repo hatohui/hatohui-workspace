@@ -15,6 +15,8 @@ import type { SubmittedCommissionDtoStatus } from './submittedCommissionDtoStatu
 
 export interface SubmittedCommissionDto {
   id: string;
+  /** Six letters shown on the queue. It never opens the order. */
+  publicCode: string;
   artistId: string;
   clientId: string;
   /** @nullable */

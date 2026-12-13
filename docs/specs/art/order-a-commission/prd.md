@@ -107,6 +107,30 @@ the link proves the email the same way Google does, so the same claim runs.
 - The sender is the system parameters `art.signin.senderemail` and
   `art.signin.sendername` (scope `ART`).
 
+## Finding your order
+
+From 2026-12-13 (issue #127) the queue no longer looks orders up by a typed
+email, because anyone could type anyone's email. Clients find their orders by
+signing in.
+
+- Every commission gets a random six-letter `publicCode`, unique per artist.
+  The queue shows it instead of the client or the private `accessCode`; it
+  never opens an order. Existing rows were given one by the migration.
+- `POST /commission-access/lookup` is gone.
+- `GET /commissions/mine?artistId=` (signed in) returns the client's orders
+  with that artist, matched by the account or by its email, split into
+  `active` (accepted or in the queue, with their queue place), `waiting`
+  (requests waiting on the artist) and `delivered`. Each carries its
+  `accessCode`, so the signed-in client opens their order straight from the
+  queue.
+- The queue page shows "Find my order" to guests: Google, or an email sign-in
+  link that comes back to the queue. Signed in, it shows My orders above the
+  queue, the client's own queue cards marked "Yours", and "Switch email", which
+  signs out and opens Find my order again.
+- Queue cards that someone gave a passcode still open with it, as before.
+- Each queue card and order shows progress in five steps: Queued, Sketch,
+  Line art, Colour, Delivered (`progressStep` of `progressStepCount`).
+
 ## Before the form: is the artist open?
 
 The flow starts with a check the diagram did not have. With no `OPEN`

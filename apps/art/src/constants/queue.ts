@@ -6,6 +6,24 @@ export const QUEUE_STAGE_ORDER: QueueStage[] = [
   QueueStage.IN_PROGRESS,
 ];
 
+/** Board columns, left to right, nearest to done first */
+export const QUEUE_COLUMN_ORDER: QueueStage[] = [
+  QueueStage.IN_PROGRESS,
+  QueueStage.SKETCHING,
+  QueueStage.WAITING,
+];
+
+/** i18n keys under queue.progress, in the order a piece moves through them */
+export const ORDER_PROGRESS_STEPS = [
+  'queued',
+  'sketch',
+  'lineArt',
+  'colour',
+  'delivered',
+] as const;
+
+export const FIND_MY_ORDER_EMAIL_ID = 'find-my-order-email';
+
 export const PASSCODE_MIN_LENGTH = 4;
 export const PASSCODE_MAX_LENGTH = 64;
 

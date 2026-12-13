@@ -15,6 +15,9 @@ export interface CommissionQueueItemDto {
   /** 0-based index into QUEUE_STAGES */
   stageIndex: number;
   stageCount: number;
+  /** 1-based step of Queued, Sketch, Line art, Colour, Delivered */
+  progressStep: number;
+  progressStepCount: number;
   id: string;
   /**
      * Also the i18n key: commission.type.<key>
@@ -25,10 +28,7 @@ export interface CommissionQueueItemDto {
   commissionTypeLabel: string | null;
   /** Whether a passcode can open this item */
   isUnlockable: boolean;
-  /**
-     * Order access code, given only when no passcode is set
-     * @nullable
-     */
-  accessCode: string | null;
+  /** Six letters shown on the queue. It never opens the order. */
+  publicCode: string;
   queuedAt: string;
 }

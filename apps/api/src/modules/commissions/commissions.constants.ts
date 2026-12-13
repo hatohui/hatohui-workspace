@@ -65,6 +65,22 @@ export const QUEUE_STAGE_BY_STATUS: Partial<
   [CommissionStatus.ONGOING]: 'IN_PROGRESS',
 };
 
+/** Queued, Sketch, Line art, Colour, Delivered. */
+export const PROGRESS_STEP_COUNT = 5;
+export const PUBLIC_CODE_ATTEMPTS = 8;
+
+/** Orders a signed-in client sees under My orders, by section. */
+export const MY_ORDER_WAITING_STATUSES: CommissionStatus[] = [
+  CommissionStatus.PENDING,
+];
+export const MY_ORDER_ACTIVE_STATUSES: CommissionStatus[] = [
+  CommissionStatus.ACCEPTED,
+  ...QUEUE_STATUSES,
+];
+export const MY_ORDER_DELIVERED_STATUSES: CommissionStatus[] = [
+  CommissionStatus.COMPLETED,
+];
+
 export const NEW_COMMISSION_EMAIL_TEMPLATE_CONFIG_TYPE =
   'art.commissionreceived.templateid';
 export const DELIVERY_EMAIL_TEMPLATE_CONFIG_TYPE =

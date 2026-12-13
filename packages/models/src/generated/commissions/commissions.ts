@@ -38,6 +38,8 @@ import type {
   CreateCommentDto,
   CreatePrivateCommissionDto,
   DeliverCommissionDto,
+  MyCommissionsDto,
+  MyCommissionsParams,
   PaginatedCommissionsDto,
   SendConfirmationEmailDto,
   SendQuoteDto,
@@ -465,6 +467,125 @@ export function useCommissionQueue<TData = Awaited<ReturnType<typeof commissionQ
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getCommissionQueueQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type myCommissionsResponse200 = {
+  data: MyCommissionsDto
+  status: 200
+}
+
+export type myCommissionsResponseSuccess = (myCommissionsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type myCommissionsResponse = (myCommissionsResponseSuccess)
+
+export const getMyCommissionsUrl = (params: MyCommissionsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/commissions/mine?${stringifiedParams}` : `/commissions/mine`
+}
+
+/**
+ * @summary The signed-in client's orders with an artist, found by their email
+ */
+export const myCommissions = async (params: MyCommissionsParams, options?: RequestInit): Promise<myCommissionsResponse> => {
+
+  return customFetch<myCommissionsResponse>(getMyCommissionsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getMyCommissionsQueryKey = (params?: MyCommissionsParams,) => {
+    return [
+    `/commissions/mine`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getMyCommissionsQueryOptions = <TData = Awaited<ReturnType<typeof myCommissions>>, TError = unknown>(params: MyCommissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myCommissions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getMyCommissionsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof myCommissions>>> = ({ signal }) => myCommissions(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof myCommissions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type MyCommissionsQueryResult = NonNullable<Awaited<ReturnType<typeof myCommissions>>>
+export type MyCommissionsQueryError = unknown
+
+
+export function useMyCommissions<TData = Awaited<ReturnType<typeof myCommissions>>, TError = unknown>(
+ params: MyCommissionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof myCommissions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof myCommissions>>,
+          TError,
+          Awaited<ReturnType<typeof myCommissions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMyCommissions<TData = Awaited<ReturnType<typeof myCommissions>>, TError = unknown>(
+ params: MyCommissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myCommissions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof myCommissions>>,
+          TError,
+          Awaited<ReturnType<typeof myCommissions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMyCommissions<TData = Awaited<ReturnType<typeof myCommissions>>, TError = unknown>(
+ params: MyCommissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myCommissions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary The signed-in client's orders with an artist, found by their email
+ */
+
+export function useMyCommissions<TData = Awaited<ReturnType<typeof myCommissions>>, TError = unknown>(
+ params: MyCommissionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myCommissions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getMyCommissionsQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

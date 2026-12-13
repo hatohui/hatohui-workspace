@@ -5,7 +5,8 @@ import { DashboardSkeleton } from '@/components/dashboard/DashboardSkeleton';
 import { GallerySkeletonGrid } from '@/components/gallery/GallerySkeletonGrid';
 import { GalleryTagSkeleton } from '@/components/gallery/GalleryTagSkeleton';
 import { OrderFormSkeleton } from '@/components/commission/order/OrderFormSkeleton';
-import { HeaderSkeleton, RowsSkeleton } from './SkeletonParts';
+import { QueueColumnsSkeleton } from '@/components/queue/QueueBoard';
+import { HeaderSkeleton } from './SkeletonParts';
 import { LoadingRegion } from './LoadingRegion';
 
 /** The home page hero. */
@@ -90,13 +91,16 @@ export function FaqPageSkeleton() {
   );
 }
 
-/** The public queue: title, then the queue rows. */
+/** The public queue: title, then the stage columns. */
 export function QueuePageSkeleton() {
   return (
-    <main className="mx-auto max-w-2xl px-6 py-10">
-      <LoadingRegion className="space-y-6">
-        <Skeleton className="h-9 w-40" />
-        <RowsSkeleton rows={6} />
+    <main className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
+      <LoadingRegion className="space-y-8">
+        <div className="flex items-center justify-between">
+          <Skeleton className="h-10 w-40" />
+          <Skeleton className="h-11 w-36 rounded-lg" />
+        </div>
+        <QueueColumnsSkeleton />
       </LoadingRegion>
     </main>
   );

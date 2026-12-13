@@ -25,9 +25,7 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
-  CommissionAccessMatchDto,
   CommissionPasscodeDto,
-  EmailLookupDto,
   SetArtistPasscodeDto,
   SetClientPasscodeDto,
   UnlockCommissionDto,
@@ -137,88 +135,6 @@ export const useUnlockQueuedCommission = <TError = unknown,
         TContext
       > => {
       return useMutation(getUnlockQueuedCommissionMutationOptions(options), queryClient);
-    }
-    export type lookupCommissionsByEmailResponse200 = {
-  data: CommissionAccessMatchDto[]
-  status: 200
-}
-
-export type lookupCommissionsByEmailResponseSuccess = (lookupCommissionsByEmailResponse200) & {
-  headers: Headers;
-};
-;
-
-export type lookupCommissionsByEmailResponse = (lookupCommissionsByEmailResponseSuccess)
-
-export const getLookupCommissionsByEmailUrl = () => {
-
-
-
-
-  return `/commission-access/lookup`
-}
-
-/**
- * @summary Find a client's commissions with an artist by email
- */
-export const lookupCommissionsByEmail = async (emailLookupDto: EmailLookupDto, options?: RequestInit): Promise<lookupCommissionsByEmailResponse> => {
-
-  return customFetch<lookupCommissionsByEmailResponse>(getLookupCommissionsByEmailUrl(),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(emailLookupDto)
-  }
-);}
-
-
-
-
-
-export const getLookupCommissionsByEmailMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof lookupCommissionsByEmail>>, TError,{data: EmailLookupDto}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof lookupCommissionsByEmail>>, TError,{data: EmailLookupDto}, TContext> => {
-
-const mutationKey = ['lookupCommissionsByEmail'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof lookupCommissionsByEmail>>, {data: EmailLookupDto}> = (props) => {
-          const {data} = props ?? {};
-
-          return  lookupCommissionsByEmail(data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type LookupCommissionsByEmailMutationResult = NonNullable<Awaited<ReturnType<typeof lookupCommissionsByEmail>>>
-    export type LookupCommissionsByEmailMutationBody = EmailLookupDto
-    export type LookupCommissionsByEmailMutationError = unknown
-
-    /**
- * @summary Find a client's commissions with an artist by email
- */
-export const useLookupCommissionsByEmail = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof lookupCommissionsByEmail>>, TError,{data: EmailLookupDto}, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof lookupCommissionsByEmail>>,
-        TError,
-        {data: EmailLookupDto},
-        TContext
-      > => {
-      return useMutation(getLookupCommissionsByEmailMutationOptions(options), queryClient);
     }
     export type setClientCommissionPasscodeResponse200 = {
   data: CommissionPasscodeDto

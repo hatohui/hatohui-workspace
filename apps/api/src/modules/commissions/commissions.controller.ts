@@ -53,6 +53,10 @@ import {
   CreateCommentDto,
 } from '@/modules/commissions/dto/comment.dto';
 import { CommissionQueueDto } from '@/modules/commissions/dto/commission-queue.dto';
+import {
+  MyCommissionsDto,
+  MyCommissionsQueryDto,
+} from '@/modules/commissions/dto/my-commissions.dto';
 
 @ApiTags('commissions')
 @Controller('commissions')
@@ -100,6 +104,21 @@ export class CommissionsController {
   @ApiOkResponse({ type: CommissionQueueDto })
   queue(@Query('artistId') artistId: string): Promise<CommissionQueueDto> {
     return this.commissionsService.queue(artistId);
+  }
+
+  @Get('mine')
+  @UseGuards(AuthGuard)
+  @ApiOperation({
+    operationId: 'myCommissions',
+    summary:
+      "The signed-in client's orders with an artist, found by their email",
+  })
+  @ApiOkResponse({ type: MyCommissionsDto })
+  mine(
+    @Query() query: MyCommissionsQueryDto,
+    @CurrentUser() user: User,
+  ): Promise<MyCommissionsDto> {
+    return this.commissionsService.mine(user, query.artistId);
   }
 
   @Get('lookup/code/:code')

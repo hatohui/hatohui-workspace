@@ -19,6 +19,15 @@ export class CommissionQueuePlacementDto {
 
   @ApiProperty({ example: 4 })
   stageCount: number;
+
+  @ApiProperty({
+    example: 2,
+    description: '1-based step of Queued, Sketch, Line art, Colour, Delivered',
+  })
+  progressStep: number;
+
+  @ApiProperty({ example: 5 })
+  progressStepCount: number;
 }
 
 export class CommissionQueueItemDto extends CommissionQueuePlacementDto {
@@ -39,11 +48,10 @@ export class CommissionQueueItemDto extends CommissionQueuePlacementDto {
   isUnlockable: boolean;
 
   @ApiProperty({
-    nullable: true,
-    type: String,
-    description: 'Order access code, given only when no passcode is set',
+    example: 'PLVANE',
+    description: 'Six letters shown on the queue. It never opens the order.',
   })
-  accessCode: string | null;
+  publicCode: string;
 
   @ApiProperty({ example: '2026-07-23T00:00:00.000Z' })
   queuedAt: string;

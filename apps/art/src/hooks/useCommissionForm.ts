@@ -117,7 +117,10 @@ export function useCommissionForm(artistId: string) {
   );
   const [files, setFiles] = useState<File[]>([]);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [orderAccessCode, setOrderAccessCode] = useState<string | null>(null);
+  const [submittedOrder, setSubmittedOrder] = useState<{
+    accessCode: string;
+    publicCode: string;
+  } | null>(null);
   const [isDraftRestored, setIsDraftRestored] = useState(initialDraft !== null);
   const [hasSubmitError, setHasSubmitError] = useState(false);
 
@@ -221,7 +224,7 @@ export function useCommissionForm(artistId: string) {
     setHasSubmitError(false);
 
     try {
-      setOrderAccessCode(await submitWithUploads(layout.form.id));
+      setSubmittedOrder(await submitWithUploads(layout.form.id));
     } catch {
       setHasSubmitError(true);
       schema.refetch();
@@ -267,7 +270,10 @@ export function useCommissionForm(artistId: string) {
         allowGalleryPost: catalog.allowGalleryPost,
       },
     });
-    return response.data.accessCode;
+    return {
+      accessCode: response.data.accessCode,
+      publicCode: response.data.publicCode,
+    };
   };
 
   const confirmIdentity = (identity: CommissionIdentityDto) =>
@@ -314,7 +320,8 @@ export function useCommissionForm(artistId: string) {
     reset,
     isSubmitting: submitCommission.isPending || isUploading,
     isSubmitted,
-    orderAccessCode,
+    orderAccessCode: submittedOrder?.accessCode ?? null,
+    orderPublicCode: submittedOrder?.publicCode ?? null,
     signedInIdentity: user
       ? {
           displayName: myIdentity?.displayName ?? user.name,

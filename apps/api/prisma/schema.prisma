@@ -701,6 +701,8 @@ model Commission {
   paymentMethod   PaymentMethod? @relation(fields: [paymentMethodId], references: [id], onDelete: SetNull)
 
   accessCode String @unique @default(cuid())
+  /// Six letters shown on the public queue. Never opens the order.
+  publicCode String
 
   passcodeHash      String?
   passcodeSource    PasscodeSource?
@@ -719,6 +721,7 @@ model Commission {
   history  CommissionStatusHistory[]
   progress CommissionProgress[]
 
+  @@unique([artistId, publicCode])
   @@index([artistId, status])
   @@index([clientId])
   @@index([groupId])

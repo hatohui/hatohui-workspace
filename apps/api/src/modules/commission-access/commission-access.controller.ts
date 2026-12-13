@@ -16,9 +16,7 @@ import { CurrentUser } from '@/modules/auth/decorators/current-user.decorator';
 import { CommissionAccessService } from '@/modules/commission-access/services/commission-access.service';
 import { AccessRateLimitGuard } from '@/modules/commission-access/guards/access-rate-limit.guard';
 import {
-  CommissionAccessMatchDto,
   CommissionPasscodeDto,
-  EmailLookupDto,
   SetArtistPasscodeDto,
   SetClientPasscodeDto,
   UnlockCommissionDto,
@@ -40,18 +38,6 @@ export class CommissionAccessController {
   @ApiOkResponse({ type: UnlockedCommissionDto })
   unlock(@Body() dto: UnlockCommissionDto): Promise<UnlockedCommissionDto> {
     return this.access.unlock(dto);
-  }
-
-  @Post('lookup')
-  @HttpCode(200)
-  @UseGuards(AccessRateLimitGuard)
-  @ApiOperation({
-    operationId: 'lookupCommissionsByEmail',
-    summary: "Find a client's commissions with an artist by email",
-  })
-  @ApiOkResponse({ type: CommissionAccessMatchDto, isArray: true })
-  lookup(@Body() dto: EmailLookupDto): Promise<CommissionAccessMatchDto[]> {
-    return this.access.lookup(dto);
   }
 
   @Put('code/:code/passcode')

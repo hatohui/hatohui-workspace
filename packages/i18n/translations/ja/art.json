@@ -251,11 +251,8 @@
   "queue": {
     "title": "キュー",
     "empty": "現在キューには何もありません。",
-    "hint_one": "{{count}}件の依頼が待機中です。自分の依頼をタップして開けます。",
-    "hint_other": "{{count}}件の依頼が待機中です。自分の依頼をタップして開けます。",
     "since": "{{date}}から",
     "locked": "パスコードで保護",
-    "stageProgress": "段階 {{current}} / {{total}}",
     "stage": {
       "WAITING": "順番待ち",
       "SKETCHING": "ラフ制作中",
@@ -268,28 +265,46 @@
       "failed": "問題が発生しました。もう一度お試しください。"
     },
     "unlock": {
-      "title": "#{{position}} · {{type}}",
+      "title": "{{code}} · {{type}}",
       "description": "この依頼のパスコードを入力すると詳細を確認できます。",
       "open": "開く",
-      "opening": "開いています…",
-      "titlePosition": "#{{position}}",
-      "order": "あなたの注文"
+      "opening": "開いています…"
     },
-    "findMine": {
-      "title": "自分の依頼が見つからない場合",
-      "subtitle": "メールアドレス、または注文コードで検索できます。",
-      "emailTab": "メールアドレス",
-      "codeTab": "注文コード",
-      "email": "メールアドレス",
-      "codeHint": "コードは注文メールのリンクに含まれています。",
-      "noMatches": "このメールアドレスの注文は見つかりませんでした。"
+    "inLine": "{{count}}件待ち",
+    "yours": "あなた",
+    "columnEmpty": "今はありません。",
+    "loadFailed": "順番待ちを読み込めませんでした。",
+    "progressLabel": "{{count}}段階中{{step}}段階目",
+    "progress": {
+      "queued": "受付",
+      "sketch": "ラフ",
+      "lineArt": "線画",
+      "colour": "彩色",
+      "delivered": "納品"
+    },
+    "find": {
+      "title": "注文を探す",
+      "body": "依頼に使ったメールアドレスでサインインしてください。",
+      "or": "または"
+    },
+    "mine": {
+      "title": "あなたの注文",
+      "active_other": "{{count}}件進行中",
+      "inLine_ordinal_other": "{{count}}番目",
+      "requestSent": "{{date}}に依頼送信 · 見積もり待ち",
+      "quoteSent": "{{date}}に見積もり送信 · ご返答待ち",
+      "dueBy": "{{date}}までに完成",
+      "open": "注文を開く",
+      "delivered": "納品済み",
+      "switchEmail": "メールを切り替える",
+      "noneTitle": "{{email}}の注文はありません",
+      "noneTitleNoEmail": "このメールの注文はありません",
+      "noneBody": "別のメールアドレスで依頼しましたか？",
+      "request": "依頼する",
+      "loadFailed": "注文を読み込めませんでした。"
     }
   },
   "orders": {
-    "emailPlaceholder": "your@email.com",
-    "search": "注文を検索",
-    "codeLabel": "コードをお持ちの場合はこちら",
-    "codeGo": "表示",
     "deliverables": "完成イラスト",
     "deliveredAt": "{{date}} に納品済み",
     "backToQueue": "キュー",

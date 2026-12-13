@@ -14,6 +14,7 @@ import type { PasscodeSource } from './passcodeSource';
 
 export interface CommissionPublicDetailDto {
   id: string;
+  publicCode: string;
   /** Private code used to view/manage this commission */
   accessCode: string;
   /** Tiptap/ProseMirror JSON document */
