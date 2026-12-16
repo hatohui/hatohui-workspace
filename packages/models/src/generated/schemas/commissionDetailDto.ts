@@ -13,6 +13,7 @@ import type { CommissionDetailDtoStatus } from './commissionDetailDtoStatus';
 import type { CommissionQuoteDraft } from './commissionQuoteDraft';
 import type { CommissionStatusHistoryDto } from './commissionStatusHistoryDto';
 import type { CommissionStepsDto } from './commissionStepsDto';
+import type { CommissionTermsDto } from './commissionTermsDto';
 import type { OrderAnswerDto } from './orderAnswerDto';
 import type { PasscodeSource } from './passcodeSource';
 
@@ -126,6 +127,11 @@ export interface CommissionDetailDto {
   referenceAssets: string[];
   /** @nullable */
   deliveredAt: string | null;
+  /**
+     * The terms the client agreed to; null when there were none
+     * @nullable
+     */
+  terms: CommissionTermsDto | null;
   steps: CommissionStepsDto;
   /** Who set the queue passcode; null when none is set */
   passcodeSource: PasscodeSource | null;

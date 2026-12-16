@@ -11,6 +11,7 @@ import type {
   TermsScopeDto,
   TermsSectionDto,
   TermsVersionDto,
+  CurrentTermsDto,
 } from '@/modules/artist-terms/dto/artist-terms.dto';
 import {
   checkDraft,
@@ -226,10 +227,11 @@ export class ArtistTermsService {
   async getCurrent(
     artistId: string,
     commissionTypeId: string | null,
-  ): Promise<TermsVersionDto> {
+  ): Promise<CurrentTermsDto> {
     const current = await this.findCurrent(artistId, commissionTypeId);
-    if (!current) throw new NotFoundException('No terms yet');
-    return this.getPublicVersion(current.versionId);
+    return {
+      version: current ? await this.getPublicVersion(current.versionId) : null,
+    };
   }
 
   private async toVersionDto(

@@ -496,7 +496,6 @@
       "attachmentsLabel": "Ảnh tham khảo",
       "hideFromQueueLabel": "Ẩn đơn này khỏi hàng đợi công khai",
       "hideFromQueueTooltip": "Hàng đợi công khai chỉ hiển thị loại tranh và tiến độ của đơn này. Tên, thông tin liên hệ, ý tưởng và tài liệu tham khảo của bạn không bao giờ được hiển thị.",
-      "acceptTerms": "Tôi đã đọc và đồng ý với <link>điều khoản dịch vụ</link>",
       "submit": "Gửi yêu cầu",
       "submitting": "Đang gửi...",
       "invalidEmail": "Địa chỉ email không hợp lệ.",
@@ -519,8 +518,9 @@
       "errors": {
         "required": "Trường này là bắt buộc.",
         "ideaRequired": "Hãy kể một chút về thứ bạn muốn vẽ.",
-        "acceptTerms": "Vui lòng đồng ý với điều khoản dịch vụ để tiếp tục.",
-        "deadlineTooSoon": "Hãy chọn ngày cách hôm nay ít nhất {{count}} ngày."
+        "acceptTerms": "Đánh dấu ô để đồng ý với điều khoản.",
+        "deadlineTooSoon": "Hãy chọn ngày cách hôm nay ít nhất {{count}} ngày.",
+        "termsUnavailable": "Cần tải điều khoản trước khi gửi."
       },
       "emailMissing": "Danh tính này chưa có email. Hãy thêm email để mình có thể liên hệ với bạn.",
       "submitFailed": "Không thể gửi yêu cầu. Vui lòng kiểm tra thông tin và thử lại.",
@@ -1024,7 +1024,15 @@
       "formLoadError": "Không tải được câu hỏi cho loại này.",
       "answers": "Câu trả lời",
       "startingPrice": "Giá khởi điểm",
-      "dismissDraftNotice": "Ẩn thông báo này"
+      "dismissDraftNotice": "Ẩn thông báo này",
+      "termsCard": {
+        "version": "Phiên bản {{number}} · {{date}}",
+        "agree": "Tôi đồng ý với các điều khoản này",
+        "loading": "Đang tải điều khoản",
+        "failed": "Không tải được điều khoản.",
+        "tryAgain": "Thử lại",
+        "changed": "Điều khoản đã thay đổi trong lúc bạn xem. Hãy đọc lại rồi đánh dấu ô."
+      }
     },
     "sent": {
       "title": "Cảm ơn {{name}}!",
@@ -2241,5 +2249,19 @@
     "retryBody": "Kiểm tra kết nối rồi thử lại.",
     "tryAgain": "Thử lại",
     "home": "Về trang chủ"
+  },
+  "termsAgreed": {
+    "label": "Điều khoản",
+    "version": "Phiên bản {{number}}",
+    "clientTitle": "Điều khoản bạn đã đồng ý",
+    "artistTitle": "Điều khoản của đơn này",
+    "youAgreed": "Phiên bản {{number}}. Bạn đã đồng ý lúc {{date}}.",
+    "clientAgreed": "Phiên bản {{number}}. {{name}} đã đồng ý lúc {{date}}.",
+    "versionOnly": "Phiên bản {{number}}.",
+    "replacedClient": "{{artist}} đã cập nhật điều khoản vào {{date}}. Đơn của bạn vẫn giữ phiên bản này.",
+    "replacedArtist": "Bạn đã cập nhật điều khoản vào {{date}}. Đơn này vẫn giữ phiên bản này.",
+    "failed": "Không tải được điều khoản này.",
+    "tryAgain": "Thử lại",
+    "close": "Đóng"
   }
 }

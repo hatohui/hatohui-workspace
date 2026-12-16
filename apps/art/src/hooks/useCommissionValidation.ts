@@ -76,9 +76,12 @@ export function useCommissionValidation(
             : t('commission.form.invalidEmail'),
     contactValue: contact.needsValue && !contact.value.trim() ? required : null,
     idea: form.isIdeaEmpty ? t('commission.form.errors.ideaRequired') : null,
-    acceptTerms: state.acceptedTerms
-      ? null
-      : t('commission.form.errors.acceptTerms'),
+    acceptTerms:
+      form.terms.isLoading || form.terms.isError
+        ? t('commission.form.errors.termsUnavailable')
+        : form.terms.version && !form.terms.isAccepted
+          ? t('commission.form.errors.acceptTerms')
+          : null,
     deadline: !state.deadline
       ? layout.deadline?.required
         ? required

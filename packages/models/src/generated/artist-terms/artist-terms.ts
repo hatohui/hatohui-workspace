@@ -26,6 +26,7 @@ import type {
 
 import type {
   CurrentArtistTermsParams,
+  CurrentTermsDto,
   MyTermsParams,
   PublishTermsParams,
   SaveTermsDraftDto,
@@ -58,7 +59,7 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
 };
 
 export type currentArtistTermsResponse200 = {
-  data: TermsVersionDto
+  data: CurrentTermsDto
   status: 200
 }
 

@@ -497,7 +497,6 @@
       "attachmentsLabel": "参考图片",
       "hideFromQueueLabel": "在公开队列中隐藏此委托",
       "hideFromQueueTooltip": "公开队列只显示此委托的类型和进度。你的姓名、联系方式、想法和参考资料不会公开。",
-      "acceptTerms": "我已阅读并同意<link>服务条款</link>",
       "submit": "提交请求",
       "submitting": "正在提交...",
       "invalidEmail": "邮箱地址无效。",
@@ -520,8 +519,9 @@
       "errors": {
         "required": "此项为必填。",
         "ideaRequired": "请简单描述一下你想要的作品。",
-        "acceptTerms": "请同意服务条款后继续。",
-        "deadlineTooSoon": "请选择至少 {{count}} 天后的日期。"
+        "acceptTerms": "请勾选以同意条款。",
+        "deadlineTooSoon": "请选择至少 {{count}} 天后的日期。",
+        "termsUnavailable": "条款加载后才能发送。"
       },
       "emailMissing": "此身份还没有登记电子邮箱，请填写以便我联系你。",
       "submitFailed": "无法提交请求。请检查填写的信息后重试。",
@@ -906,7 +906,15 @@
       "formLoadError": "无法加载此类型的问题。",
       "answers": "回答",
       "startingPrice": "起步价",
-      "dismissDraftNotice": "关闭此提示"
+      "dismissDraftNotice": "关闭此提示",
+      "termsCard": {
+        "version": "第{{number}}版 · {{date}}",
+        "agree": "我同意这些条款",
+        "loading": "正在加载条款",
+        "failed": "无法加载条款。",
+        "tryAgain": "重试",
+        "changed": "你浏览期间条款有更新。请重新阅读后再勾选。"
+      }
     },
     "sent": {
       "title": "谢谢你，{{name}}！",
@@ -2032,5 +2040,19 @@
     "retryBody": "请检查网络后重试。",
     "tryAgain": "重试",
     "home": "返回首页"
+  },
+  "termsAgreed": {
+    "label": "条款",
+    "version": "第{{number}}版",
+    "clientTitle": "你同意的条款",
+    "artistTitle": "此订单的条款",
+    "youAgreed": "第{{number}}版。你于{{date}}同意。",
+    "clientAgreed": "第{{number}}版。{{name}}于{{date}}同意。",
+    "versionOnly": "第{{number}}版。",
+    "replacedClient": "{{artist}}于{{date}}更新了条款。你的订单仍沿用此版本。",
+    "replacedArtist": "你于{{date}}更新了条款。此订单仍沿用此版本。",
+    "failed": "无法加载这些条款。",
+    "tryAgain": "重试",
+    "close": "关闭"
   }
 }

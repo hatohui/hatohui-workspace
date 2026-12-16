@@ -37,6 +37,7 @@ import {
 } from '@/modules/commissions/dto/commission-query.dto';
 import { QuoteReviewService } from '@/modules/commission-quote/services/quote-review.service';
 import { readPayload } from '@/modules/commission-quote/services/order-draft.service';
+import { ArtistTermsService } from '@/modules/artist-terms/services/artist-terms.service';
 import { CommissionDeclineService } from '@/modules/commission-decline/services/commission-decline.service';
 import {
   AddReferenceAssetsDto,
@@ -44,6 +45,7 @@ import {
   CommissionQuoteDraft,
   SubmittedCommissionDto,
   CommissionPublicDto,
+  CommissionTermsDto,
   CreatePrivateCommissionDto,
   DeliverCommissionDto,
   SendQuoteDto,
@@ -122,6 +124,7 @@ type CommissionWithRelations = Commission & {
   aiSuggestions?: { payload: Prisma.JsonValue }[];
   /** Only loaded for the queue, where they decide the column */
   stages?: QueueStageRow[];
+  termsVersion: { id: string; number: number } | null;
 };
 
 type QueueStageRow = { id: string; doneAt: Date | null; skipped: boolean };
@@ -140,6 +143,7 @@ const commissionInclude = {
     take: 1,
     select: { payload: true },
   },
+  termsVersion: { select: { id: true, number: true } },
 } satisfies Prisma.CommissionInclude;
 
 @Injectable()
@@ -158,6 +162,7 @@ export class CommissionsService {
     private readonly orderPlan: OrderPlanService,
     private readonly decline: CommissionDeclineService,
     private readonly quotes: QuoteReviewService,
+    private readonly terms: ArtistTermsService,
   ) {}
 
   async submit(
@@ -179,16 +184,22 @@ export class CommissionsService {
       : null;
     const deadline = form?.deadline ?? dto.deadline;
     assertDeadlineFarEnough(deadline);
-    const [currency, commissionOpeningId, estimate] = await Promise.all([
+    const [currency, commissionOpeningId, estimate, terms] = await Promise.all([
       this.currencyFor(dto.artistId),
       this.commissionOpenings.openIdFor(dto.artistId),
       form
         ? form.estimate
         : this.pricing.estimate(dto.artistId, { ...dto, allowGalleryPost }),
+      this.terms.findCurrent(dto.artistId, dto.commissionTypeId ?? null),
     ]);
     if (!commissionOpeningId) {
       throw new ForbiddenException(
         'This artist is not accepting commissions right now',
+      );
+    }
+    if (terms && dto.termsVersionId !== terms.versionId) {
+      throw new ConflictException(
+        "The artist's terms changed. Read them again and tick the box to agree.",
       );
     }
     const { client, contact } = await this.clientIdentity.resolve(
@@ -204,6 +215,8 @@ export class CommissionsService {
         commissionOpeningId,
         allowGalleryPost,
         status: 'PENDING',
+        termsVersionId: terms?.versionId ?? null,
+        termsAcceptedAt: terms ? new Date() : null,
         detail: {
           create: {
             idea: dto.idea,
@@ -1294,6 +1307,7 @@ function toCommissionDto(commission: CommissionWithRelations): CommissionDto {
     contactValue: detail.contactValue,
     referenceAssets: detail.referenceAssets,
     deliveredAt: detail.deliveredAt?.toISOString() ?? null,
+    terms: termsOf(commission),
     steps: {
       ideaConfirmedAt: detail.ideaConfirmedAt?.toISOString() ?? null,
       sketchConfirmedAt: detail.sketchConfirmedAt?.toISOString() ?? null,
@@ -1305,6 +1319,17 @@ function toCommissionDto(commission: CommissionWithRelations): CommissionDto {
     passcodeSource: commission.passcodeSource,
     createdAt: commission.createdAt.toISOString(),
     updatedAt: commission.updatedAt.toISOString(),
+  };
+}
+
+function termsOf(
+  commission: CommissionWithRelations,
+): CommissionTermsDto | null {
+  if (!commission.termsVersion) return null;
+  return {
+    versionId: commission.termsVersion.id,
+    number: commission.termsVersion.number,
+    acceptedAt: commission.termsAcceptedAt?.toISOString() ?? null,
   };
 }
 
@@ -1331,6 +1356,7 @@ function toPublicDto(commission: CommissionWithRelations): CommissionPublicDto {
     contactPlatform: detail.contactPlatform,
     contactValue: detail.contactValue,
     deliveredAt: detail.deliveredAt?.toISOString() ?? null,
+    terms: termsOf(commission),
     createdAt: commission.createdAt.toISOString(),
     updatedAt: commission.updatedAt.toISOString(),
   };

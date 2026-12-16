@@ -148,3 +148,12 @@ export class TermsVersionDto {
   })
   replacedAt!: string | null;
 }
+
+export class CurrentTermsDto {
+  @ApiProperty({
+    type: TermsVersionDto,
+    nullable: true,
+    description: 'Null when the artist has no published terms',
+  })
+  version!: TermsVersionDto | null;
+}

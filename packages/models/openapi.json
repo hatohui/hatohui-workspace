@@ -7783,6 +7783,239 @@
         ]
       }
     },
+    "/artist-terms": {
+      "get": {
+        "operationId": "currentArtistTerms",
+        "parameters": [
+          {
+            "name": "artistId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the artist's terms for all types",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentTermsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The terms a new order accepts: the type's own, else the artist's terms for all types",
+        "tags": [
+          "artist-terms"
+        ]
+      }
+    },
+    "/artist-terms/versions/{id}": {
+      "get": {
+        "operationId": "artistTermsVersion",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TermsVersionDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "A published version of terms, as clients see it",
+        "tags": [
+          "artist-terms"
+        ]
+      }
+    },
+    "/artist-terms/mine/scopes": {
+      "get": {
+        "operationId": "myTermsScopes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TermsScopeDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Your terms for all types, plus each type with its own terms",
+        "tags": [
+          "artist-terms"
+        ]
+      }
+    },
+    "/artist-terms/mine": {
+      "get": {
+        "operationId": "myTerms",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the artist's terms for all types",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TermsEditorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Your draft, live version and version history",
+        "tags": [
+          "artist-terms"
+        ]
+      }
+    },
+    "/artist-terms/mine/draft": {
+      "put": {
+        "operationId": "saveTermsDraft",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the artist's terms for all types",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveTermsDraftDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TermsEditorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Save every section of your working copy, in order",
+        "tags": [
+          "artist-terms"
+        ]
+      }
+    },
+    "/artist-terms/mine/publish": {
+      "post": {
+        "operationId": "publishTerms",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the artist's terms for all types",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TermsEditorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Make your working copy the version new orders accept",
+        "tags": [
+          "artist-terms"
+        ]
+      }
+    },
+    "/artist-terms/mine/versions/{id}": {
+      "get": {
+        "operationId": "myTermsVersion",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TermsVersionDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "One of your versions with every section, to compare",
+        "tags": [
+          "artist-terms"
+        ]
+      }
+    },
     "/commission-types": {
       "get": {
         "operationId": "commissionTypes",
@@ -8007,239 +8240,6 @@
         "summary": "Remove a commission type from the platform catalog",
         "tags": [
           "commission-types"
-        ]
-      }
-    },
-    "/artist-terms": {
-      "get": {
-        "operationId": "currentArtistTerms",
-        "parameters": [
-          {
-            "name": "artistId",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "commissionTypeId",
-            "required": false,
-            "in": "query",
-            "description": "Leave out for the artist's terms for all types",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TermsVersionDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "The terms a new order accepts: the type's own, else the artist's terms for all types",
-        "tags": [
-          "artist-terms"
-        ]
-      }
-    },
-    "/artist-terms/versions/{id}": {
-      "get": {
-        "operationId": "artistTermsVersion",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TermsVersionDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "A published version of terms, as clients see it",
-        "tags": [
-          "artist-terms"
-        ]
-      }
-    },
-    "/artist-terms/mine/scopes": {
-      "get": {
-        "operationId": "myTermsScopes",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/TermsScopeDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "summary": "Your terms for all types, plus each type with its own terms",
-        "tags": [
-          "artist-terms"
-        ]
-      }
-    },
-    "/artist-terms/mine": {
-      "get": {
-        "operationId": "myTerms",
-        "parameters": [
-          {
-            "name": "commissionTypeId",
-            "required": false,
-            "in": "query",
-            "description": "Leave out for the artist's terms for all types",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TermsEditorDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Your draft, live version and version history",
-        "tags": [
-          "artist-terms"
-        ]
-      }
-    },
-    "/artist-terms/mine/draft": {
-      "put": {
-        "operationId": "saveTermsDraft",
-        "parameters": [
-          {
-            "name": "commissionTypeId",
-            "required": false,
-            "in": "query",
-            "description": "Leave out for the artist's terms for all types",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SaveTermsDraftDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TermsEditorDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Save every section of your working copy, in order",
-        "tags": [
-          "artist-terms"
-        ]
-      }
-    },
-    "/artist-terms/mine/publish": {
-      "post": {
-        "operationId": "publishTerms",
-        "parameters": [
-          {
-            "name": "commissionTypeId",
-            "required": false,
-            "in": "query",
-            "description": "Leave out for the artist's terms for all types",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TermsEditorDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Make your working copy the version new orders accept",
-        "tags": [
-          "artist-terms"
-        ]
-      }
-    },
-    "/artist-terms/mine/versions/{id}": {
-      "get": {
-        "operationId": "myTermsVersion",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TermsVersionDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "One of your versions with every section, to compare",
-        "tags": [
-          "artist-terms"
         ]
       }
     },
@@ -16668,6 +16668,10 @@
           "contactValue": {
             "type": "string",
             "description": "Handle or address on contactPlatform; ignored for 'email'"
+          },
+          "termsVersionId": {
+            "type": "string",
+            "description": "The artist's current terms version the client agreed to; required when the artist has terms"
           }
         },
         "required": [
@@ -16779,6 +16783,28 @@
           "FAILED"
         ],
         "description": "Where the AI quote draft stands; null when there is none"
+      },
+      "CommissionTermsDto": {
+        "type": "object",
+        "properties": {
+          "versionId": {
+            "type": "string",
+            "description": "The terms version the client agreed to"
+          },
+          "number": {
+            "type": "number",
+            "example": 3
+          },
+          "acceptedAt": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "versionId",
+          "number",
+          "acceptedAt"
+        ]
       },
       "CommissionStepsDto": {
         "type": "object",
@@ -17041,6 +17067,16 @@
             "type": "string",
             "nullable": true
           },
+          "terms": {
+            "nullable": true,
+            "description": "The terms the client agreed to; null when there were none",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommissionTermsDto"
+              }
+            ]
+          },
           "steps": {
             "$ref": "#/components/schemas/CommissionStepsDto"
           },
@@ -17107,6 +17143,7 @@
           "contactValue",
           "referenceAssets",
           "deliveredAt",
+          "terms",
           "steps",
           "passcodeSource",
           "createdAt",
@@ -17422,6 +17459,16 @@
             "type": "string",
             "nullable": true
           },
+          "terms": {
+            "nullable": true,
+            "description": "The terms the client agreed to; null when there were none",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommissionTermsDto"
+              }
+            ]
+          },
           "steps": {
             "$ref": "#/components/schemas/CommissionStepsDto"
           },
@@ -17484,6 +17531,7 @@
           "contactValue",
           "referenceAssets",
           "deliveredAt",
+          "terms",
           "steps",
           "passcodeSource",
           "createdAt",
@@ -17952,6 +18000,16 @@
             "type": "string",
             "nullable": true
           },
+          "terms": {
+            "nullable": true,
+            "description": "The terms the client agreed to; null when there were none",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommissionTermsDto"
+              }
+            ]
+          },
           "createdAt": {
             "type": "string",
             "example": "2026-07-23T00:00:00.000Z"
@@ -18039,6 +18097,7 @@
           "contactPlatform",
           "contactValue",
           "deliveredAt",
+          "terms",
           "createdAt",
           "updatedAt",
           "clientName",
@@ -18181,6 +18240,16 @@
             "type": "string",
             "nullable": true
           },
+          "terms": {
+            "nullable": true,
+            "description": "The terms the client agreed to; null when there were none",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommissionTermsDto"
+              }
+            ]
+          },
           "createdAt": {
             "type": "string",
             "example": "2026-07-23T00:00:00.000Z"
@@ -18211,6 +18280,7 @@
           "contactPlatform",
           "contactValue",
           "deliveredAt",
+          "terms",
           "createdAt",
           "updatedAt"
         ]
@@ -18608,6 +18678,16 @@
             "type": "string",
             "nullable": true
           },
+          "terms": {
+            "nullable": true,
+            "description": "The terms the client agreed to; null when there were none",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CommissionTermsDto"
+              }
+            ]
+          },
           "steps": {
             "$ref": "#/components/schemas/CommissionStepsDto"
           },
@@ -18687,6 +18767,7 @@
           "contactValue",
           "referenceAssets",
           "deliveredAt",
+          "terms",
           "steps",
           "passcodeSource",
           "createdAt",
@@ -20058,145 +20139,6 @@
           "fields"
         ]
       },
-      "CommissionTypeDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "key": {
-            "type": "string",
-            "example": "ICON",
-            "description": "Internal slug, derived from label at creation"
-          },
-          "label": {
-            "type": "string",
-            "example": "Icon"
-          },
-          "no": {
-            "type": "number",
-            "description": "Display order, ascending"
-          },
-          "active": {
-            "type": "boolean",
-            "description": "Whether this type exists in the platform catalog at all"
-          },
-          "tagId": {
-            "type": "string",
-            "nullable": true
-          },
-          "tagName": {
-            "type": "string",
-            "nullable": true,
-            "description": "Name of the linked Tag, used for gallery filtering"
-          },
-          "createdAt": {
-            "type": "string"
-          },
-          "updatedAt": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "key",
-          "label",
-          "no",
-          "active",
-          "tagId",
-          "tagName",
-          "createdAt",
-          "updatedAt"
-        ]
-      },
-      "ArtistCommissionTypeDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "nullable": true,
-            "description": "Id of the ArtistCommissionType row, null if never enabled"
-          },
-          "commissionTypeId": {
-            "type": "string"
-          },
-          "key": {
-            "type": "string",
-            "example": "ICON"
-          },
-          "label": {
-            "type": "string",
-            "example": "Icon"
-          },
-          "no": {
-            "type": "number",
-            "description": "Display order, ascending"
-          },
-          "enabled": {
-            "type": "boolean",
-            "description": "Whether the artist has this type turned on"
-          },
-          "optionCount": {
-            "type": "number",
-            "description": "How many options the artist has configured under this type"
-          },
-          "startingPrice": {
-            "type": "number",
-            "nullable": true,
-            "description": "Lowest priced option's price in the artist's currency's smallest unit; null when nothing under this type is priced yet"
-          },
-          "tagName": {
-            "type": "string",
-            "nullable": true,
-            "description": "Gallery tag whose images show as examples for this type on the request form"
-          }
-        },
-        "required": [
-          "id",
-          "commissionTypeId",
-          "key",
-          "label",
-          "no",
-          "enabled",
-          "optionCount",
-          "startingPrice",
-          "tagName"
-        ]
-      },
-      "UpsertArtistCommissionTypeDto": {
-        "type": "object",
-        "properties": {
-          "active": {
-            "type": "boolean"
-          },
-          "no": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "active"
-        ]
-      },
-      "UpsertCommissionTypeDto": {
-        "type": "object",
-        "properties": {
-          "label": {
-            "type": "string",
-            "example": "Icon"
-          },
-          "no": {
-            "type": "number",
-            "default": 0
-          },
-          "active": {
-            "type": "boolean",
-            "default": true
-          }
-        },
-        "required": [
-          "label"
-        ]
-      },
       "TermsSectionDto": {
         "type": "object",
         "properties": {
@@ -20261,6 +20203,24 @@
           "sections",
           "artistName",
           "replacedAt"
+        ]
+      },
+      "CurrentTermsDto": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "nullable": true,
+            "description": "Null when the artist has no published terms",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TermsVersionDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "version"
         ]
       },
       "TermsScopeDto": {
@@ -20418,6 +20378,145 @@
         },
         "required": [
           "sections"
+        ]
+      },
+      "CommissionTypeDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "example": "ICON",
+            "description": "Internal slug, derived from label at creation"
+          },
+          "label": {
+            "type": "string",
+            "example": "Icon"
+          },
+          "no": {
+            "type": "number",
+            "description": "Display order, ascending"
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether this type exists in the platform catalog at all"
+          },
+          "tagId": {
+            "type": "string",
+            "nullable": true
+          },
+          "tagName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Name of the linked Tag, used for gallery filtering"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "label",
+          "no",
+          "active",
+          "tagId",
+          "tagName",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "ArtistCommissionTypeDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true,
+            "description": "Id of the ArtistCommissionType row, null if never enabled"
+          },
+          "commissionTypeId": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "example": "ICON"
+          },
+          "label": {
+            "type": "string",
+            "example": "Icon"
+          },
+          "no": {
+            "type": "number",
+            "description": "Display order, ascending"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the artist has this type turned on"
+          },
+          "optionCount": {
+            "type": "number",
+            "description": "How many options the artist has configured under this type"
+          },
+          "startingPrice": {
+            "type": "number",
+            "nullable": true,
+            "description": "Lowest priced option's price in the artist's currency's smallest unit; null when nothing under this type is priced yet"
+          },
+          "tagName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Gallery tag whose images show as examples for this type on the request form"
+          }
+        },
+        "required": [
+          "id",
+          "commissionTypeId",
+          "key",
+          "label",
+          "no",
+          "enabled",
+          "optionCount",
+          "startingPrice",
+          "tagName"
+        ]
+      },
+      "UpsertArtistCommissionTypeDto": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "no": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "active"
+        ]
+      },
+      "UpsertCommissionTypeDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "example": "Icon"
+          },
+          "no": {
+            "type": "number",
+            "default": 0
+          },
+          "active": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "label"
         ]
       },
       "ProjectArtworkDto": {

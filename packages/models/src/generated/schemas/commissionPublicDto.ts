@@ -8,6 +8,7 @@
 import type { CommissionPublicDtoIdea } from './commissionPublicDtoIdea';
 import type { CommissionPublicDtoPaymentStatus } from './commissionPublicDtoPaymentStatus';
 import type { CommissionPublicDtoStatus } from './commissionPublicDtoStatus';
+import type { CommissionTermsDto } from './commissionTermsDto';
 import type { PasscodeSource } from './passcodeSource';
 
 export interface CommissionPublicDto {
@@ -45,6 +46,11 @@ export interface CommissionPublicDto {
   contactValue: string | null;
   /** @nullable */
   deliveredAt: string | null;
+  /**
+     * The terms the client agreed to; null when there were none
+     * @nullable
+     */
+  terms: CommissionTermsDto | null;
   createdAt: string;
   updatedAt: string;
 }

@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { JSONContent } from '@tiptap/react';
 import {
+  ApiError,
+  useCurrentArtistTerms,
   useMyCommissionIdentity,
   useSubmitCommission,
   type CommissionIdentityDto,
@@ -40,7 +42,8 @@ export interface CommissionFormState {
   isNewContact: boolean;
   isPublic: boolean;
   allowGalleryPost: boolean | null;
-  acceptedTerms: boolean;
+  /** The terms version the client ticked; a newer version needs a new tick */
+  acceptedTermsVersionId: string | null;
   referenceLinks: string[];
 }
 
@@ -58,7 +61,7 @@ const INITIAL_STATE: CommissionFormState = {
   isNewContact: false,
   isPublic: true,
   allowGalleryPost: null,
-  acceptedTerms: false,
+  acceptedTermsVersionId: null,
   referenceLinks: [],
 };
 
@@ -123,6 +126,7 @@ export function useCommissionForm(artistId: string) {
   } | null>(null);
   const [isDraftRestored, setIsDraftRestored] = useState(initialDraft !== null);
   const [hasSubmitError, setHasSubmitError] = useState(false);
+  const [termsChanged, setTermsChanged] = useState(false);
 
   useEffect(() => {
     if (isSubmitted) return;
@@ -156,6 +160,37 @@ export function useCommissionForm(artistId: string) {
     catalog.types.map((type) => type.id),
   );
   const { layout } = schema;
+  const termsQuery = useCurrentArtistTerms(
+    {
+      artistId,
+      commissionTypeId: state.commissionTypeId || undefined,
+    },
+    {
+      query: {
+        enabled:
+          !catalog.isLoading && (!needsType || Boolean(state.commissionTypeId)),
+      },
+    },
+  );
+  const termsVersion = termsQuery.data?.data.version ?? null;
+  const terms = {
+    version: termsVersion,
+    isLoading: termsQuery.isPending,
+    isError: termsQuery.isError && !termsQuery.data,
+    retry: () => void termsQuery.refetch(),
+    isAccepted:
+      termsVersion !== null && state.acceptedTermsVersionId === termsVersion.id,
+    changed: termsChanged,
+    setAccepted: (accepted: boolean) => {
+      setTermsChanged(false);
+      setIsDraftRestored(false);
+      setState((prev) => ({
+        ...prev,
+        acceptedTermsVersionId:
+          accepted && termsVersion ? termsVersion.id : null,
+      }));
+    },
+  };
   const answers = useMemo(
     () => buildAnswers(layout, state.answers, state.deadline),
     [layout, state.answers, state.deadline],
@@ -235,7 +270,13 @@ export function useCommissionForm(artistId: string) {
 
     try {
       setSubmittedOrder(await submitWithUploads(layout.form.id));
-    } catch {
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 409) {
+        // The artist published new terms; the client reads and ticks again.
+        setTermsChanged(true);
+        void termsQuery.refetch();
+        return;
+      }
       setHasSubmitError(true);
       schema.refetch();
       return;
@@ -278,6 +319,7 @@ export function useCommissionForm(artistId: string) {
         referenceUrls: state.referenceLinks,
         isPublic: state.isPublic,
         allowGalleryPost: catalog.allowGalleryPost,
+        termsVersionId: state.acceptedTermsVersionId ?? undefined,
       },
     });
     return {
@@ -329,6 +371,7 @@ export function useCommissionForm(artistId: string) {
       setIsDraftRestored(false);
       setFiles(next);
     },
+    terms,
     submit,
     reset,
     isSubmitting: submitCommission.isPending || isUploading,
