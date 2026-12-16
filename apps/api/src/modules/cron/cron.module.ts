@@ -28,6 +28,11 @@ import {
 } from '@/modules/travel-activities/services/travel-media-thumbnail.executors';
 import { TravelSpotsModule } from '@/modules/travel-spots/travel-spots.module';
 import { TravelSpotImageThumbnailExecutor } from '@/modules/travel-spots/services/travel-spot-image-thumbnail.executor';
+import { CommissionOpeningsModule } from '@/modules/commission-openings/commission-openings.module';
+import {
+  CommissionOpeningCloseExecutor,
+  CommissionOpeningOpenExecutor,
+} from '@/modules/commission-openings/services/commission-opening.executors';
 import { PROCESS_EXECUTORS } from '@/modules/process-queue/process-queue.constants';
 import { BirthdayConfigModule } from './birthday-config.module';
 import { BirthdayCronController } from '@/modules/cron/birthday-cron.controller';
@@ -48,6 +53,7 @@ import { ProcessQueueRunnerService } from '@/modules/cron/services/process-queue
     CommissionPurgeModule,
     CommissionDeclineModule,
     CommissionQuoteModule,
+    CommissionOpeningsModule,
     TravelDishesModule,
     TravelRecommendationsModule,
     TravelEventsModule,
@@ -68,6 +74,8 @@ import { ProcessQueueRunnerService } from '@/modules/cron/services/process-queue
         commissionPurge: CommissionPurgeExecutor,
         commissionDeclineEmail: CommissionDeclineEmailExecutor,
         commissionOrderDraft: CommissionOrderDraftExecutor,
+        commissionOpeningOpen: CommissionOpeningOpenExecutor,
+        commissionOpeningClose: CommissionOpeningCloseExecutor,
         travelDishThumbnail: TravelDishThumbnailExecutor,
         travelRecImageThumbnail: TravelRecommendationImageThumbnailExecutor,
         travelEventThumbnail: TravelEventThumbnailExecutor,
@@ -82,6 +90,8 @@ import { ProcessQueueRunnerService } from '@/modules/cron/services/process-queue
         commissionPurge,
         commissionDeclineEmail,
         commissionOrderDraft,
+        commissionOpeningOpen,
+        commissionOpeningClose,
         travelDishThumbnail,
         travelRecImageThumbnail,
         travelEventThumbnail,
@@ -97,6 +107,8 @@ import { ProcessQueueRunnerService } from '@/modules/cron/services/process-queue
         CommissionPurgeExecutor,
         CommissionDeclineEmailExecutor,
         CommissionOrderDraftExecutor,
+        CommissionOpeningOpenExecutor,
+        CommissionOpeningCloseExecutor,
         TravelDishThumbnailExecutor,
         TravelRecommendationImageThumbnailExecutor,
         TravelEventThumbnailExecutor,

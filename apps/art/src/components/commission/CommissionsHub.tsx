@@ -5,7 +5,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@hatohui/ui';
 import { COMMISSION_HUB_TABS } from '@/constants/commission';
 import { useTabParam } from '@/hooks/useTabParam';
 import { CommissionRequestsView } from '@/components/requests/CommissionRequestsView';
-import { OpeningBar } from './opening/OpeningBar';
 import { KanbanBoard } from './KanbanBoard';
 
 export function CommissionsHub() {
@@ -15,7 +14,6 @@ export function CommissionsHub() {
   return (
     <div className="space-y-6">
       <h1 className="font-serif text-2xl">{t('app.commissions.title')}</h1>
-      <OpeningBar />
 
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>

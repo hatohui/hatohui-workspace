@@ -12,5 +12,7 @@ export type CommissionOpeningDtoEndMode = typeof CommissionOpeningDtoEndMode[key
 export const CommissionOpeningDtoEndMode = {
   MANUAL: 'MANUAL',
   SLOT_CAP: 'SLOT_CAP',
+  TIME_LIMIT: 'TIME_LIMIT',
+  SLOT_CAP_OR_TIME: 'SLOT_CAP_OR_TIME',
   INDEFINITE: 'INDEFINITE',
 } as const;

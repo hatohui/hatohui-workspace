@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import {
+  CalendarDays,
   CircleHelp,
   ClipboardList,
   FolderKanban,
@@ -50,6 +51,7 @@ export function useAppNav(): AppNavItem[] {
     home,
     item('/app/requests', 'requests', <Inbox />),
     item('/app/commissions', 'commissions', <ClipboardList />),
+    item('/app/openings', 'openings', <CalendarDays />),
     item('/app/order-forms', 'orderForms', <ListChecks />),
     item('/app/gallery', 'gallery', <Images />),
     item('/app/projects', 'projects', <FolderKanban />),

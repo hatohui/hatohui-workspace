@@ -88,6 +88,7 @@ export * from './commissionGroupViewDto';
 export * from './commissionIdentityDto';
 export * from './commissionInboxCountsDto';
 export * from './commissionOpeningDto';
+export * from './commissionOpeningDtoCloseReason';
 export * from './commissionOpeningDtoEndMode';
 export * from './commissionOpeningDtoPostBody';
 export * from './commissionOpeningDtoStatus';

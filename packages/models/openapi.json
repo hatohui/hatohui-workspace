@@ -2018,6 +2018,8 @@
                 "COMMISSION_PURGE",
                 "COMMISSION_DECLINE_EMAIL",
                 "COMMISSION_ORDER_DRAFT",
+                "COMMISSION_OPENING_OPEN",
+                "COMMISSION_OPENING_CLOSE",
                 "TRAVEL_DISH_THUMBNAIL",
                 "TRAVEL_RECOMMENDATION_IMAGE_THUMBNAIL",
                 "TRAVEL_EVENT_THUMBNAIL",
@@ -3196,6 +3198,219 @@
         "summary": "Dismiss an idea",
         "tags": [
           "commission-stages"
+        ]
+      }
+    },
+    "/commission-openings/current": {
+      "get": {
+        "operationId": "currentCommissionOpening",
+        "parameters": [
+          {
+            "name": "artistId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommissionOpeningDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The opening a storefront should show for an artist — open, else next scheduled, else most recently closed. 404 only if the artist has never opened.",
+        "tags": [
+          "commission-openings"
+        ]
+      }
+    },
+    "/commission-openings/mine": {
+      "get": {
+        "operationId": "myCommissionOpenings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CommissionOpeningDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List your own commission openings, past and present",
+        "tags": [
+          "commission-openings"
+        ]
+      }
+    },
+    "/commission-openings": {
+      "post": {
+        "operationId": "createCommissionOpening",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertCommissionOpeningDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommissionOpeningDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Open (or schedule) a commission window",
+        "tags": [
+          "commission-openings"
+        ]
+      }
+    },
+    "/commission-openings/{id}": {
+      "put": {
+        "operationId": "updateCommissionOpening",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertCommissionOpeningDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommissionOpeningDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Update the configuration of one of your own commission openings",
+        "tags": [
+          "commission-openings"
+        ]
+      },
+      "delete": {
+        "operationId": "deleteCommissionOpening",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Delete a commission opening that has no commissions attached",
+        "tags": [
+          "commission-openings"
+        ]
+      }
+    },
+    "/commission-openings/{id}/open": {
+      "post": {
+        "operationId": "openCommissionOpening",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommissionOpeningDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Manually open a scheduled commission opening now",
+        "tags": [
+          "commission-openings"
+        ]
+      }
+    },
+    "/commission-openings/{id}/close": {
+      "post": {
+        "operationId": "closeCommissionOpening",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommissionOpeningDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Manually close an open commission opening",
+        "tags": [
+          "commission-openings"
         ]
       }
     },
@@ -6635,219 +6850,6 @@
         "summary": "Add an internal or client-facing note to a commission",
         "tags": [
           "commissions"
-        ]
-      }
-    },
-    "/commission-openings/current": {
-      "get": {
-        "operationId": "currentCommissionOpening",
-        "parameters": [
-          {
-            "name": "artistId",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CommissionOpeningDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "The opening a storefront should show for an artist — open, else next scheduled, else most recently closed. 404 only if the artist has never opened.",
-        "tags": [
-          "commission-openings"
-        ]
-      }
-    },
-    "/commission-openings/mine": {
-      "get": {
-        "operationId": "myCommissionOpenings",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/CommissionOpeningDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "summary": "List your own commission openings, past and present",
-        "tags": [
-          "commission-openings"
-        ]
-      }
-    },
-    "/commission-openings": {
-      "post": {
-        "operationId": "createCommissionOpening",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpsertCommissionOpeningDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CommissionOpeningDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Open (or schedule) a commission window",
-        "tags": [
-          "commission-openings"
-        ]
-      }
-    },
-    "/commission-openings/{id}": {
-      "put": {
-        "operationId": "updateCommissionOpening",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpsertCommissionOpeningDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CommissionOpeningDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Update the configuration of one of your own commission openings",
-        "tags": [
-          "commission-openings"
-        ]
-      },
-      "delete": {
-        "operationId": "deleteCommissionOpening",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "summary": "Delete a commission opening that has no commissions attached",
-        "tags": [
-          "commission-openings"
-        ]
-      }
-    },
-    "/commission-openings/{id}/open": {
-      "post": {
-        "operationId": "openCommissionOpening",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CommissionOpeningDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Manually open a scheduled commission opening now",
-        "tags": [
-          "commission-openings"
-        ]
-      }
-    },
-    "/commission-openings/{id}/close": {
-      "post": {
-        "operationId": "closeCommissionOpening",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CommissionOpeningDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Manually close an open commission opening",
-        "tags": [
-          "commission-openings"
         ]
       }
     },
@@ -12683,6 +12685,8 @@
               "COMMISSION_PURGE",
               "COMMISSION_DECLINE_EMAIL",
               "COMMISSION_ORDER_DRAFT",
+              "COMMISSION_OPENING_OPEN",
+              "COMMISSION_OPENING_CLOSE",
               "TRAVEL_DISH_THUMBNAIL",
               "TRAVEL_RECOMMENDATION_IMAGE_THUMBNAIL",
               "TRAVEL_EVENT_THUMBNAIL",
@@ -13870,6 +13874,148 @@
           "finishedOrders",
           "limitReached",
           "failed"
+        ]
+      },
+      "CommissionOpeningDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "artistId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "SCHEDULED",
+              "OPEN",
+              "CLOSED"
+            ]
+          },
+          "endMode": {
+            "type": "string",
+            "enum": [
+              "MANUAL",
+              "SLOT_CAP",
+              "TIME_LIMIT",
+              "SLOT_CAP_OR_TIME",
+              "INDEFINITE"
+            ]
+          },
+          "scheduledAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "openedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "closedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "slotCap": {
+            "type": "number",
+            "nullable": true,
+            "description": "Closes automatically once this many slots are taken"
+          },
+          "closesAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "Closes automatically at this time (TIME_LIMIT, SLOT_CAP_OR_TIME)"
+          },
+          "closeReason": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "MANUAL",
+              "SLOTS",
+              "TIME"
+            ],
+            "description": "Why a closed opening closed"
+          },
+          "declinedAtClose": {
+            "type": "number",
+            "description": "How many pending requests were declined when it closed"
+          },
+          "slotsTaken": {
+            "type": "number",
+            "description": "How many non-pending, non-declined commissions this opening has taken"
+          },
+          "pendingCount": {
+            "type": "number",
+            "description": "Requests still waiting on this opening; closing it declines them"
+          },
+          "postTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "postBody": {
+            "type": "object",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "artistId",
+          "status",
+          "endMode",
+          "scheduledAt",
+          "openedAt",
+          "closedAt",
+          "slotCap",
+          "closesAt",
+          "closeReason",
+          "declinedAtClose",
+          "slotsTaken",
+          "pendingCount",
+          "postTitle",
+          "postBody",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "UpsertCommissionOpeningDto": {
+        "type": "object",
+        "properties": {
+          "endMode": {
+            "type": "string",
+            "enum": [
+              "MANUAL",
+              "SLOT_CAP",
+              "TIME_LIMIT",
+              "SLOT_CAP_OR_TIME",
+              "INDEFINITE"
+            ]
+          },
+          "scheduledAt": {
+            "type": "string",
+            "description": "When to open — omit to open immediately, set in the future to schedule"
+          },
+          "slotCap": {
+            "type": "number",
+            "description": "Required when endMode is SLOT_CAP or SLOT_CAP_OR_TIME"
+          },
+          "closesAt": {
+            "type": "string",
+            "description": "Required when endMode is TIME_LIMIT or SLOT_CAP_OR_TIME"
+          },
+          "postTitle": {
+            "type": "string"
+          },
+          "postBody": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "endMode"
         ]
       },
       "TravelCatalogSort": {
@@ -18252,123 +18398,6 @@
         "required": [
           "body",
           "visibility"
-        ]
-      },
-      "CommissionOpeningDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "artistId": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "SCHEDULED",
-              "OPEN",
-              "CLOSED"
-            ]
-          },
-          "endMode": {
-            "type": "string",
-            "enum": [
-              "MANUAL",
-              "SLOT_CAP",
-              "INDEFINITE"
-            ]
-          },
-          "scheduledAt": {
-            "type": "string",
-            "nullable": true
-          },
-          "openedAt": {
-            "type": "string",
-            "nullable": true
-          },
-          "closedAt": {
-            "type": "string",
-            "nullable": true
-          },
-          "slotCap": {
-            "type": "number",
-            "nullable": true,
-            "description": "Closes automatically once this many slots are taken"
-          },
-          "slotCapEndsAt": {
-            "type": "string",
-            "nullable": true,
-            "description": "Closes automatically at this time regardless of slot count"
-          },
-          "slotsTaken": {
-            "type": "number",
-            "nullable": true,
-            "description": "How many non-pending, non-declined commissions this opening has taken"
-          },
-          "postTitle": {
-            "type": "string",
-            "nullable": true
-          },
-          "postBody": {
-            "type": "object",
-            "nullable": true
-          },
-          "createdAt": {
-            "type": "string"
-          },
-          "updatedAt": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "artistId",
-          "status",
-          "endMode",
-          "scheduledAt",
-          "openedAt",
-          "closedAt",
-          "slotCap",
-          "slotCapEndsAt",
-          "slotsTaken",
-          "postTitle",
-          "postBody",
-          "createdAt",
-          "updatedAt"
-        ]
-      },
-      "UpsertCommissionOpeningDto": {
-        "type": "object",
-        "properties": {
-          "endMode": {
-            "type": "string",
-            "enum": [
-              "MANUAL",
-              "SLOT_CAP",
-              "INDEFINITE"
-            ]
-          },
-          "scheduledAt": {
-            "type": "string",
-            "description": "When to open — omit to open immediately, set in the future to schedule"
-          },
-          "slotCap": {
-            "type": "number",
-            "description": "Required when endMode is SLOT_CAP"
-          },
-          "slotCapEndsAt": {
-            "type": "string"
-          },
-          "postTitle": {
-            "type": "string"
-          },
-          "postBody": {
-            "type": "object"
-          }
-        },
-        "required": [
-          "endMode"
         ]
       },
       "CommissionOptionPricingDto": {

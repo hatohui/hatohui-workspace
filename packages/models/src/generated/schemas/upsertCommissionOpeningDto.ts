@@ -12,9 +12,10 @@ export interface UpsertCommissionOpeningDto {
   endMode: UpsertCommissionOpeningDtoEndMode;
   /** When to open — omit to open immediately, set in the future to schedule */
   scheduledAt?: string;
-  /** Required when endMode is SLOT_CAP */
+  /** Required when endMode is SLOT_CAP or SLOT_CAP_OR_TIME */
   slotCap?: number;
-  slotCapEndsAt?: string;
+  /** Required when endMode is TIME_LIMIT or SLOT_CAP_OR_TIME */
+  closesAt?: string;
   postTitle?: string;
   postBody?: UpsertCommissionOpeningDtoPostBody;
 }
