@@ -485,7 +485,8 @@
         "body": "Check your connection and try again.",
         "retry": "Try again"
       }
-    }
+    },
+    "purgeNoticeClosed": "Your chat and uploaded files will be deleted on {{date}}."
   },
   "commission": {
     "gallery": {
@@ -899,7 +900,8 @@
       },
       "purge": {
         "purged": "Purged on {{date}}. Only the customer, the status log, references and the finished artwork are kept.",
-        "scheduled": "Chat, timeline and uploads will be deleted on {{date}}. The finished artwork stays in the gallery."
+        "scheduled": "Chat, timeline and uploads will be deleted on {{date}}. The finished artwork stays in the gallery.",
+        "scheduledClosed": "Chat, timeline and uploads will be deleted on {{date}}."
       }
     },
     "closed": {
@@ -1235,25 +1237,25 @@
       "openings": "Openings"
     },
     "commissionSettings": {
-      "title": "Commission settings",
+      "title": "Settings",
       "types": "Commission types",
       "options": "Options",
       "addons": "Add-ons",
       "rushFee": "Rush fee",
       "settings": "General",
       "currency": "Currency",
-      "autoAccept": "Auto-accept requests",
+      "autoAccept": "Accept requests automatically",
       "retentionDays": "Keep finished commissions for (days)",
       "retentionDaysHint": "Purged after this many days: chat, timeline and uploads are deleted; the artwork moves to your gallery.",
-      "galleryPostDefault": "Allow gallery posting by default",
+      "galleryPostDefault": "Let me post finished pieces to my gallery",
       "privateFee": "Private commission fee (smallest currency unit)",
       "privateFeeHint": "Charged when the client does not allow gallery posting. Leave empty for no fee.",
-      "notificationEmail": "Notification email",
+      "notificationEmail": "Send new request alerts to",
       "notificationEmailPlaceholder": "you@example.com",
       "paymentMethods": "Payment methods",
       "save": "Save settings",
       "saved": "Settings saved.",
-      "saveFailed": "Couldn't save settings.",
+      "saveFailed": "Couldn't save your settings. Try again.",
       "tabs": {
         "general": "General",
         "pricing": "Pricing"
@@ -1286,7 +1288,28 @@
         "uploadFailed": "Couldn't upload that image."
       },
       "priceMustBePositive": "Enter a price above 0.",
-      "declineEmail": "Email clients when I decline their request"
+      "declineEmail": "Email clients when I decline",
+      "requests": "Requests",
+      "general": "General",
+      "autoAcceptHint": "You still review every quote before it goes out.",
+      "emailInvalid": "Enter an email like name@example.com.",
+      "galleryPostDefaultHint": "Each client can still say no on their order.",
+      "keepTitle": "Keep orders for",
+      "keepBody": "After this, an order's chat and files are deleted. Clients see the date on their order page. A change here also moves the date on orders already finished.",
+      "keep": {
+        "completed": "Completed",
+        "cancelled": "Cancelled",
+        "declined": "Declined"
+      },
+      "keepRange": "1 to {{max}} days",
+      "keepError": "Pick 1 to {{max}} days.",
+      "days": "days",
+      "fixFirst": "Fix the fields marked in red, then save.",
+      "saving": "Saving…",
+      "savedShort": "Saved",
+      "loading": "Loading settings",
+      "loadError": "I couldn't load your settings.",
+      "tryAgain": "Try again"
     },
     "dashboard": {
       "title": "Dashboard",

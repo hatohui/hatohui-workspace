@@ -468,7 +468,8 @@
         "retry": "重试"
       }
     },
-    "deliveredAt": "{{date}}已交付"
+    "deliveredAt": "{{date}}已交付",
+    "purgeNoticeClosed": "聊天和上传的文件将于{{date}}删除。"
   },
   "commission": {
     "gallery": {
@@ -763,7 +764,8 @@
       },
       "purge": {
         "purged": "已于 {{date}} 清理。仅保留客户信息、状态记录、参考资料和成品。",
-        "scheduled": "聊天、进度时间线和上传文件将于 {{date}} 删除，成品会保留在图库中。"
+        "scheduled": "聊天、进度时间线和上传文件将于 {{date}} 删除，成品会保留在图库中。",
+        "scheduledClosed": "聊天、进度和上传将于{{date}}删除。"
       }
     },
     "closed": {
@@ -1087,7 +1089,36 @@
         "uploadFailed": "图片上传失败。"
       },
       "priceMustBePositive": "请输入大于 0 的价格。",
-      "declineEmail": "拒绝请求时给客户发邮件"
+      "declineEmail": "婉拒时给客户发邮件",
+      "title": "设置",
+      "requests": "请求",
+      "general": "常规",
+      "autoAccept": "自动接受请求",
+      "autoAcceptHint": "每份报价发出前你仍会先确认。",
+      "notificationEmail": "新请求通知发送到",
+      "notificationEmailPlaceholder": "you@example.com",
+      "emailInvalid": "请输入类似 name@example.com 的邮箱。",
+      "galleryPostDefault": "允许我把完成的作品发到作品集",
+      "galleryPostDefaultHint": "每位客户仍可在订单中拒绝。",
+      "keepTitle": "订单保留时间",
+      "keepBody": "到期后，订单的聊天和文件会被删除。客户可在订单页看到日期。这里的更改也会调整已结束订单的日期。",
+      "keep": {
+        "completed": "已完成",
+        "cancelled": "已取消",
+        "declined": "已婉拒"
+      },
+      "keepRange": "1到{{max}}天",
+      "keepError": "请选择1到{{max}}天。",
+      "days": "天",
+      "fixFirst": "请先修正标红的项目再保存。",
+      "save": "保存设置",
+      "saving": "保存中…",
+      "savedShort": "已保存",
+      "saved": "设置已保存。",
+      "saveFailed": "没能保存设置，请重试。",
+      "loading": "正在加载设置",
+      "loadError": "无法加载设置。",
+      "tryAgain": "重试"
     },
     "nav": {
       "commissions": "订单",

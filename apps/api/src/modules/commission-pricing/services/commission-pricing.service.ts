@@ -15,7 +15,11 @@ import { USER_SETTING_TYPES } from '@/modules/user-settings/user-settings.consta
 import { UserSettingsService } from '@/modules/user-settings/services/user-settings.service';
 import { DEFAULT_CURRENCY } from '@/modules/commission-pricing/commission-pricing.constants';
 import { CommissionPurgeService } from '@/modules/commission-purge/services/commission-purge.service';
-import { DEFAULT_COMMISSION_RETENTION_DAYS } from '@/modules/commission-purge/commission-purge.constants';
+import {
+  RETENTION_STATUSES,
+  retentionSettingType,
+} from '@/modules/commission-purge/commission-purge.constants';
+import type { RetentionDays } from '@/modules/commission-purge/utils/retention';
 import {
   CommissionAddonPricingDto,
   CommissionOptionPricingDto,
@@ -23,10 +27,12 @@ import {
   CommissionRushFeeSettingDto,
   CommissionSettingsDto,
   PaymentMethodEntryDto,
+  RetentionDaysDto,
   UpsertCommissionAddonPricingDto,
   UpsertCommissionOptionPricingDto,
   UpsertCommissionRushFeeSettingDto,
   UpsertCommissionSettingsDto,
+  UpsertRetentionDaysDto,
 } from '@/modules/commission-pricing/dto/commission-pricing.dto';
 
 import {
@@ -133,6 +139,8 @@ export class CommissionPricingService {
   async getSettings(artistId: string): Promise<CommissionSettingsDto> {
     const scope = USER_SETTING_TYPES.commissionCurrency.scope;
     const stored = await this.userSettings.getForScope(artistId, scope);
+    const limits = await this.purge.limits();
+    const retention = await this.purge.retention(artistId, limits);
 
     return {
       currency:
@@ -147,9 +155,12 @@ export class CommissionPricingService {
       paymentMethods: this.parseMethods(
         stored.get(USER_SETTING_TYPES.commissionPaymentMethods.type),
       ),
-      retentionDays: retentionDaysOf(
-        stored.get(USER_SETTING_TYPES.commissionRetentionDays.type),
-      ),
+      retention: toRetentionDto(retention),
+      retentionMax: toRetentionDto({
+        COMPLETED: limits.COMPLETED.max,
+        CANCELLED: limits.CANCELLED.max,
+        DECLINED: limits.DECLINED.max,
+      }),
       galleryPostDefault:
         stored.get(USER_SETTING_TYPES.commissionGalleryPostDefault.type) !==
         'false',
@@ -161,6 +172,16 @@ export class CommissionPricingService {
     artistId: string,
     dto: UpsertCommissionSettingsDto,
   ): Promise<CommissionSettingsDto> {
+    const limits = await this.purge.limits();
+    const wanted = fromRetentionDto(dto.retention);
+    const tooLong = RETENTION_STATUSES.find(
+      (status) => wanted[status] > limits[status].max,
+    );
+    if (tooLong) {
+      throw new BadRequestException(
+        `Keep ${tooLong.toLowerCase()} orders for 1 to ${limits[tooLong].max} days`,
+      );
+    }
     const methods: PaymentMethodEntryDto[] = dto.paymentMethods.map(
       (entry) => ({
         name: entry.name.trim(),
@@ -196,15 +217,16 @@ export class CommissionPricingService {
       methods.length > 0 ? JSON.stringify(methods) : null,
     );
 
-    const previousDays = await this.purge.retentionDays(artistId);
-    await this.setSetting(
-      artistId,
-      USER_SETTING_TYPES.commissionRetentionDays,
-      String(dto.retentionDays),
-    );
-    if (dto.retentionDays !== previousDays) {
-      await this.purge.rescheduleAll(artistId, dto.retentionDays);
+    const before = await this.purge.retention(artistId, limits);
+    for (const status of RETENTION_STATUSES) {
+      await this.userSettings.set(
+        artistId,
+        AppScope.ART,
+        retentionSettingType(status),
+        String(wanted[status]),
+      );
     }
+    await this.purge.rescheduleChanged(artistId, before, wanted);
     await this.setSetting(
       artistId,
       USER_SETTING_TYPES.commissionGalleryPostDefault,
@@ -492,9 +514,18 @@ function toAddonDto(row: CommissionAddon): CommissionAddonPricingDto {
   };
 }
 
-function retentionDaysOf(value: string | undefined): number {
-  const days = Number(value);
-  return Number.isInteger(days) && days > 0
-    ? days
-    : DEFAULT_COMMISSION_RETENTION_DAYS;
+function toRetentionDto(days: RetentionDays): RetentionDaysDto {
+  return {
+    completed: days.COMPLETED,
+    cancelled: days.CANCELLED,
+    declined: days.DECLINED,
+  };
+}
+
+function fromRetentionDto(dto: UpsertRetentionDaysDto): RetentionDays {
+  return {
+    COMPLETED: dto.completed,
+    CANCELLED: dto.cancelled,
+    DECLINED: dto.declined,
+  };
 }

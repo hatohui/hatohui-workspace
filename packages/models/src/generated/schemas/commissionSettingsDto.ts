@@ -7,6 +7,7 @@
  */
 import type { CommissionSettingsDtoCurrency } from './commissionSettingsDtoCurrency';
 import type { PaymentMethodEntryDto } from './paymentMethodEntryDto';
+import type { RetentionDaysDto } from './retentionDaysDto';
 
 export interface CommissionSettingsDto {
   currency: CommissionSettingsDtoCurrency;
@@ -20,8 +21,10 @@ export interface CommissionSettingsDto {
      */
   notificationEmail: string | null;
   paymentMethods: PaymentMethodEntryDto[];
-  /** Days after completion before the commission is purged */
-  retentionDays: number;
+  /** Days an order is kept after it ends, per status */
+  retention: RetentionDaysDto;
+  /** The most days allowed per status, from system parameters */
+  retentionMax: RetentionDaysDto;
   /** Default for the "OK to post in gallery" choice on new orders */
   galleryPostDefault: boolean;
   /** @nullable */

@@ -7,6 +7,7 @@
  */
 import type { UpsertCommissionSettingsDtoCurrency } from './upsertCommissionSettingsDtoCurrency';
 import type { UpsertPaymentMethodEntryDto } from './upsertPaymentMethodEntryDto';
+import type { UpsertRetentionDaysDto } from './upsertRetentionDaysDto';
 
 export interface UpsertCommissionSettingsDto {
   currency: UpsertCommissionSettingsDtoCurrency;
@@ -15,7 +16,7 @@ export interface UpsertCommissionSettingsDto {
   /** @nullable */
   notificationEmail?: string | null;
   paymentMethods: UpsertPaymentMethodEntryDto[];
-  retentionDays: number;
+  retention: UpsertRetentionDaysDto;
   galleryPostDefault: boolean;
   /** @nullable */
   privateFee?: number | null;

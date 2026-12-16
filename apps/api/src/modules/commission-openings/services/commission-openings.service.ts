@@ -31,6 +31,7 @@ import {
 } from '@/modules/commission-openings/utils/opening-rules';
 import { ProcessQueueService } from '@/modules/process-queue/services/process-queue.service';
 import { CommissionDeclineService } from '@/modules/commission-decline/services/commission-decline.service';
+import { CommissionPurgeService } from '@/modules/commission-purge/services/commission-purge.service';
 
 @Injectable()
 export class CommissionOpeningsService {
@@ -40,6 +41,7 @@ export class CommissionOpeningsService {
     private readonly db: Database,
     private readonly processQueue: ProcessQueueService,
     private readonly decline: CommissionDeclineService,
+    private readonly purge: CommissionPurgeService,
   ) {}
 
   /** The opening a storefront should show for an artist: the open one, else the
@@ -305,6 +307,12 @@ export class CommissionOpeningsService {
         data: { declinedAtClose: ids.length },
       }),
     ]);
+
+    await this.purge
+      .scheduleMany(row.artistId, ids, CommissionStatus.DECLINED)
+      .catch((error) => {
+        this.logger.warn(`Purge not queued for opening ${row.id}: ${error}`);
+      });
 
     for (const id of ids) {
       // One failed queue write shouldn't stop the other clients' emails.

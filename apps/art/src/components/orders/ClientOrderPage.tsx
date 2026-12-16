@@ -72,7 +72,10 @@ export function ClientOrderPage({ code }: { code: string }) {
                 firstStage={moment.firstStage?.label ?? null}
               />
             )}
-            <ClientPurgeNotice purgeAt={commission.purgeAt} />
+            <ClientPurgeNotice
+              purgeAt={commission.purgeAt}
+              finished={commission.status === 'COMPLETED'}
+            />
             <ClientOrderSummary {...overview} />
             <div className="pt-2">
               <OrderTabs code={code} commission={commission} lookup={lookup} />

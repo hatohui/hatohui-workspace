@@ -18638,6 +18638,28 @@
           "instructions"
         ]
       },
+      "RetentionDaysDto": {
+        "type": "object",
+        "properties": {
+          "completed": {
+            "type": "number",
+            "example": 30
+          },
+          "cancelled": {
+            "type": "number",
+            "example": 30
+          },
+          "declined": {
+            "type": "number",
+            "example": 7
+          }
+        },
+        "required": [
+          "completed",
+          "cancelled",
+          "declined"
+        ]
+      },
       "CommissionSettingsDto": {
         "type": "object",
         "properties": {
@@ -18686,10 +18708,21 @@
               "$ref": "#/components/schemas/PaymentMethodEntryDto"
             }
           },
-          "retentionDays": {
-            "type": "number",
-            "example": 30,
-            "description": "Days after completion before the commission is purged"
+          "retention": {
+            "description": "Days an order is kept after it ends, per status",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RetentionDaysDto"
+              }
+            ]
+          },
+          "retentionMax": {
+            "description": "The most days allowed per status, from system parameters",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RetentionDaysDto"
+              }
+            ]
           },
           "galleryPostDefault": {
             "type": "boolean",
@@ -18707,7 +18740,8 @@
           "declineEmail",
           "notificationEmail",
           "paymentMethods",
-          "retentionDays",
+          "retention",
+          "retentionMax",
           "galleryPostDefault",
           "privateFee"
         ]
@@ -18727,6 +18761,28 @@
         },
         "required": [
           "name"
+        ]
+      },
+      "UpsertRetentionDaysDto": {
+        "type": "object",
+        "properties": {
+          "completed": {
+            "type": "number",
+            "example": 30
+          },
+          "cancelled": {
+            "type": "number",
+            "example": 30
+          },
+          "declined": {
+            "type": "number",
+            "example": 7
+          }
+        },
+        "required": [
+          "completed",
+          "cancelled",
+          "declined"
         ]
       },
       "UpsertCommissionSettingsDto": {
@@ -18774,9 +18830,8 @@
               "$ref": "#/components/schemas/UpsertPaymentMethodEntryDto"
             }
           },
-          "retentionDays": {
-            "type": "number",
-            "example": 30
+          "retention": {
+            "$ref": "#/components/schemas/UpsertRetentionDaysDto"
           },
           "galleryPostDefault": {
             "type": "boolean"
@@ -18791,7 +18846,7 @@
           "currency",
           "autoAccept",
           "paymentMethods",
-          "retentionDays",
+          "retention",
           "galleryPostDefault"
         ]
       },
