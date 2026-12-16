@@ -2020,6 +2020,7 @@
                 "COMMISSION_ORDER_DRAFT",
                 "COMMISSION_OPENING_OPEN",
                 "COMMISSION_OPENING_CLOSE",
+                "COMMISSION_FOLLOWERS_EMAIL",
                 "TRAVEL_DISH_THUMBNAIL",
                 "TRAVEL_RECOMMENDATION_IMAGE_THUMBNAIL",
                 "TRAVEL_EVENT_THUMBNAIL",
@@ -3411,6 +3412,223 @@
         "summary": "Manually close an open commission opening",
         "tags": [
           "commission-openings"
+        ]
+      }
+    },
+    "/commission-followers": {
+      "post": {
+        "operationId": "subscribeToCommissionOpenings",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubscribeCommissionFollowerDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowResultDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Subscribe an email to an artist's opening announcements",
+        "tags": [
+          "commission-followers"
+        ]
+      }
+    },
+    "/commission-followers/me": {
+      "get": {
+        "operationId": "myCommissionFollow",
+        "parameters": [
+          {
+            "name": "artistId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyFollowDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Whether your account email follows this artist",
+        "tags": [
+          "commission-followers"
+        ]
+      },
+      "post": {
+        "operationId": "followCommissionsAsMe",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FollowMeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowResultDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Follow an artist with your account email",
+        "tags": [
+          "commission-followers"
+        ]
+      },
+      "delete": {
+        "operationId": "unfollowCommissionsAsMe",
+        "parameters": [
+          {
+            "name": "artistId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Stop opening emails to your account email",
+        "tags": [
+          "commission-followers"
+        ]
+      }
+    },
+    "/commission-followers/unsubscribe/{token}": {
+      "get": {
+        "operationId": "commissionUnsubscribeInfo",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnsubscribeInfoDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Who an unsubscribe link belongs to; changes nothing",
+        "tags": [
+          "commission-followers"
+        ]
+      },
+      "post": {
+        "operationId": "unsubscribeFromCommissionOpenings",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Unsubscribe via the link sent in an announcement email",
+        "tags": [
+          "commission-followers"
+        ]
+      }
+    },
+    "/commission-followers/unsubscribe/{token}/undo": {
+      "post": {
+        "operationId": "resubscribeToCommissionOpenings",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Follow again from the same unsubscribe link",
+        "tags": [
+          "commission-followers"
+        ]
+      }
+    },
+    "/commission-followers/mine": {
+      "get": {
+        "operationId": "myCommissionFollowers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CommissionFollowerDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List your active followers",
+        "tags": [
+          "commission-followers"
         ]
       }
     },
@@ -8332,80 +8550,6 @@
         ]
       }
     },
-    "/commission-followers": {
-      "post": {
-        "operationId": "subscribeToCommissionOpenings",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SubscribeCommissionFollowerDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "summary": "Subscribe an email to an artist's opening announcements",
-        "tags": [
-          "commission-followers"
-        ]
-      }
-    },
-    "/commission-followers/unsubscribe/{token}": {
-      "get": {
-        "operationId": "unsubscribeFromCommissionOpenings",
-        "parameters": [
-          {
-            "name": "token",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "summary": "Unsubscribe via the link sent in an announcement email",
-        "tags": [
-          "commission-followers"
-        ]
-      }
-    },
-    "/commission-followers/mine": {
-      "get": {
-        "operationId": "myCommissionFollowers",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/CommissionFollowerDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "summary": "List your active followers",
-        "tags": [
-          "commission-followers"
-        ]
-      }
-    },
     "/commission-groups/mine": {
       "get": {
         "operationId": "myCommissionGroups",
@@ -12687,6 +12831,7 @@
               "COMMISSION_ORDER_DRAFT",
               "COMMISSION_OPENING_OPEN",
               "COMMISSION_OPENING_CLOSE",
+              "COMMISSION_FOLLOWERS_EMAIL",
               "TRAVEL_DISH_THUMBNAIL",
               "TRAVEL_RECOMMENDATION_IMAGE_THUMBNAIL",
               "TRAVEL_EVENT_THUMBNAIL",
@@ -14016,6 +14161,110 @@
         },
         "required": [
           "endMode"
+        ]
+      },
+      "SubscribeCommissionFollowerDto": {
+        "type": "object",
+        "properties": {
+          "artistId": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "artistId",
+          "email"
+        ]
+      },
+      "FollowResultDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ADDED",
+              "ALREADY_FOLLOWING"
+            ]
+          },
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "email"
+        ]
+      },
+      "MyFollowDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "The signed-in account email"
+          },
+          "following": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "email",
+          "following"
+        ]
+      },
+      "FollowMeDto": {
+        "type": "object",
+        "properties": {
+          "artistId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "artistId"
+        ]
+      },
+      "UnsubscribeInfoDto": {
+        "type": "object",
+        "properties": {
+          "artistName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "following": {
+            "type": "boolean",
+            "description": "False once this address has unsubscribed"
+          }
+        },
+        "required": [
+          "artistName",
+          "email",
+          "following"
+        ]
+      },
+      "CommissionFollowerDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "isActive",
+          "createdAt"
         ]
       },
       "TravelCatalogSort": {
@@ -20164,44 +20413,6 @@
             "description": "Attach the delivered artwork to a Project"
           }
         }
-      },
-      "SubscribeCommissionFollowerDto": {
-        "type": "object",
-        "properties": {
-          "artistId": {
-            "type": "string"
-          },
-          "email": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "artistId",
-          "email"
-        ]
-      },
-      "CommissionFollowerDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "email": {
-            "type": "string"
-          },
-          "isActive": {
-            "type": "boolean"
-          },
-          "createdAt": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "email",
-          "isActive",
-          "createdAt"
-        ]
       },
       "CommissionGroupMemberDto": {
         "type": "object",

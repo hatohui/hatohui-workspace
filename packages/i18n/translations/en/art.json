@@ -905,11 +905,31 @@
       }
     },
     "closed": {
-      "title": "Commissions aren't open right now",
-      "body": "{{name}} isn't accepting new requests at the moment. Check back later, or take a look at what they have in progress.",
-      "opensAt": "Scheduled to open {{date}}",
-      "lastOpenAt": "Last open {{date}}",
-      "seeQueue": "See the queue"
+      "title": "Commissions are closed",
+      "body": "I'm busy with the pieces in my queue for now. Come back soon, I'd love to see your idea.",
+      "nextOpening": "Next opening",
+      "lastOpen": "Last open {{date}}",
+      "seeQueue": "See the queue",
+      "browseArt": "Browse my art",
+      "follow": {
+        "title": "Get an email when I open",
+        "emailLabel": "Your email",
+        "placeholder": "you@example.com",
+        "notify": "Notify me",
+        "sending": "Adding you",
+        "tryAgain": "Try again",
+        "hint": "Just one email each time I open.",
+        "invalid": "Check the email address, it looks unfinished.",
+        "failed": "Couldn't add you just now.",
+        "stopFailed": "Couldn't stop the emails just now. Try again.",
+        "sendTo": "I'll send it to {{email}}.",
+        "addedTitle": "You're on the list",
+        "addedBody": "I'll email {{email}} when I open.",
+        "alreadyTitle": "You're already on the list",
+        "alreadyBody": "{{email}} gets an email each time I open.",
+        "another": "Use another email",
+        "stop": "Stop these emails"
+      }
     },
     "passcode": {
       "title": "Queue passcode",
@@ -2111,5 +2131,21 @@
     "sendNew": "Send a new link",
     "sendFailed": "The link didn't send. Try again.",
     "tooMany": "That's a lot of links. Try again in a few minutes."
+  },
+  "unsubscribe": {
+    "title": "Stop opening emails?",
+    "body": "{{email}} gets an email each time {{artist}} opens commissions.",
+    "stop": "Stop these emails",
+    "stopping": "Stopping",
+    "doneTitle": "You won't get these emails",
+    "doneBody": "{{email}} is off {{artist}}'s list.",
+    "resume": "Get them again",
+    "failed": "That didn't go through. Try again.",
+    "unknownTitle": "This link doesn't work",
+    "unknownBody": "It may be old or copied wrong. The newest opening email has a working link.",
+    "loadError": "Couldn't load this page",
+    "retryBody": "Check your connection and try again.",
+    "tryAgain": "Try again",
+    "home": "Go to the home page"
   }
 }

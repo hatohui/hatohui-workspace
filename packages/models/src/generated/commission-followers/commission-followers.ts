@@ -26,7 +26,13 @@ import type {
 
 import type {
   CommissionFollowerDto,
-  SubscribeCommissionFollowerDto
+  FollowMeDto,
+  FollowResultDto,
+  MyCommissionFollowParams,
+  MyFollowDto,
+  SubscribeCommissionFollowerDto,
+  UnfollowCommissionsAsMeParams,
+  UnsubscribeInfoDto
 } from '../schemas';
 
 import { customFetch } from '../../mutator/custom-fetch';
@@ -51,12 +57,12 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type subscribeToCommissionOpeningsResponse204 = {
-  data: void
-  status: 204
+export type subscribeToCommissionOpeningsResponse200 = {
+  data: FollowResultDto
+  status: 200
 }
 
-export type subscribeToCommissionOpeningsResponseSuccess = (subscribeToCommissionOpeningsResponse204) & {
+export type subscribeToCommissionOpeningsResponseSuccess = (subscribeToCommissionOpeningsResponse200) & {
   headers: Headers;
 };
 ;
@@ -133,7 +139,409 @@ export const useSubscribeToCommissionOpenings = <TError = unknown,
       > => {
       return useMutation(getSubscribeToCommissionOpeningsMutationOptions(options), queryClient);
     }
-    export type unsubscribeFromCommissionOpeningsResponse204 = {
+    export type myCommissionFollowResponse200 = {
+  data: MyFollowDto
+  status: 200
+}
+
+export type myCommissionFollowResponseSuccess = (myCommissionFollowResponse200) & {
+  headers: Headers;
+};
+;
+
+export type myCommissionFollowResponse = (myCommissionFollowResponseSuccess)
+
+export const getMyCommissionFollowUrl = (params: MyCommissionFollowParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/commission-followers/me?${stringifiedParams}` : `/commission-followers/me`
+}
+
+/**
+ * @summary Whether your account email follows this artist
+ */
+export const myCommissionFollow = async (params: MyCommissionFollowParams, options?: RequestInit): Promise<myCommissionFollowResponse> => {
+
+  return customFetch<myCommissionFollowResponse>(getMyCommissionFollowUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getMyCommissionFollowQueryKey = (params?: MyCommissionFollowParams,) => {
+    return [
+    `/commission-followers/me`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getMyCommissionFollowQueryOptions = <TData = Awaited<ReturnType<typeof myCommissionFollow>>, TError = unknown>(params: MyCommissionFollowParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myCommissionFollow>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getMyCommissionFollowQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof myCommissionFollow>>> = ({ signal }) => myCommissionFollow(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof myCommissionFollow>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type MyCommissionFollowQueryResult = NonNullable<Awaited<ReturnType<typeof myCommissionFollow>>>
+export type MyCommissionFollowQueryError = unknown
+
+
+export function useMyCommissionFollow<TData = Awaited<ReturnType<typeof myCommissionFollow>>, TError = unknown>(
+ params: MyCommissionFollowParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof myCommissionFollow>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof myCommissionFollow>>,
+          TError,
+          Awaited<ReturnType<typeof myCommissionFollow>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMyCommissionFollow<TData = Awaited<ReturnType<typeof myCommissionFollow>>, TError = unknown>(
+ params: MyCommissionFollowParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myCommissionFollow>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof myCommissionFollow>>,
+          TError,
+          Awaited<ReturnType<typeof myCommissionFollow>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMyCommissionFollow<TData = Awaited<ReturnType<typeof myCommissionFollow>>, TError = unknown>(
+ params: MyCommissionFollowParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myCommissionFollow>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Whether your account email follows this artist
+ */
+
+export function useMyCommissionFollow<TData = Awaited<ReturnType<typeof myCommissionFollow>>, TError = unknown>(
+ params: MyCommissionFollowParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myCommissionFollow>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getMyCommissionFollowQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type followCommissionsAsMeResponse200 = {
+  data: FollowResultDto
+  status: 200
+}
+
+export type followCommissionsAsMeResponseSuccess = (followCommissionsAsMeResponse200) & {
+  headers: Headers;
+};
+;
+
+export type followCommissionsAsMeResponse = (followCommissionsAsMeResponseSuccess)
+
+export const getFollowCommissionsAsMeUrl = () => {
+
+
+
+
+  return `/commission-followers/me`
+}
+
+/**
+ * @summary Follow an artist with your account email
+ */
+export const followCommissionsAsMe = async (followMeDto: FollowMeDto, options?: RequestInit): Promise<followCommissionsAsMeResponse> => {
+
+  return customFetch<followCommissionsAsMeResponse>(getFollowCommissionsAsMeUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(followMeDto)
+  }
+);}
+
+
+
+
+
+export const getFollowCommissionsAsMeMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof followCommissionsAsMe>>, TError,{data: FollowMeDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof followCommissionsAsMe>>, TError,{data: FollowMeDto}, TContext> => {
+
+const mutationKey = ['followCommissionsAsMe'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof followCommissionsAsMe>>, {data: FollowMeDto}> = (props) => {
+          const {data} = props ?? {};
+
+          return  followCommissionsAsMe(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type FollowCommissionsAsMeMutationResult = NonNullable<Awaited<ReturnType<typeof followCommissionsAsMe>>>
+    export type FollowCommissionsAsMeMutationBody = FollowMeDto
+    export type FollowCommissionsAsMeMutationError = unknown
+
+    /**
+ * @summary Follow an artist with your account email
+ */
+export const useFollowCommissionsAsMe = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof followCommissionsAsMe>>, TError,{data: FollowMeDto}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof followCommissionsAsMe>>,
+        TError,
+        {data: FollowMeDto},
+        TContext
+      > => {
+      return useMutation(getFollowCommissionsAsMeMutationOptions(options), queryClient);
+    }
+    export type unfollowCommissionsAsMeResponse204 = {
+  data: void
+  status: 204
+}
+
+export type unfollowCommissionsAsMeResponseSuccess = (unfollowCommissionsAsMeResponse204) & {
+  headers: Headers;
+};
+;
+
+export type unfollowCommissionsAsMeResponse = (unfollowCommissionsAsMeResponseSuccess)
+
+export const getUnfollowCommissionsAsMeUrl = (params: UnfollowCommissionsAsMeParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/commission-followers/me?${stringifiedParams}` : `/commission-followers/me`
+}
+
+/**
+ * @summary Stop opening emails to your account email
+ */
+export const unfollowCommissionsAsMe = async (params: UnfollowCommissionsAsMeParams, options?: RequestInit): Promise<unfollowCommissionsAsMeResponse> => {
+
+  return customFetch<unfollowCommissionsAsMeResponse>(getUnfollowCommissionsAsMeUrl(params),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getUnfollowCommissionsAsMeMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof unfollowCommissionsAsMe>>, TError,{params: UnfollowCommissionsAsMeParams}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof unfollowCommissionsAsMe>>, TError,{params: UnfollowCommissionsAsMeParams}, TContext> => {
+
+const mutationKey = ['unfollowCommissionsAsMe'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof unfollowCommissionsAsMe>>, {params: UnfollowCommissionsAsMeParams}> = (props) => {
+          const {params} = props ?? {};
+
+          return  unfollowCommissionsAsMe(params,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UnfollowCommissionsAsMeMutationResult = NonNullable<Awaited<ReturnType<typeof unfollowCommissionsAsMe>>>
+
+    export type UnfollowCommissionsAsMeMutationError = unknown
+
+    /**
+ * @summary Stop opening emails to your account email
+ */
+export const useUnfollowCommissionsAsMe = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof unfollowCommissionsAsMe>>, TError,{params: UnfollowCommissionsAsMeParams}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof unfollowCommissionsAsMe>>,
+        TError,
+        {params: UnfollowCommissionsAsMeParams},
+        TContext
+      > => {
+      return useMutation(getUnfollowCommissionsAsMeMutationOptions(options), queryClient);
+    }
+    export type commissionUnsubscribeInfoResponse200 = {
+  data: UnsubscribeInfoDto
+  status: 200
+}
+
+export type commissionUnsubscribeInfoResponseSuccess = (commissionUnsubscribeInfoResponse200) & {
+  headers: Headers;
+};
+;
+
+export type commissionUnsubscribeInfoResponse = (commissionUnsubscribeInfoResponseSuccess)
+
+export const getCommissionUnsubscribeInfoUrl = (token: string,) => {
+
+
+
+
+  return `/commission-followers/unsubscribe/${token}`
+}
+
+/**
+ * @summary Who an unsubscribe link belongs to; changes nothing
+ */
+export const commissionUnsubscribeInfo = async (token: string, options?: RequestInit): Promise<commissionUnsubscribeInfoResponse> => {
+
+  return customFetch<commissionUnsubscribeInfoResponse>(getCommissionUnsubscribeInfoUrl(token),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getCommissionUnsubscribeInfoQueryKey = (token: string,) => {
+    return [
+    `/commission-followers/unsubscribe/${token}`
+    ] as const;
+    }
+
+
+export const getCommissionUnsubscribeInfoQueryOptions = <TData = Awaited<ReturnType<typeof commissionUnsubscribeInfo>>, TError = unknown>(token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof commissionUnsubscribeInfo>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getCommissionUnsubscribeInfoQueryKey(token);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof commissionUnsubscribeInfo>>> = ({ signal }) => commissionUnsubscribeInfo(token, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: token !== null && token !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof commissionUnsubscribeInfo>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type CommissionUnsubscribeInfoQueryResult = NonNullable<Awaited<ReturnType<typeof commissionUnsubscribeInfo>>>
+export type CommissionUnsubscribeInfoQueryError = unknown
+
+
+export function useCommissionUnsubscribeInfo<TData = Awaited<ReturnType<typeof commissionUnsubscribeInfo>>, TError = unknown>(
+ token: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof commissionUnsubscribeInfo>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof commissionUnsubscribeInfo>>,
+          TError,
+          Awaited<ReturnType<typeof commissionUnsubscribeInfo>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCommissionUnsubscribeInfo<TData = Awaited<ReturnType<typeof commissionUnsubscribeInfo>>, TError = unknown>(
+ token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof commissionUnsubscribeInfo>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof commissionUnsubscribeInfo>>,
+          TError,
+          Awaited<ReturnType<typeof commissionUnsubscribeInfo>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCommissionUnsubscribeInfo<TData = Awaited<ReturnType<typeof commissionUnsubscribeInfo>>, TError = unknown>(
+ token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof commissionUnsubscribeInfo>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Who an unsubscribe link belongs to; changes nothing
+ */
+
+export function useCommissionUnsubscribeInfo<TData = Awaited<ReturnType<typeof commissionUnsubscribeInfo>>, TError = unknown>(
+ token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof commissionUnsubscribeInfo>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getCommissionUnsubscribeInfoQueryOptions(token,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type unsubscribeFromCommissionOpeningsResponse204 = {
   data: void
   status: 204
 }
@@ -161,7 +569,7 @@ export const unsubscribeFromCommissionOpenings = async (token: string, options?:
   return customFetch<unsubscribeFromCommissionOpeningsResponse>(getUnsubscribeFromCommissionOpeningsUrl(token),
   {
     ...options,
-    method: 'GET'
+    method: 'POST'
 
 
   }
@@ -171,81 +579,133 @@ export const unsubscribeFromCommissionOpenings = async (token: string, options?:
 
 
 
-export const getUnsubscribeFromCommissionOpeningsQueryKey = (token: string,) => {
-    return [
-    `/commission-followers/unsubscribe/${token}`
-    ] as const;
-    }
+export const getUnsubscribeFromCommissionOpeningsMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, TError,{token: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, TError,{token: string}, TContext> => {
 
-
-export const getUnsubscribeFromCommissionOpeningsQueryOptions = <TData = Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, TError = unknown>(token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getUnsubscribeFromCommissionOpeningsQueryKey(token);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>> = ({ signal }) => unsubscribeFromCommissionOpenings(token, { signal, ...requestOptions });
+const mutationKey = ['unsubscribeFromCommissionOpenings'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
 
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, {token: string}> = (props) => {
+          const {token} = props ?? {};
 
-   return  { queryKey, queryFn, enabled: token !== null && token !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type UnsubscribeFromCommissionOpeningsQueryResult = NonNullable<Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>>
-export type UnsubscribeFromCommissionOpeningsQueryError = unknown
+          return  unsubscribeFromCommissionOpenings(token,requestOptions)
+        }
 
 
-export function useUnsubscribeFromCommissionOpenings<TData = Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, TError = unknown>(
- token: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>,
-          TError,
-          Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useUnsubscribeFromCommissionOpenings<TData = Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, TError = unknown>(
- token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>,
-          TError,
-          Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useUnsubscribeFromCommissionOpenings<TData = Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, TError = unknown>(
- token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UnsubscribeFromCommissionOpeningsMutationResult = NonNullable<Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>>
+
+    export type UnsubscribeFromCommissionOpeningsMutationError = unknown
+
+    /**
  * @summary Unsubscribe via the link sent in an announcement email
  */
-
-export function useUnsubscribeFromCommissionOpenings<TData = Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, TError = unknown>(
- token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getUnsubscribeFromCommissionOpeningsQueryOptions(token,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
+export const useUnsubscribeFromCommissionOpenings = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>, TError,{token: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof unsubscribeFromCommissionOpenings>>,
+        TError,
+        {token: string},
+        TContext
+      > => {
+      return useMutation(getUnsubscribeFromCommissionOpeningsMutationOptions(options), queryClient);
+    }
+    export type resubscribeToCommissionOpeningsResponse204 = {
+  data: void
+  status: 204
 }
 
+export type resubscribeToCommissionOpeningsResponseSuccess = (resubscribeToCommissionOpeningsResponse204) & {
+  headers: Headers;
+};
+;
+
+export type resubscribeToCommissionOpeningsResponse = (resubscribeToCommissionOpeningsResponseSuccess)
+
+export const getResubscribeToCommissionOpeningsUrl = (token: string,) => {
+
+
+
+
+  return `/commission-followers/unsubscribe/${token}/undo`
+}
+
+/**
+ * @summary Follow again from the same unsubscribe link
+ */
+export const resubscribeToCommissionOpenings = async (token: string, options?: RequestInit): Promise<resubscribeToCommissionOpeningsResponse> => {
+
+  return customFetch<resubscribeToCommissionOpeningsResponse>(getResubscribeToCommissionOpeningsUrl(token),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
 
 
 
 
 
-export type myCommissionFollowersResponse200 = {
+export const getResubscribeToCommissionOpeningsMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resubscribeToCommissionOpenings>>, TError,{token: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof resubscribeToCommissionOpenings>>, TError,{token: string}, TContext> => {
+
+const mutationKey = ['resubscribeToCommissionOpenings'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof resubscribeToCommissionOpenings>>, {token: string}> = (props) => {
+          const {token} = props ?? {};
+
+          return  resubscribeToCommissionOpenings(token,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ResubscribeToCommissionOpeningsMutationResult = NonNullable<Awaited<ReturnType<typeof resubscribeToCommissionOpenings>>>
+
+    export type ResubscribeToCommissionOpeningsMutationError = unknown
+
+    /**
+ * @summary Follow again from the same unsubscribe link
+ */
+export const useResubscribeToCommissionOpenings = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resubscribeToCommissionOpenings>>, TError,{token: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof resubscribeToCommissionOpenings>>,
+        TError,
+        {token: string},
+        TContext
+      > => {
+      return useMutation(getResubscribeToCommissionOpeningsMutationOptions(options), queryClient);
+    }
+    export type myCommissionFollowersResponse200 = {
   data: CommissionFollowerDto[]
   status: 200
 }

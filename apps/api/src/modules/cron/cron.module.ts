@@ -11,6 +11,7 @@ import { StorageDeleteExecutor } from '@/modules/storage-cleanup/services/storag
 import { CommissionPurgeModule } from '@/modules/commission-purge/commission-purge.module';
 import { CommissionPurgeExecutor } from '@/modules/commission-purge/services/commission-purge.executor';
 import { CommissionDeclineModule } from '@/modules/commission-decline/commission-decline.module';
+import { CommissionFollowersEmailExecutor } from '@/modules/commission-followers/services/commission-followers.executor';
 import { CommissionDeclineEmailExecutor } from '@/modules/commission-decline/services/commission-decline.executor';
 import { CommissionQuoteModule } from '@/modules/commission-quote/commission-quote.module';
 import { CommissionOrderDraftExecutor } from '@/modules/commission-quote/services/order-draft.executor';
@@ -28,6 +29,7 @@ import {
 } from '@/modules/travel-activities/services/travel-media-thumbnail.executors';
 import { TravelSpotsModule } from '@/modules/travel-spots/travel-spots.module';
 import { TravelSpotImageThumbnailExecutor } from '@/modules/travel-spots/services/travel-spot-image-thumbnail.executor';
+import { CommissionFollowersModule } from '@/modules/commission-followers/commission-followers.module';
 import { CommissionOpeningsModule } from '@/modules/commission-openings/commission-openings.module';
 import {
   CommissionOpeningCloseExecutor,
@@ -54,6 +56,7 @@ import { ProcessQueueRunnerService } from '@/modules/cron/services/process-queue
     CommissionDeclineModule,
     CommissionQuoteModule,
     CommissionOpeningsModule,
+    CommissionFollowersModule,
     TravelDishesModule,
     TravelRecommendationsModule,
     TravelEventsModule,
@@ -76,6 +79,7 @@ import { ProcessQueueRunnerService } from '@/modules/cron/services/process-queue
         commissionOrderDraft: CommissionOrderDraftExecutor,
         commissionOpeningOpen: CommissionOpeningOpenExecutor,
         commissionOpeningClose: CommissionOpeningCloseExecutor,
+        commissionFollowersEmail: CommissionFollowersEmailExecutor,
         travelDishThumbnail: TravelDishThumbnailExecutor,
         travelRecImageThumbnail: TravelRecommendationImageThumbnailExecutor,
         travelEventThumbnail: TravelEventThumbnailExecutor,
@@ -92,6 +96,7 @@ import { ProcessQueueRunnerService } from '@/modules/cron/services/process-queue
         commissionOrderDraft,
         commissionOpeningOpen,
         commissionOpeningClose,
+        commissionFollowersEmail,
         travelDishThumbnail,
         travelRecImageThumbnail,
         travelEventThumbnail,
@@ -109,6 +114,7 @@ import { ProcessQueueRunnerService } from '@/modules/cron/services/process-queue
         CommissionOrderDraftExecutor,
         CommissionOpeningOpenExecutor,
         CommissionOpeningCloseExecutor,
+        CommissionFollowersEmailExecutor,
         TravelDishThumbnailExecutor,
         TravelRecommendationImageThumbnailExecutor,
         TravelEventThumbnailExecutor,
