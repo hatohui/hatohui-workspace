@@ -7,6 +7,7 @@ import type { CommissionDetailDto } from '@hatohui/models';
 import { RichTextView, cn } from '@hatohui/ui';
 import { CommissionAnswers } from '@/components/commission/CommissionAnswers';
 import { ReferenceThumbnail } from '@/components/commission/ReferenceThumbnail';
+import { TermsAgreedRow } from '@/components/terms/TermsAgreedSheet';
 import { CARD_CLASS, QUIET_BUTTON_CLASS } from '@/constants/ui';
 import { EMAIL_CONTACT_PLATFORM } from '@/constants/commission';
 import { useCommissionFormatters } from '@/hooks/useCommissionFormatters';
@@ -121,6 +122,14 @@ export function OrderRequestCard({
               <dd className="nums">{format.dateTime(commission.createdAt)}</dd>
             </div>
           </dl>
+          {commission.terms && (
+            <div className="border-t border-edge pt-1.5 sm:max-w-md">
+              <TermsAgreedRow
+                terms={commission.terms}
+                viewer={{ kind: 'artist', clientName: commission.clientName }}
+              />
+            </div>
+          )}
         </div>
       )}
 

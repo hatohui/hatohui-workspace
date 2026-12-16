@@ -5,6 +5,7 @@ import { ChevronDown } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
 import type { CommissionPublicDetailDto } from '@hatohui/models';
 import { cn } from '@hatohui/ui';
+import { TermsAgreedRow } from '@/components/terms/TermsAgreedSheet';
 import { CARD_CLASS } from '@/constants/ui';
 import { useCommissionFormatters } from '@/hooks/useCommissionFormatters';
 import type { ProgressEntry } from '@/lib/client-order';
@@ -148,6 +149,14 @@ function ClientPriceFacts({
           </Fact>
         )}
         <Fact label={t('orders.page.price.neededBy')}>{neededBy}</Fact>
+        {commission.terms && (
+          <div className="col-span-3 border-t border-edge pt-1">
+            <TermsAgreedRow
+              terms={commission.terms}
+              viewer={{ kind: 'client' }}
+            />
+          </div>
+        )}
       </dl>
     );
   }
@@ -188,6 +197,14 @@ function ClientPriceFacts({
         )}
         <Row label={t('orders.page.price.neededBy')}>{neededBy}</Row>
       </dl>
+      {commission.terms && (
+        <div className="mt-3 border-t border-edge pt-1.5">
+          <TermsAgreedRow
+            terms={commission.terms}
+            viewer={{ kind: 'client' }}
+          />
+        </div>
+      )}
     </section>
   );
 }

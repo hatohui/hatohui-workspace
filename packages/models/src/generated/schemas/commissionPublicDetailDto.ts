@@ -10,6 +10,7 @@ import type { CommissionPublicDetailDtoIdea } from './commissionPublicDetailDtoI
 import type { CommissionPublicDetailDtoPaymentStatus } from './commissionPublicDetailDtoPaymentStatus';
 import type { CommissionPublicDetailDtoStatus } from './commissionPublicDetailDtoStatus';
 import type { CommissionQueuePlacementDto } from './commissionQueuePlacementDto';
+import type { CommissionTermsDto } from './commissionTermsDto';
 import type { OrderPlanDto } from './orderPlanDto';
 import type { PasscodeSource } from './passcodeSource';
 
@@ -48,6 +49,11 @@ export interface CommissionPublicDetailDto {
   contactValue: string | null;
   /** @nullable */
   deliveredAt: string | null;
+  /**
+     * The terms the client agreed to; null when there were none
+     * @nullable
+     */
+  terms: CommissionTermsDto | null;
   createdAt: string;
   updatedAt: string;
   clientName: string;

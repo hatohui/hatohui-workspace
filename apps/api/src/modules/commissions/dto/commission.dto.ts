@@ -68,6 +68,17 @@ export enum CommissionQuoteDraft {
   FAILED = 'FAILED',
 }
 
+export class CommissionTermsDto {
+  @ApiProperty({ description: 'The terms version the client agreed to' })
+  versionId!: string;
+
+  @ApiProperty({ example: 3 })
+  number!: number;
+
+  @ApiProperty({ nullable: true, type: String })
+  acceptedAt!: string | null;
+}
+
 export class CommissionDto {
   @ApiProperty({ example: 'clx1234567890' })
   id: string;
@@ -262,6 +273,13 @@ export class CommissionDto {
   @ApiProperty({ nullable: true })
   deliveredAt: string | null;
 
+  @ApiProperty({
+    type: CommissionTermsDto,
+    nullable: true,
+    description: 'The terms the client agreed to; null when there were none',
+  })
+  terms: CommissionTermsDto | null;
+
   @ApiProperty({ type: CommissionStepsDto })
   steps: CommissionStepsDto;
 
@@ -366,6 +384,13 @@ export class CommissionPublicDto {
 
   @ApiProperty({ nullable: true })
   deliveredAt: string | null;
+
+  @ApiProperty({
+    type: CommissionTermsDto,
+    nullable: true,
+    description: 'The terms the client agreed to; null when there were none',
+  })
+  terms: CommissionTermsDto | null;
 
   @ApiProperty({ example: '2026-07-23T00:00:00.000Z' })
   createdAt: string;
@@ -547,6 +572,15 @@ export class SubmitCommissionDto extends CommissionRequestBaseDto {
   @IsOptional()
   @IsString()
   contactValue?: string;
+
+  @ApiProperty({
+    required: false,
+    description:
+      "The artist's current terms version the client agreed to; required when the artist has terms",
+  })
+  @IsOptional()
+  @IsString()
+  termsVersionId?: string;
 }
 
 export class CreatePrivateCommissionDto extends CommissionRequestBaseDto {

@@ -514,7 +514,6 @@
       "attachmentsLabel": "Reference images",
       "hideFromQueueLabel": "Hide this commission from the public queue",
       "hideFromQueueTooltip": "The public queue only shows this commission's type and progress. Your name, contact details, idea and references are never shown.",
-      "acceptTerms": "I've read and accept the <link>terms of service</link>",
       "submit": "Submit request",
       "submitting": "Submitting...",
       "invalidEmail": "Invalid email address.",
@@ -537,8 +536,9 @@
       "errors": {
         "required": "This field is required.",
         "ideaRequired": "Tell me a little about what you'd like made.",
-        "acceptTerms": "Please accept the terms of service to continue.",
-        "deadlineTooSoon": "Pick a date at least {{count}} days from today."
+        "acceptTerms": "Tick the box to agree to the terms.",
+        "deadlineTooSoon": "Pick a date at least {{count}} days from today.",
+        "termsUnavailable": "The terms need to load before you can send."
       },
       "emailMissing": "There's no email on file for this identity yet. Add one so I can reach you.",
       "submitFailed": "Couldn't submit your request. Check your details and try again.",
@@ -1045,7 +1045,15 @@
       "formLoadError": "The questions for this type didn't load.",
       "answers": "Answers",
       "startingPrice": "Starting price",
-      "dismissDraftNotice": "Hide this note"
+      "dismissDraftNotice": "Hide this note",
+      "termsCard": {
+        "version": "Version {{number}} · {{date}}",
+        "agree": "I agree to these terms",
+        "loading": "Loading the terms",
+        "failed": "Couldn't load the terms.",
+        "tryAgain": "Try again",
+        "changed": "These terms changed while you were here. Read them again, then tick the box."
+      }
     },
     "sent": {
       "title": "Thank you, {{name}}!",
@@ -2272,5 +2280,19 @@
     "retryBody": "Check your connection and try again.",
     "tryAgain": "Try again",
     "home": "Go to the home page"
+  },
+  "termsAgreed": {
+    "label": "Terms",
+    "version": "Version {{number}}",
+    "clientTitle": "Terms you agreed to",
+    "artistTitle": "Terms for this order",
+    "youAgreed": "Version {{number}}. You agreed on {{date}}.",
+    "clientAgreed": "Version {{number}}. {{name}} agreed on {{date}}.",
+    "versionOnly": "Version {{number}}.",
+    "replacedClient": "{{artist}} updated their terms on {{date}}. Your order keeps this version.",
+    "replacedArtist": "You updated your terms on {{date}}. This order keeps this version.",
+    "failed": "Couldn't load these terms.",
+    "tryAgain": "Try again",
+    "close": "Close"
   }
 }

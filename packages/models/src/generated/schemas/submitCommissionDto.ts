@@ -45,4 +45,6 @@ export interface SubmitCommissionDto {
   contactPlatform?: string;
   /** Handle or address on contactPlatform; ignored for 'email' */
   contactValue?: string;
+  /** The artist's current terms version the client agreed to; required when the artist has terms */
+  termsVersionId?: string;
 }

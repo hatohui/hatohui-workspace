@@ -497,7 +497,6 @@
       "attachmentsLabel": "参考画像",
       "hideFromQueueLabel": "この依頼を公開キューに表示しない",
       "hideFromQueueTooltip": "公開キューに表示されるのは、この依頼のタイプと進捗だけです。お名前・連絡先・アイデア・参考資料は公開されません。",
-      "acceptTerms": "<link>利用規約</link>を読み、同意します",
       "submit": "依頼を送信",
       "submitting": "送信中...",
       "invalidEmail": "メールアドレスが正しくありません。",
@@ -520,8 +519,9 @@
       "errors": {
         "required": "この項目は必須です。",
         "ideaRequired": "描いてほしいものを少し教えてください。",
-        "acceptTerms": "続行するには利用規約に同意してください。",
-        "deadlineTooSoon": "本日から{{count}}日以上先の日付を選んでください。"
+        "acceptTerms": "規約に同意するにはチェックを入れてください。",
+        "deadlineTooSoon": "本日から{{count}}日以上先の日付を選んでください。",
+        "termsUnavailable": "送信するには規約の読み込みが必要です。"
       },
       "emailMissing": "この依頼者にはまだメールアドレスが登録されていません。連絡できるよう入力してください。",
       "submitFailed": "リクエストを送信できませんでした。入力内容を確認して、もう一度お試しください。",
@@ -1023,7 +1023,15 @@
       "formLoadError": "このタイプの質問を読み込めませんでした。",
       "answers": "回答",
       "startingPrice": "基本料金",
-      "dismissDraftNotice": "このお知らせを閉じる"
+      "dismissDraftNotice": "このお知らせを閉じる",
+      "termsCard": {
+        "version": "バージョン{{number}} · {{date}}",
+        "agree": "この規約に同意します",
+        "loading": "規約を読み込み中",
+        "failed": "規約を読み込めませんでした。",
+        "tryAgain": "もう一度試す",
+        "changed": "表示中に規約が更新されました。もう一度読んでから、チェックを入れてください。"
+      }
     },
     "sent": {
       "title": "{{name}}さん、ありがとうございます！",
@@ -2240,5 +2248,19 @@
     "retryBody": "接続を確認して、もう一度お試しください。",
     "tryAgain": "もう一度",
     "home": "ホームへ"
+  },
+  "termsAgreed": {
+    "label": "規約",
+    "version": "バージョン{{number}}",
+    "clientTitle": "同意した規約",
+    "artistTitle": "この依頼の規約",
+    "youAgreed": "バージョン{{number}}。{{date}}に同意しました。",
+    "clientAgreed": "バージョン{{number}}。{{name}}さんが{{date}}に同意しました。",
+    "versionOnly": "バージョン{{number}}。",
+    "replacedClient": "{{artist}}さんは{{date}}に規約を更新しました。この依頼は同意したバージョンのままです。",
+    "replacedArtist": "{{date}}に規約を更新しました。この依頼は同意されたバージョンのままです。",
+    "failed": "規約を読み込めませんでした。",
+    "tryAgain": "もう一度試す",
+    "close": "閉じる"
   }
 }

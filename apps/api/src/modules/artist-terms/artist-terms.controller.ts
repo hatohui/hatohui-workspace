@@ -22,6 +22,7 @@ import { CurrentUser } from '@/modules/auth/decorators/current-user.decorator';
 import { AuthService } from '@/modules/auth/services/auth.service';
 import { ArtistTermsService } from '@/modules/artist-terms/services/artist-terms.service';
 import {
+  CurrentTermsDto,
   SaveTermsDraftDto,
   TermsEditorDto,
   TermsScopeDto,
@@ -51,11 +52,11 @@ export class ArtistTermsController {
   })
   @ApiQuery({ name: 'artistId', required: true, type: String })
   @ApiQuery(TYPE_QUERY)
-  @ApiOkResponse({ type: TermsVersionDto })
+  @ApiOkResponse({ type: CurrentTermsDto })
   getCurrent(
     @Query('artistId') artistId: string,
     @Query('commissionTypeId') commissionTypeId?: string,
-  ): Promise<TermsVersionDto> {
+  ): Promise<CurrentTermsDto> {
     return this.terms.getCurrent(artistId, commissionTypeId || null);
   }
 
