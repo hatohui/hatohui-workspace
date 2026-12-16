@@ -1785,6 +1785,48 @@
         "noTags": "Gắn thẻ cho tác phẩm trong thư viện để dùng ở đây.",
         "noMatch": "Không có thẻ nào khớp.",
         "failed": "Chưa tải được thẻ. Thử lại"
+      },
+      "setup": {
+        "loadFailed": "Không tải được mẫu đơn mặc định. Hãy thử lại.",
+        "step": "Bước {{number}}/{{count}} · {{name}}",
+        "steps": {
+          "start": "Bắt đầu",
+          "prices": "Giá",
+          "publish": "Đăng"
+        },
+        "startTitle": "Tạo mẫu đơn {{type}}",
+        "startBody": "Chọn cách bắt đầu. Bạn có thể đổi mọi thứ sau.",
+        "recommended": "Nên dùng",
+        "templates": {
+          "current": {
+            "title": "Mẫu đơn hiện tại",
+            "body": "{{questions}}, kèm giá của bạn"
+          },
+          "simple": {
+            "title": "Đơn giản",
+            "body": "Chỉ {{questions}}"
+          },
+          "blank": {
+            "title": "Trống",
+            "body_other": "Chỉ {{count}} câu hỏi mọi mẫu đơn đều có"
+          }
+        },
+        "pricesTitle": "Đặt giá",
+        "pricesBody": "Giá khởi điểm, rồi những gì cộng thêm. Khách thấy tổng thay đổi khi trả lời.",
+        "startingHint": "Mọi {{type}} bắt đầu từ đây",
+        "addsTo": "Cộng thêm",
+        "keep": "Giữ {{label}}",
+        "publishTitle": "Sẵn sàng đăng",
+        "publishBody": "Đơn đã gửi không bị thay đổi.",
+        "clientsPay": "Khách sẽ trả",
+        "length_other": "{{count}} câu hỏi · khoảng {{minutes}} phút để điền",
+        "failed": "Không lưu được mẫu đơn. Hãy thử lại.",
+        "cancel": "Hủy",
+        "back": "Quay lại",
+        "continue": "Tiếp tục",
+        "fineTune": "Chỉnh trước đã",
+        "publish": "Đăng mẫu đơn",
+        "publishing": "Đang đăng…"
       }
     },
     "inbox": {

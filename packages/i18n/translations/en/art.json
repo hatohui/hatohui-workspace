@@ -1816,6 +1816,50 @@
         "noTags": "Tag pieces in your gallery to use them here.",
         "noMatch": "No tag matches that.",
         "failed": "Tags didn't load. Try again"
+      },
+      "setup": {
+        "loadFailed": "Couldn't load your default form. Try again.",
+        "step": "Step {{number}} of {{count}} · {{name}}",
+        "steps": {
+          "start": "Start",
+          "prices": "Prices",
+          "publish": "Publish"
+        },
+        "startTitle": "Start your {{type}} form",
+        "startBody": "Pick a starting point. You can change anything later.",
+        "recommended": "Recommended",
+        "templates": {
+          "current": {
+            "title": "Your current form",
+            "body": "{{questions}}, with your prices"
+          },
+          "simple": {
+            "title": "Simple",
+            "body": "Just {{questions}}"
+          },
+          "blank": {
+            "title": "Blank",
+            "body_one": "Only the {{count}} question every form has",
+            "body_other": "Only the {{count}} questions every form has"
+          }
+        },
+        "pricesTitle": "Set your prices",
+        "pricesBody": "Your starting price, then what adds to it. Clients see the total change as they answer.",
+        "startingHint": "Every {{type}} starts here",
+        "addsTo": "What adds to it",
+        "keep": "Keep {{label}}",
+        "publishTitle": "Ready to publish",
+        "publishBody": "Nothing changes for orders already sent.",
+        "clientsPay": "Clients will pay",
+        "length_one": "{{count}} question · about {{minutes}} min to fill in",
+        "length_other": "{{count}} questions · about {{minutes}} min to fill in",
+        "failed": "Couldn't save the form. Try again.",
+        "cancel": "Cancel",
+        "back": "Back",
+        "continue": "Continue",
+        "fineTune": "I'll fine-tune first",
+        "publish": "Publish form",
+        "publishing": "Publishing…"
       }
     },
     "inbox": {

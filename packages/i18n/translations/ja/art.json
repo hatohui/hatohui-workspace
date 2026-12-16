@@ -1784,6 +1784,48 @@
         "noTags": "ギャラリーの作品にタグを付けるとここで使えます。",
         "noMatch": "一致するタグがありません。",
         "failed": "タグを読み込めませんでした。もう一度試す"
+      },
+      "setup": {
+        "loadFailed": "既定のフォームを読み込めませんでした。もう一度お試しください。",
+        "step": "ステップ {{number}}/{{count}} · {{name}}",
+        "steps": {
+          "start": "開始",
+          "prices": "料金",
+          "publish": "公開"
+        },
+        "startTitle": "{{type}}のフォームを作成",
+        "startBody": "始め方を選んでください。あとからいつでも変更できます。",
+        "recommended": "おすすめ",
+        "templates": {
+          "current": {
+            "title": "今のフォーム",
+            "body": "{{questions}}（料金つき）"
+          },
+          "simple": {
+            "title": "シンプル",
+            "body": "{{questions}}だけ"
+          },
+          "blank": {
+            "title": "空白",
+            "body_other": "すべてのフォームにある {{count}} 問だけ"
+          }
+        },
+        "pricesTitle": "料金を設定",
+        "pricesBody": "基本料金と、追加される料金です。依頼者には回答に合わせて合計が表示されます。",
+        "startingHint": "すべての{{type}}はここから",
+        "addsTo": "追加料金",
+        "keep": "{{label}}を残す",
+        "publishTitle": "公開の準備ができました",
+        "publishBody": "送信済みの依頼には影響しません。",
+        "clientsPay": "依頼者の支払額",
+        "length_other": "{{count}} 問 · 入力は約 {{minutes}} 分",
+        "failed": "フォームを保存できませんでした。もう一度お試しください。",
+        "cancel": "キャンセル",
+        "back": "戻る",
+        "continue": "次へ",
+        "fineTune": "先に調整する",
+        "publish": "フォームを公開",
+        "publishing": "公開中…"
       }
     },
     "inbox": {

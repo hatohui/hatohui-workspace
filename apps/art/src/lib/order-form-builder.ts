@@ -599,3 +599,43 @@ export function diffForms(
   }
   return changes;
 }
+
+/** Starting points for a type's first form. */
+export type SetupTemplate = 'current' | 'simple' | 'blank';
+
+export const SETUP_TEMPLATES: readonly SetupTemplate[] = [
+  'current',
+  'simple',
+  'blank',
+];
+
+/** How many of the artist's own questions the Simple start keeps. */
+const SIMPLE_QUESTIONS = 2;
+
+/**
+ * A first form built from the default one: all of it, the first two choice
+ * questions (size and background), or only the questions every form has.
+ */
+export function setupDoc(
+  base: BuilderDoc,
+  template: SetupTemplate,
+): BuilderDoc {
+  if (template === 'current') return base;
+  let kept = 0;
+  const fields = base.fields.filter((field) => {
+    if (field.systemKey) return true;
+    if (template === 'blank') return false;
+    if (!isChoiceKind(field.kind) || kept >= SIMPLE_QUESTIONS) return false;
+    kept += 1;
+    return true;
+  });
+  return { ...base, fields };
+}
+
+/** The artist's own questions that change the price, for the setup's price step. */
+export const pricedQuestions = (doc: BuilderDoc) =>
+  doc.fields.flatMap((field) => {
+    if (field.systemKey) return [];
+    const span = fieldSpan(field);
+    return span ? [{ field, span }] : [];
+  });

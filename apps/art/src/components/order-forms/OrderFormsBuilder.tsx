@@ -37,6 +37,7 @@ import { blocksPublishing } from '@/lib/stage-plan';
 import type { QuestionActions } from './OrderFormQuestionEditor';
 import { ExampleTagPicker, NO_EXAMPLES } from './ExampleTagPicker';
 import { OrderFormNoForm } from './OrderFormNoForm';
+import { OrderFormSetup } from './OrderFormSetup';
 import { OrderFormPreview } from './OrderFormPreview';
 import { OrderFormPricePanel } from './OrderFormPricePanel';
 import { OrderFormPublishDialog } from './OrderFormPublishDialog';
@@ -92,6 +93,7 @@ export function OrderFormsBuilder() {
   const [publishOpen, setPublishOpen] = useState(false);
   const [publishFailed, setPublishFailed] = useState(false);
   const [startFailed, setStartFailed] = useState(false);
+  const [setupFor, setSetupFor] = useState<string | null>(null);
   const { doc, change } = builder;
   const onStages = tab === 'stages';
   const undo = onStages ? stagePlan.undo : builder.undo;
@@ -292,11 +294,16 @@ export function OrderFormsBuilder() {
     );
   };
 
-  const makeTypeForm = async () => {
+  const finishSetup = async (setupDoc: BuilderDoc, publish: boolean) => {
     if (!scope) return;
     setStartFailed(false);
-    const ok = await starter.start(scope);
-    if (!ok) setStartFailed(true);
+    const ok = await starter.start(scope, setupDoc, publish);
+    if (!ok) {
+      setStartFailed(true);
+      return;
+    }
+    setSetupFor(null);
+    if (publish) toast.success(t('app.orderForms.publishDialog.doneFirst'));
   };
 
   if (scopes.isError || builder.isError) {
@@ -480,12 +487,33 @@ export function OrderFormsBuilder() {
             </div>
             <Skeleton className="h-48 rounded-xl" />
           </div>
+        ) : !ownForm && scope && setupFor === scope ? (
+          <OrderFormSetup
+            typeName={typeName(scope)}
+            base={starter.base}
+            isLoading={starter.isBaseLoading}
+            isError={starter.isBaseError}
+            onRetry={starter.retryBase}
+            money={money}
+            isSaving={starter.isStarting}
+            failed={startFailed}
+            onCancel={() => {
+              setStartFailed(false);
+              setSetupFor(null);
+            }}
+            onFinish={(setupDoc, publish) =>
+              void finishSetup(setupDoc, publish)
+            }
+          />
         ) : !ownForm && scope ? (
           <OrderFormNoForm
             typeName={typeName(scope)}
-            isStarting={starter.isStarting}
-            failed={startFailed}
-            onMake={() => void makeTypeForm()}
+            isStarting={false}
+            failed={false}
+            onMake={() => {
+              setStartFailed(false);
+              setSetupFor(scope);
+            }}
             onEditDefault={() => pickScope(null)}
           />
         ) : doc && builder.price ? (
