@@ -2288,5 +2288,23 @@
       "handled": "Đã đánh dấu đã xử lý",
       "handleFailed": "Không đánh dấu được. Hãy thử lại."
     }
+  },
+  "addOrder": {
+    "open": "Thêm đơn cho khách này",
+    "title": "Thêm đơn",
+    "for": "Cho {{name}} ({{email}})",
+    "type": "Loại",
+    "noType": "Chưa có loại",
+    "idea": "Khách muốn gì",
+    "ideaPlaceholder": "Vài dòng để bạn nhớ tác phẩm",
+    "ideaRequired": "Hãy viết vài chữ về tác phẩm.",
+    "deadline": "Hạn chót",
+    "optional": "(không bắt buộc)",
+    "hint": "Đơn bắt đầu ở trạng thái Chưa bắt đầu và không hiện trong hàng chờ công khai cho đến khi bạn bật.",
+    "failed": "Chưa thêm được đơn. Kiểm tra kết nối rồi thử lại.",
+    "cancel": "Hủy",
+    "submit": "Thêm đơn",
+    "adding": "Đang thêm…",
+    "added": "Đã thêm đơn cho {{name}}"
   }
 }

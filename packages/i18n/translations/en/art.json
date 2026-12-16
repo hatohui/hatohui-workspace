@@ -2319,5 +2319,23 @@
       "handled": "Marked handled",
       "handleFailed": "Couldn't mark it handled. Try again."
     }
+  },
+  "addOrder": {
+    "open": "Add order for this client",
+    "title": "Add an order",
+    "for": "For {{name}} ({{email}})",
+    "type": "Type",
+    "noType": "No type yet",
+    "idea": "What they asked for",
+    "ideaPlaceholder": "A few lines so you remember the piece",
+    "ideaRequired": "Write a few words about the piece.",
+    "deadline": "Deadline",
+    "optional": "(optional)",
+    "hint": "It starts at Not yet started and stays off the public queue until you show it.",
+    "failed": "The order wasn't added. Check your connection and try again.",
+    "cancel": "Cancel",
+    "submit": "Add order",
+    "adding": "Adding…",
+    "added": "Order added for {{name}}"
   }
 }

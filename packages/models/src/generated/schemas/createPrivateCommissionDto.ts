@@ -35,4 +35,8 @@ export interface CreatePrivateCommissionDto {
   allowGalleryPost?: boolean;
   clientName: string;
   clientEmail: string;
+  /** Where to reach the client, copied from another order: a SocialPlatform name, or 'email' */
+  contactPlatform?: string;
+  /** Handle or address on contactPlatform; ignored for 'email' */
+  contactValue?: string;
 }

@@ -17467,6 +17467,15 @@
           "clientEmail": {
             "type": "string",
             "example": "jane@example.com"
+          },
+          "contactPlatform": {
+            "type": "string",
+            "example": "Discord",
+            "description": "Where to reach the client, copied from another order: a SocialPlatform name, or 'email'"
+          },
+          "contactValue": {
+            "type": "string",
+            "description": "Handle or address on contactPlatform; ignored for 'email'"
           }
         },
         "required": [

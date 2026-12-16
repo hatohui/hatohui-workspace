@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { Ban, KeyRound, MoreHorizontal, Tag } from 'lucide-react';
+import { Ban, KeyRound, MoreHorizontal, Plus, Tag } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
 import type { CommissionDetailDto } from '@hatohui/models';
 import {
@@ -19,6 +19,7 @@ import {
   useToast,
 } from '@hatohui/ui';
 import { CommissionPasscodePanel } from '@/components/commission/CommissionPasscodePanel';
+import { AddOrderDialog } from '@/components/shared/AddOrderDialog';
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
 import {
   FIELD_CLASS,
@@ -29,7 +30,7 @@ import {
 } from '@/constants/ui';
 import type { useCommissionDetail } from '@/hooks/useCommissionDetail';
 
-type Dialogs = 'passcode' | 'price' | 'cancel' | null;
+type Dialogs = 'passcode' | 'price' | 'cancel' | 'add' | null;
 
 export function ArtistOrderMenu({
   commission,
@@ -131,6 +132,14 @@ export function ArtistOrderMenu({
               {t('commission.artistOrder.menu.price')}
             </button>
           )}
+          <button
+            type="button"
+            onClick={() => show('add')}
+            className={SITE_MENU_ROW_CLASS}
+          >
+            <Plus aria-hidden className="size-4" />
+            {t('addOrder.open')}
+          </button>
           {canCancel && (
             <button
               type="button"
@@ -213,6 +222,17 @@ export function ArtistOrderMenu({
           </form>
         </DialogContent>
       </Dialog>
+
+      <AddOrderDialog
+        client={{
+          name: commission.clientName,
+          email: commission.clientEmail,
+          contactPlatform: commission.contactPlatform,
+          contactValue: commission.contactValue,
+        }}
+        open={dialog === 'add'}
+        onOpenChange={(next) => !next && setDialog(null)}
+      />
 
       <ConfirmDialog
         open={dialog === 'cancel'}

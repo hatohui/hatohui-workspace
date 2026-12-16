@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { Layers } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from '@hatohui/i18n';
@@ -12,7 +13,12 @@ import {
   type ArtistMoreRequestDto,
 } from '@hatohui/models';
 import { Button, cn, useToast } from '@hatohui/ui';
-import { CARD_CLASS, OUTLINE_BUTTON_CLASS } from '@/constants/ui';
+import {
+  CARD_CLASS,
+  OUTLINE_BUTTON_CLASS,
+  PRIMARY_BUTTON_CLASS,
+} from '@/constants/ui';
+import { AddOrderDialog, type AddOrderClient } from './AddOrderDialog';
 import { useCommissionFormatters } from '@/hooks/useCommissionFormatters';
 
 type Source = { kind: 'order'; id: string } | { kind: 'client'; id: string };
@@ -20,13 +26,15 @@ type Source = { kind: 'order'; id: string } | { kind: 'client'; id: string };
 /** Open "more pieces" requests the artist hasn't handled yet. */
 export function ArtistMoreRequests({
   source,
-  clientName,
+  client,
   className,
 }: {
   source: Source;
-  clientName: string;
+  client: AddOrderClient;
   className?: string;
 }) {
+  const clientName = client.name;
+  const [adding, setAdding] = useState<ArtistMoreRequestDto | null>(null);
   const { t } = useTranslation('art');
   const format = useCommissionFormatters();
   const toast = useToast();
@@ -45,7 +53,7 @@ export function ArtistMoreRequests({
   );
   if (open.length === 0) return null;
 
-  const handle = async (request: ArtistMoreRequestDto) => {
+  const handle = async (request: ArtistMoreRequestDto, quiet = false) => {
     try {
       await markHandled.mutateAsync({ id: request.id });
       await Promise.all([
@@ -57,7 +65,7 @@ export function ArtistMoreRequests({
             queryKey: getClientMoreRequestsQueryKey(source.id),
           }),
       ]);
-      toast.success(t('moreRequest.artist.handled'));
+      if (!quiet) toast.success(t('moreRequest.artist.handled'));
     } catch {
       toast.error(t('moreRequest.artist.handleFailed'));
     }
@@ -95,21 +103,38 @@ export function ArtistMoreRequests({
                 {request.message}
               </p>
             )}
-            <Button
-              type="button"
-              variant="outline"
-              disabled={
-                markHandled.isPending &&
-                markHandled.variables?.id === request.id
-              }
-              className={OUTLINE_BUTTON_CLASS}
-              onClick={() => void handle(request)}
-            >
-              {t('moreRequest.artist.markHandled')}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                type="button"
+                className={PRIMARY_BUTTON_CLASS}
+                onClick={() => setAdding(request)}
+              >
+                {t('addOrder.open')}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={
+                  markHandled.isPending &&
+                  markHandled.variables?.id === request.id
+                }
+                className={OUTLINE_BUTTON_CLASS}
+                onClick={() => void handle(request)}
+              >
+                {t('moreRequest.artist.markHandled')}
+              </Button>
+            </div>
           </div>
         </div>
       ))}
+      <AddOrderDialog
+        client={client}
+        open={adding !== null}
+        onOpenChange={(next) => !next && setAdding(null)}
+        onAdded={() => {
+          if (adding) void handle(adding, true);
+        }}
+      />
     </section>
   );
 }

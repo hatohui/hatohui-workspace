@@ -295,13 +295,7 @@ export class CommissionsService {
                 this.storage.getPublicUrl(key),
               ) ?? [],
             isHiddenInQueue: !dto.isPublic,
-            contactPlatform: platformForContactMethod(
-              client.preferredContactMethod,
-            ),
-            contactValue:
-              client.preferredContactMethod === 'EMAIL'
-                ? client.email
-                : client.contactHandle,
+            ...privateContact(dto, client),
           },
         },
       },
@@ -1329,6 +1323,28 @@ function toCommissionDto(commission: CommissionWithRelations): CommissionDto {
     passcodeSource: commission.passcodeSource,
     createdAt: commission.createdAt.toISOString(),
     updatedAt: commission.updatedAt.toISOString(),
+  };
+}
+
+/** The contact copied from another order, else the client's preference. */
+function privateContact(
+  dto: CreatePrivateCommissionDto,
+  client: Client,
+): { contactPlatform: string | null; contactValue: string | null } {
+  if (dto.contactPlatform) {
+    return isEmailContact({ platform: dto.contactPlatform, value: '' })
+      ? { contactPlatform: dto.contactPlatform, contactValue: client.email }
+      : {
+          contactPlatform: dto.contactPlatform,
+          contactValue: dto.contactValue?.trim() || null,
+        };
+  }
+  return {
+    contactPlatform: platformForContactMethod(client.preferredContactMethod),
+    contactValue:
+      client.preferredContactMethod === 'EMAIL'
+        ? client.email
+        : client.contactHandle,
   };
 }
 
