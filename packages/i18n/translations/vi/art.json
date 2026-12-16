@@ -1229,7 +1229,8 @@
       "orderForms": "Mẫu đặt tranh",
       "requests": "Yêu cầu",
       "menu": "Trang",
-      "openings": "Đợt nhận"
+      "openings": "Đợt nhận",
+      "terms": "Điều khoản"
     },
     "commissionSettings": {
       "title": "Cài đặt",
@@ -2052,6 +2053,130 @@
       "untitled": "Commission {{month}}",
       "waiting_one": "{{count}} yêu cầu đang chờ",
       "waiting_other": "{{count}} yêu cầu đang chờ"
+    },
+    "terms": {
+      "title": "Điều khoản",
+      "for": "Áp dụng cho",
+      "allTypes": "Mọi loại commission",
+      "mode": "Sửa hoặc xem trước",
+      "edit": "Sửa",
+      "preview": "Xem trước",
+      "publishVersion": "Đăng phiên bản {{number}}",
+      "nothingToPublish": "Không có thay đổi để đăng",
+      "published": "Phiên bản {{number}} đã được áp dụng.",
+      "publishFailed": "Chưa đăng được. Thay đổi của bạn đã được lưu.",
+      "saveFailed": "Chưa lưu được thay đổi mới nhất.",
+      "tryAgain": "Thử lại",
+      "loadError": "Không tải được điều khoản",
+      "untitled": "Mục chưa có tên",
+      "titleLabel": "Tên mục",
+      "titlePlaceholder": "Tên mục, ví dụ Thanh toán",
+      "bodyLabel": "Điều khách cần biết về {{section}}",
+      "bodyPlaceholder": "Viết điều khách cần biết…",
+      "move": "Di chuyển {{section}}",
+      "expand": "Mở {{section}}",
+      "collapse": "Thu gọn {{section}}",
+      "showSection": "Hiện {{section}} cho khách",
+      "remove": "Xoá mục",
+      "addSection": "Thêm mục",
+      "previewTitle": "Điều khoản của {{name}}",
+      "previewDraft": "Phiên bản {{number}}, chưa đăng",
+      "previewLive": "Phiên bản {{number}}, đang áp dụng",
+      "previewEmpty": "Mọi mục đều đang tắt, nên khách sẽ không thấy điều khoản nào.",
+      "problems": {
+        "title": "Đặt tên cho mục này, hoặc tắt nó.",
+        "body": "Viết nội dung ở đây, hoặc tắt mục này."
+      },
+      "tools": {
+        "label": "Kiểu chữ",
+        "heading": "Tiêu đề",
+        "bold": "Đậm",
+        "italic": "Nghiêng",
+        "bullets": "Danh sách gạch đầu dòng",
+        "numbers": "Danh sách đánh số",
+        "link": "Liên kết",
+        "linkAddress": "Địa chỉ liên kết",
+        "linkSave": "Lưu liên kết",
+        "unlink": "Bỏ liên kết"
+      },
+      "scope": {
+        "live": "Phiên bản {{number}}, đang áp dụng",
+        "notPublished": "Chưa đăng",
+        "none": "Chưa có điều khoản",
+        "usesAll": "Dùng điều khoản chung",
+        "own": "Điều khoản riêng, phiên bản {{number}}",
+        "ownNotPublished": "Điều khoản riêng, chưa đăng"
+      },
+      "usesAll": {
+        "title": "{{type}} đang dùng điều khoản chung",
+        "body": "Khách đặt {{type}} đồng ý cùng điều khoản như các loại khác. Tạo điều khoản riêng để chỉ thay đổi cho {{type}}.",
+        "own": "Tạo điều khoản riêng cho {{type}}"
+      },
+      "starter": {
+        "title": "Viết điều khoản của bạn",
+        "body": "Các mục soạn sẵn bằng lời dễ hiểu. Bạn có thể sửa bất cứ điều gì.",
+        "blank": "Bắt đầu trống",
+        "use_one": "Dùng mục này",
+        "use_other": "Dùng {{count}} mục này",
+        "payment": {
+          "title": "Thanh toán",
+          "summary": "Cọc trước, phần còn lại trước khi giao.",
+          "body": "Mình nhận thanh toán làm hai lần:\n- Một nửa trước khi bắt đầu phác thảo.\n- Phần còn lại trước khi gửi tranh hoàn thiện."
+        },
+        "refunds": {
+          "title": "Hoàn tiền",
+          "summary": "Hoàn đủ trước khi phác thảo.",
+          "body": "Nếu bạn huỷ trước khi phác thảo, mình hoàn lại toàn bộ tiền cọc. Sau khi phác thảo được duyệt, tiền cọc không được hoàn."
+        },
+        "usage": {
+          "title": "Quyền sử dụng",
+          "summary": "Dùng cá nhân. Không bán lại hay huấn luyện AI.",
+          "body": "Chỉ dùng cho mục đích cá nhân. Vui lòng không bán lại, in để bán, hay dùng để huấn luyện AI."
+        },
+        "revisions": {
+          "title": "Chỉnh sửa",
+          "summary": "Hai lần sửa nhỏ mỗi giai đoạn.",
+          "body": "Mỗi giai đoạn có hai lần sửa nhỏ. Thay đổi lớn có thể tốn thêm phí, và mình sẽ báo trước."
+        }
+      },
+      "versions": {
+        "title": "Phiên bản",
+        "version": "Phiên bản {{number}}",
+        "draft": "Bản nháp",
+        "live": "Đang áp dụng",
+        "notPublished": "Chưa đăng",
+        "draftEdits_one": "Chưa đăng · {{count}} thay đổi",
+        "draftEdits_other": "Chưa đăng · {{count}} thay đổi",
+        "today": "Hôm nay",
+        "noOrders": "Chưa có đơn",
+        "orders_one": "{{count}} đơn",
+        "orders_other": "{{count}} đơn",
+        "compare": "So sánh",
+        "compareLabel": "So sánh phiên bản {{number}} với bản trước"
+      },
+      "compare": {
+        "title": "Phiên bản {{newer}} so với phiên bản {{older}}",
+        "added": "Thêm",
+        "removed": "Bỏ",
+        "renamed": "Đổi tên từ {{from}}.",
+        "switchedOff": "Đã tắt ở phiên bản {{number}}.",
+        "switchedOn": "Đã bật lại ở phiên bản {{number}}.",
+        "sectionAdded": "Mới ở phiên bản {{number}}.",
+        "sectionRemoved": "Đã xoá ở phiên bản {{number}}.",
+        "same_one": "{{sections}} không đổi.",
+        "same_other": "{{sections}} không đổi.",
+        "noChanges": "Nội dung không thay đổi.",
+        "loadError": "Không tải được các phiên bản này. Đóng lại rồi thử lại."
+      },
+      "publish": {
+        "title": "Đăng phiên bản {{number}}?",
+        "body": "Yêu cầu mới sẽ đề nghị khách đồng ý phiên bản {{number}}.",
+        "keep_one": "Đơn đã đồng ý phiên bản {{number}} vẫn giữ phiên bản {{number}}.",
+        "keep_other": "{{count}} đơn đã đồng ý phiên bản {{number}} vẫn giữ phiên bản {{number}}.",
+        "cancel": "Huỷ",
+        "confirm": "Đăng",
+        "publishing": "Đang đăng"
+      }
     }
   },
   "imageViewer": {

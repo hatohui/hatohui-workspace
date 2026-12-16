@@ -67,6 +67,7 @@ model User {
   commissionOptions           CommissionOption[]          @relation("ArtistCommissionOptions")
   commissionAddons            CommissionAddon[]           @relation("ArtistCommissionAddons")
   orderForms                  OrderForm[]                 @relation("ArtistOrderForms")
+  terms                       ArtistTerms[]               @relation("ArtistTerms")
   stages                      ArtistStage[]               @relation("ArtistStages")
   aiSuggestions               AiSuggestion[]              @relation("AiSuggestions")
   paymentSteps                PaymentPolicyStep[]         @relation("ArtistPaymentSteps")
@@ -509,6 +510,7 @@ model CommissionType {
   options       CommissionOption[]
   details       CommissionDetail[]
   orderForms    OrderForm[]
+  terms         ArtistTerms[]
   stages        ArtistStage[]
   paymentSteps  PaymentPolicyStep[]
   aiSuggestions AiSuggestion[]
@@ -723,6 +725,11 @@ model Commission {
 
   allowGalleryPost Boolean   @default(true)
   purgedAt         DateTime?
+
+  /// The terms version the client accepted; kept by the purge as the record of the agreement
+  termsVersionId  String?
+  termsVersion    ArtistTermsVersion? @relation(fields: [termsVersionId], references: [id], onDelete: SetNull)
+  termsAcceptedAt DateTime?
 
   /// The stage being worked on; null before work starts or once every stage is done
   currentStageId String?
@@ -1634,4 +1641,45 @@ model CommissionPayment {
   updatedAt DateTime          @updatedAt
 
   @@index([commissionId, position])
+}
+
+/// One set of terms: the artist's default (no commissionTypeId) or a type's own.
+/// Only one default per artist; the migration adds a partial unique index for it.
+model ArtistTerms {
+  id       String @id @default(cuid())
+  artistId String
+  artist   User   @relation("ArtistTerms", fields: [artistId], references: [id], onDelete: Cascade)
+
+  commissionTypeId String?
+  commissionType   CommissionType? @relation(fields: [commissionTypeId], references: [id], onDelete: Cascade)
+
+  /// The version clients accept now; null until the first publish
+  currentVersionId String?             @unique
+  currentVersion   ArtistTermsVersion? @relation("CurrentTermsVersion", fields: [currentVersionId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  versions ArtistTermsVersion[] @relation("TermsVersions")
+
+  @@unique([artistId, commissionTypeId])
+}
+
+/// sections: [{ id, title, body (rich text JSON), enabled }]. A version with
+/// no publishedAt is the draft; published versions are never edited.
+model ArtistTermsVersion {
+  id      String      @id @default(cuid())
+  termsId String
+  terms   ArtistTerms @relation("TermsVersions", fields: [termsId], references: [id], onDelete: Cascade)
+
+  number      Int
+  sections    Json
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  currentOf   ArtistTerms? @relation("CurrentTermsVersion")
+  commissions Commission[]
+
+  @@unique([termsId, number])
 }

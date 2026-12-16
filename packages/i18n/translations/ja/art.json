@@ -1228,7 +1228,8 @@
       "orderForms": "注文フォーム",
       "requests": "リクエスト",
       "menu": "ページ",
-      "openings": "受付期間"
+      "openings": "受付期間",
+      "terms": "規約"
     },
     "commissionSettings": {
       "title": "設定",
@@ -2051,6 +2052,130 @@
       "untitled": "{{month}}のコミッション",
       "waiting_one": "{{count}}件が返事待ち",
       "waiting_other": "{{count}}件が返事待ち"
+    },
+    "terms": {
+      "title": "規約",
+      "for": "対象",
+      "allTypes": "すべてのコミッションタイプ",
+      "mode": "編集またはプレビュー",
+      "edit": "編集",
+      "preview": "プレビュー",
+      "publishVersion": "バージョン{{number}}を公開",
+      "nothingToPublish": "公開する変更はありません",
+      "published": "バージョン{{number}}を公開しました。",
+      "publishFailed": "公開できませんでした。変更は保存されています。",
+      "saveFailed": "最新の変更を保存できませんでした。",
+      "tryAgain": "もう一度",
+      "loadError": "規約を読み込めませんでした",
+      "untitled": "無題のセクション",
+      "titleLabel": "セクションのタイトル",
+      "titlePlaceholder": "セクションのタイトル（例：支払い）",
+      "bodyLabel": "{{section}}についてクライアントに伝えること",
+      "bodyPlaceholder": "クライアントに伝えたいことを書いてください…",
+      "move": "{{section}}を移動",
+      "expand": "{{section}}を表示",
+      "collapse": "{{section}}を隠す",
+      "showSection": "{{section}}をクライアントに表示",
+      "remove": "セクションを削除",
+      "addSection": "セクションを追加",
+      "previewTitle": "{{name}}の規約",
+      "previewDraft": "バージョン{{number}}、未公開",
+      "previewLive": "バージョン{{number}}、公開中",
+      "previewEmpty": "すべてのセクションがオフのため、クライアントには規約が表示されません。",
+      "problems": {
+        "title": "タイトルを入力するか、このセクションをオフにしてください。",
+        "body": "内容を書くか、このセクションをオフにしてください。"
+      },
+      "tools": {
+        "label": "文字スタイル",
+        "heading": "見出し",
+        "bold": "太字",
+        "italic": "斜体",
+        "bullets": "箇条書き",
+        "numbers": "番号付きリスト",
+        "link": "リンク",
+        "linkAddress": "リンク先",
+        "linkSave": "リンクを保存",
+        "unlink": "リンクを外す"
+      },
+      "scope": {
+        "live": "バージョン{{number}}、公開中",
+        "notPublished": "まだ公開されていません",
+        "none": "規約はまだありません",
+        "usesAll": "全タイプ共通の規約を使用",
+        "own": "独自の規約、バージョン{{number}}",
+        "ownNotPublished": "独自の規約、未公開"
+      },
+      "usesAll": {
+        "title": "{{type}}は全タイプ共通の規約を使っています",
+        "body": "{{type}}を注文するクライアントは他のタイプと同じ規約に同意します。{{type}}だけ変えるには独自の規約を作ってください。",
+        "own": "{{type}}に独自の規約を作る"
+      },
+      "starter": {
+        "title": "規約を書きましょう",
+        "body": "わかりやすい言葉で用意したセクションです。自由に変更できます。",
+        "blank": "白紙から始める",
+        "use_one": "これを使う",
+        "use_other": "この{{count}}つを使う",
+        "payment": {
+          "title": "支払い",
+          "summary": "先に手付金、納品前に残り。",
+          "body": "支払いは2回に分けています：\n- ラフを始める前に半額。\n- 完成品を送る前に残り。"
+        },
+        "refunds": {
+          "title": "返金",
+          "summary": "ラフ前なら全額返金。",
+          "body": "ラフの前にキャンセルされた場合、手付金を全額返金します。ラフの承認後は、手付金は返金されません。"
+        },
+        "usage": {
+          "title": "使用範囲",
+          "summary": "個人利用のみ。転売やAI学習は不可。",
+          "body": "個人での利用に限ります。転売、販売目的の印刷、AIの学習への使用はご遠慮ください。"
+        },
+        "revisions": {
+          "title": "修正",
+          "summary": "各段階で小さな修正2回まで。",
+          "body": "各段階で小さな修正を2回まで含みます。大きな変更は追加料金がかかる場合があり、その際は事前にお知らせします。"
+        }
+      },
+      "versions": {
+        "title": "バージョン",
+        "version": "バージョン{{number}}",
+        "draft": "下書き",
+        "live": "公開中",
+        "notPublished": "未公開",
+        "draftEdits_one": "未公開 · {{count}}件の変更",
+        "draftEdits_other": "未公開 · {{count}}件の変更",
+        "today": "今日",
+        "noOrders": "注文はまだありません",
+        "orders_one": "{{count}}件の注文",
+        "orders_other": "{{count}}件の注文",
+        "compare": "比較",
+        "compareLabel": "バージョン{{number}}を前のバージョンと比較"
+      },
+      "compare": {
+        "title": "バージョン{{newer}}とバージョン{{older}}",
+        "added": "追加",
+        "removed": "削除",
+        "renamed": "「{{from}}」から名前を変更。",
+        "switchedOff": "バージョン{{number}}でオフにしました。",
+        "switchedOn": "バージョン{{number}}で再びオンにしました。",
+        "sectionAdded": "バージョン{{number}}で追加。",
+        "sectionRemoved": "バージョン{{number}}で削除。",
+        "same_one": "{{sections}}は変更なし。",
+        "same_other": "{{sections}}は変更なし。",
+        "noChanges": "本文に変更はありません。",
+        "loadError": "これらのバージョンを読み込めませんでした。閉じてもう一度お試しください。"
+      },
+      "publish": {
+        "title": "バージョン{{number}}を公開しますか？",
+        "body": "新しい依頼ではクライアントにバージョン{{number}}への同意を求めます。",
+        "keep_one": "バージョン{{number}}に同意した注文はバージョン{{number}}のままです。",
+        "keep_other": "バージョン{{number}}に同意した{{count}}件の注文はバージョン{{number}}のままです。",
+        "cancel": "キャンセル",
+        "confirm": "公開",
+        "publishing": "公開中"
+      }
     }
   },
   "imageViewer": {

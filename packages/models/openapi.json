@@ -8010,6 +8010,239 @@
         ]
       }
     },
+    "/artist-terms": {
+      "get": {
+        "operationId": "currentArtistTerms",
+        "parameters": [
+          {
+            "name": "artistId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the artist's terms for all types",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TermsVersionDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The terms a new order accepts: the type's own, else the artist's terms for all types",
+        "tags": [
+          "artist-terms"
+        ]
+      }
+    },
+    "/artist-terms/versions/{id}": {
+      "get": {
+        "operationId": "artistTermsVersion",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TermsVersionDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "A published version of terms, as clients see it",
+        "tags": [
+          "artist-terms"
+        ]
+      }
+    },
+    "/artist-terms/mine/scopes": {
+      "get": {
+        "operationId": "myTermsScopes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TermsScopeDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Your terms for all types, plus each type with its own terms",
+        "tags": [
+          "artist-terms"
+        ]
+      }
+    },
+    "/artist-terms/mine": {
+      "get": {
+        "operationId": "myTerms",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the artist's terms for all types",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TermsEditorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Your draft, live version and version history",
+        "tags": [
+          "artist-terms"
+        ]
+      }
+    },
+    "/artist-terms/mine/draft": {
+      "put": {
+        "operationId": "saveTermsDraft",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the artist's terms for all types",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveTermsDraftDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TermsEditorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Save every section of your working copy, in order",
+        "tags": [
+          "artist-terms"
+        ]
+      }
+    },
+    "/artist-terms/mine/publish": {
+      "post": {
+        "operationId": "publishTerms",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the artist's terms for all types",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TermsEditorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Make your working copy the version new orders accept",
+        "tags": [
+          "artist-terms"
+        ]
+      }
+    },
+    "/artist-terms/mine/versions/{id}": {
+      "get": {
+        "operationId": "myTermsVersion",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TermsVersionDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "One of your versions with every section, to compare",
+        "tags": [
+          "artist-terms"
+        ]
+      }
+    },
     "/projects": {
       "get": {
         "operationId": "projects",
@@ -19962,6 +20195,229 @@
         },
         "required": [
           "label"
+        ]
+      },
+      "TermsSectionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable id, kept across versions to compare"
+          },
+          "title": {
+            "type": "string",
+            "example": "Payment"
+          },
+          "body": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Tiptap/ProseMirror JSON document"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Switched-off sections are kept but not shown"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "body",
+          "enabled"
+        ]
+      },
+      "TermsVersionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number"
+          },
+          "publishedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "sections": {
+            "description": "Clients get only the sections that are on",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TermsSectionDto"
+            }
+          },
+          "artistName": {
+            "type": "string"
+          },
+          "replacedAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "When a newer version of the same terms was published"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "publishedAt",
+          "sections",
+          "artistName",
+          "replacedAt"
+        ]
+      },
+      "TermsScopeDto": {
+        "type": "object",
+        "properties": {
+          "commissionTypeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "liveNumber": {
+            "type": "number",
+            "nullable": true
+          },
+          "hasDraft": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "commissionTypeId",
+          "liveNumber",
+          "hasDraft"
+        ]
+      },
+      "TermsDraftDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "description": "The number it gets when published"
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TermsSectionDto"
+            }
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "sections",
+          "updatedAt"
+        ]
+      },
+      "TermsLiveDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number"
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TermsSectionDto"
+            }
+          },
+          "publishedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "sections",
+          "publishedAt"
+        ]
+      },
+      "TermsVersionSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number"
+          },
+          "publishedAt": {
+            "type": "string"
+          },
+          "orders": {
+            "type": "number",
+            "description": "Orders that accepted this version"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "publishedAt",
+          "orders"
+        ]
+      },
+      "TermsEditorDto": {
+        "type": "object",
+        "properties": {
+          "commissionTypeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "ownTerms": {
+            "type": "boolean",
+            "description": "False when a type has no terms of its own and uses the all-types terms"
+          },
+          "draft": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TermsDraftDto"
+              }
+            ]
+          },
+          "live": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TermsLiveDto"
+              }
+            ]
+          },
+          "versions": {
+            "description": "Published versions, newest first",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TermsVersionSummaryDto"
+            }
+          }
+        },
+        "required": [
+          "commissionTypeId",
+          "ownTerms",
+          "draft",
+          "live",
+          "versions"
+        ]
+      },
+      "SaveTermsDraftDto": {
+        "type": "object",
+        "properties": {
+          "sections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TermsSectionDto"
+            }
+          }
+        },
+        "required": [
+          "sections"
         ]
       },
       "ProjectArtworkDto": {

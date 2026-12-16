@@ -1152,7 +1152,8 @@
       "orderForms": "订单表单",
       "requests": "请求",
       "menu": "页面",
-      "openings": "开放期"
+      "openings": "开放期",
+      "terms": "条款"
     },
     "commissions": {
       "title": "订单",
@@ -1843,6 +1844,130 @@
       "untitled": "{{month}}约稿",
       "waiting_one": "{{count}}个请求等待中",
       "waiting_other": "{{count}}个请求等待中"
+    },
+    "terms": {
+      "title": "条款",
+      "for": "适用于",
+      "allTypes": "所有约稿类型",
+      "mode": "编辑或预览",
+      "edit": "编辑",
+      "preview": "预览",
+      "publishVersion": "发布第{{number}}版",
+      "nothingToPublish": "没有可发布的修改",
+      "published": "第{{number}}版已生效。",
+      "publishFailed": "发布失败。你的修改已保存。",
+      "saveFailed": "最新修改未能保存。",
+      "tryAgain": "重试",
+      "loadError": "无法加载你的条款",
+      "untitled": "未命名部分",
+      "titleLabel": "部分标题",
+      "titlePlaceholder": "部分标题，例如付款",
+      "bodyLabel": "关于{{section}}，客户需要知道的内容",
+      "bodyPlaceholder": "写下客户需要知道的内容…",
+      "move": "移动{{section}}",
+      "expand": "展开{{section}}",
+      "collapse": "收起{{section}}",
+      "showSection": "向客户显示{{section}}",
+      "remove": "删除此部分",
+      "addSection": "添加部分",
+      "previewTitle": "{{name}}的条款",
+      "previewDraft": "第{{number}}版，未发布",
+      "previewLive": "第{{number}}版，生效中",
+      "previewEmpty": "所有部分都已关闭，客户将看不到任何条款。",
+      "problems": {
+        "title": "请为此部分填写标题，或将其关闭。",
+        "body": "请在这里写点内容，或关闭此部分。"
+      },
+      "tools": {
+        "label": "文字样式",
+        "heading": "标题",
+        "bold": "粗体",
+        "italic": "斜体",
+        "bullets": "项目符号列表",
+        "numbers": "编号列表",
+        "link": "链接",
+        "linkAddress": "链接地址",
+        "linkSave": "保存链接",
+        "unlink": "移除链接"
+      },
+      "scope": {
+        "live": "第{{number}}版，生效中",
+        "notPublished": "尚未发布",
+        "none": "还没有条款",
+        "usesAll": "使用通用条款",
+        "own": "专属条款，第{{number}}版",
+        "ownNotPublished": "专属条款，尚未发布"
+      },
+      "usesAll": {
+        "title": "{{type}}使用通用条款",
+        "body": "订购{{type}}的客户与其他类型同意相同的条款。为它设置专属条款，即可只修改{{type}}的条款。",
+        "own": "为{{type}}设置专属条款"
+      },
+      "starter": {
+        "title": "写下你的条款",
+        "body": "用简单话语写好的现成部分，可随意修改。",
+        "blank": "从空白开始",
+        "use_one": "使用这一项",
+        "use_other": "使用这{{count}}项",
+        "payment": {
+          "title": "付款",
+          "summary": "先付定金，交付前付尾款。",
+          "body": "我分两次收款：\n- 开始草图前付一半。\n- 发送成品前付剩余部分。"
+        },
+        "refunds": {
+          "title": "退款",
+          "summary": "草图前可全额退款。",
+          "body": "如果你在草图前取消，我会全额退还定金。草图确认后，定金不予退还。"
+        },
+        "usage": {
+          "title": "使用权",
+          "summary": "仅限个人使用。不可转售或用于AI训练。",
+          "body": "仅限个人使用。请勿转售、印刷出售或用于训练AI。"
+        },
+        "revisions": {
+          "title": "修改",
+          "summary": "每个阶段两次小修改。",
+          "body": "每个阶段包含两次小修改。较大的修改可能需要额外费用，我会事先告诉你。"
+        }
+      },
+      "versions": {
+        "title": "版本",
+        "version": "第{{number}}版",
+        "draft": "草稿",
+        "live": "生效中",
+        "notPublished": "未发布",
+        "draftEdits_one": "未发布 · {{count}}处修改",
+        "draftEdits_other": "未发布 · {{count}}处修改",
+        "today": "今天",
+        "noOrders": "还没有订单",
+        "orders_one": "{{count}}个订单",
+        "orders_other": "{{count}}个订单",
+        "compare": "对比",
+        "compareLabel": "将第{{number}}版与上一版对比"
+      },
+      "compare": {
+        "title": "第{{newer}}版与第{{older}}版",
+        "added": "新增",
+        "removed": "删除",
+        "renamed": "由“{{from}}”改名。",
+        "switchedOff": "在第{{number}}版中关闭。",
+        "switchedOn": "在第{{number}}版中重新开启。",
+        "sectionAdded": "第{{number}}版新增。",
+        "sectionRemoved": "在第{{number}}版中删除。",
+        "same_one": "{{sections}}没有变化。",
+        "same_other": "{{sections}}没有变化。",
+        "noChanges": "正文没有变化。",
+        "loadError": "无法加载这些版本。请关闭后重试。"
+      },
+      "publish": {
+        "title": "发布第{{number}}版？",
+        "body": "新的请求会请客户同意第{{number}}版。",
+        "keep_one": "已同意第{{number}}版的订单仍保留第{{number}}版。",
+        "keep_other": "已同意第{{number}}版的{{count}}个订单仍保留第{{number}}版。",
+        "cancel": "取消",
+        "confirm": "发布",
+        "publishing": "正在发布"
+      }
     }
   },
   "imageViewer": {
