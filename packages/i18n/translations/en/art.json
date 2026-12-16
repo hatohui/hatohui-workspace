@@ -1254,7 +1254,8 @@
       "orderForms": "Order forms",
       "requests": "Requests",
       "menu": "Pages",
-      "openings": "Openings"
+      "openings": "Openings",
+      "terms": "Terms"
     },
     "commissionSettings": {
       "title": "Settings",
@@ -2083,6 +2084,130 @@
       "untitled": "{{month}} commissions",
       "waiting_one": "{{count}} request waiting",
       "waiting_other": "{{count}} requests waiting"
+    },
+    "terms": {
+      "title": "Terms",
+      "for": "For",
+      "allTypes": "All commission types",
+      "mode": "Edit or preview",
+      "edit": "Edit",
+      "preview": "Preview",
+      "publishVersion": "Publish version {{number}}",
+      "nothingToPublish": "No changes to publish",
+      "published": "Version {{number}} is live.",
+      "publishFailed": "Couldn't publish. Your changes are saved.",
+      "saveFailed": "Couldn't save your latest changes.",
+      "tryAgain": "Try again",
+      "loadError": "Couldn't load your terms",
+      "untitled": "Untitled section",
+      "titleLabel": "Section title",
+      "titlePlaceholder": "Section title, like Payment",
+      "bodyLabel": "What clients should know about {{section}}",
+      "bodyPlaceholder": "Write what clients should know…",
+      "move": "Move {{section}}",
+      "expand": "Show {{section}}",
+      "collapse": "Hide {{section}}",
+      "showSection": "Show {{section}} to clients",
+      "remove": "Remove section",
+      "addSection": "Add a section",
+      "previewTitle": "{{name}}'s terms",
+      "previewDraft": "Version {{number}}, not published",
+      "previewLive": "Version {{number}}, live",
+      "previewEmpty": "Every section is switched off, so clients would see no terms.",
+      "problems": {
+        "title": "Give this section a title, or switch it off.",
+        "body": "Write something here, or switch this section off."
+      },
+      "tools": {
+        "label": "Text style",
+        "heading": "Heading",
+        "bold": "Bold",
+        "italic": "Italic",
+        "bullets": "Bulleted list",
+        "numbers": "Numbered list",
+        "link": "Link",
+        "linkAddress": "Link address",
+        "linkSave": "Save link",
+        "unlink": "Remove link"
+      },
+      "scope": {
+        "live": "Version {{number}}, live",
+        "notPublished": "Not published yet",
+        "none": "No terms yet",
+        "usesAll": "Uses all-types terms",
+        "own": "Its own terms, version {{number}}",
+        "ownNotPublished": "Its own terms, not published yet"
+      },
+      "usesAll": {
+        "title": "{{type}} uses your terms for all types",
+        "body": "Clients ordering {{type}} accept the same terms as every other type. Give it its own terms to change them for {{type}} only.",
+        "own": "Give {{type}} its own terms"
+      },
+      "starter": {
+        "title": "Write your terms",
+        "body": "Ready-made sections in plain words. Change anything you like.",
+        "blank": "Start blank",
+        "use_one": "Use this one",
+        "use_other": "Use these {{count}}",
+        "payment": {
+          "title": "Payment",
+          "summary": "Deposit first, the rest before delivery.",
+          "body": "I take payment in two steps:\n- Half up front, before I start the sketch.\n- The rest before I send the finished piece."
+        },
+        "refunds": {
+          "title": "Refunds",
+          "summary": "Full refund before the sketch.",
+          "body": "If you cancel before the sketch, I refund your deposit in full. After the sketch is approved, the deposit is not refunded."
+        },
+        "usage": {
+          "title": "Usage rights",
+          "summary": "Personal use. No resale or AI training.",
+          "body": "For personal use. Please don't resell it, print it for sale, or use it to train AI."
+        },
+        "revisions": {
+          "title": "Revisions",
+          "summary": "Two small changes per stage.",
+          "body": "Two small changes at each stage are included. Bigger changes may cost extra, and I'll tell you first."
+        }
+      },
+      "versions": {
+        "title": "Versions",
+        "version": "Version {{number}}",
+        "draft": "Draft",
+        "live": "Live",
+        "notPublished": "Not published",
+        "draftEdits_one": "Not published · {{count}} edit",
+        "draftEdits_other": "Not published · {{count}} edits",
+        "today": "Today",
+        "noOrders": "No orders yet",
+        "orders_one": "{{count}} order",
+        "orders_other": "{{count}} orders",
+        "compare": "Compare",
+        "compareLabel": "Compare version {{number}} with the one before"
+      },
+      "compare": {
+        "title": "Version {{newer}} vs version {{older}}",
+        "added": "Added",
+        "removed": "Removed",
+        "renamed": "Renamed from {{from}}.",
+        "switchedOff": "Switched off in version {{number}}.",
+        "switchedOn": "Switched back on in version {{number}}.",
+        "sectionAdded": "New in version {{number}}.",
+        "sectionRemoved": "Removed in version {{number}}.",
+        "same_one": "{{sections}} is the same.",
+        "same_other": "{{sections}} are the same.",
+        "noChanges": "Nothing changed in the text.",
+        "loadError": "Couldn't load these versions. Close this and try again."
+      },
+      "publish": {
+        "title": "Publish version {{number}}?",
+        "body": "New requests ask clients to accept version {{number}}.",
+        "keep_one": "The order that accepted version {{number}} keeps version {{number}}.",
+        "keep_other": "The {{count}} orders that accepted version {{number}} keep version {{number}}.",
+        "cancel": "Cancel",
+        "confirm": "Publish",
+        "publishing": "Publishing"
+      }
     }
   },
   "imageViewer": {
