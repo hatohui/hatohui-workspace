@@ -33,6 +33,7 @@ import {
 import {
   SaveStagePlanDto,
   StagePlanDto,
+  StageTimingsDto,
 } from '@/modules/commission-stages/dto/stage-plan.dto';
 
 const TYPE_QUERY = {
@@ -97,6 +98,22 @@ export class CommissionStagesController {
   ): Promise<void> {
     await this.assertArtist(user);
     return this.stages.useShared(user.id, commissionTypeId);
+  }
+
+  @Get('mine/timings')
+  @ApiOperation({
+    operationId: 'myStageTimings',
+    summary:
+      'How long each stage really took on recent finished orders, next to the days set',
+  })
+  @ApiQuery(TYPE_QUERY)
+  @ApiOkResponse({ type: StageTimingsDto })
+  async getTimings(
+    @CurrentUser() user: User,
+    @Query('commissionTypeId') commissionTypeId?: string,
+  ): Promise<StageTimingsDto> {
+    await this.assertArtist(user);
+    return this.stages.getTimings(user.id, commissionTypeId || null);
   }
 
   @Get('mine/suggestions')

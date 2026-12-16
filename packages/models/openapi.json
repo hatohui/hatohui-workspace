@@ -3052,6 +3052,38 @@
         ]
       }
     },
+    "/commission-stages/mine/timings": {
+      "get": {
+        "operationId": "myStageTimings",
+        "parameters": [
+          {
+            "name": "commissionTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Leave out for the shared list",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StageTimingsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "How long each stage really took on recent finished orders, next to the days set",
+        "tags": [
+          "commission-stages"
+        ]
+      }
+    },
     "/commission-stages/mine/suggestions": {
       "get": {
         "operationId": "myStageSuggestions",
@@ -14307,6 +14339,68 @@
         "required": [
           "stages",
           "payments"
+        ]
+      },
+      "StageTimingDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "setDays": {
+            "type": "number",
+            "nullable": true,
+            "description": "Days the artist set for this stage"
+          },
+          "actualDays": {
+            "type": "number",
+            "nullable": true,
+            "description": "Median whole days it really took; null with no finished run"
+          },
+          "orders": {
+            "type": "number",
+            "description": "Finished orders this stage was timed on"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "setDays",
+          "actualDays",
+          "orders"
+        ]
+      },
+      "StageTimingsDto": {
+        "type": "object",
+        "properties": {
+          "finishedOrders": {
+            "type": "number",
+            "description": "Finished orders for this list"
+          },
+          "minimumOrders": {
+            "type": "number",
+            "description": "Finished orders needed before timings show"
+          },
+          "lookedAt": {
+            "type": "number",
+            "description": "Recent finished orders the timings read"
+          },
+          "stages": {
+            "description": "The list's active stages in order; empty below the minimum",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StageTimingDto"
+            }
+          }
+        },
+        "required": [
+          "finishedOrders",
+          "minimumOrders",
+          "lookedAt",
+          "stages"
         ]
       },
       "AiSuggestionKind": {

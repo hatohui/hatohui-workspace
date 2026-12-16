@@ -3,18 +3,21 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { PaymentAmountMode } from '@prisma/client';
+import { CommissionStatus, PaymentAmountMode } from '@prisma/client';
 import { Database } from '@/infra/db';
 import {
   STARTER_PAYMENTS,
   STARTER_STAGES,
+  TIMING_LIMITS,
 } from '@/modules/commission-stages/commission-stages.constants';
 import type {
   PaymentStepDto,
   SaveStagePlanDto,
   StageDto,
   StagePlanDto,
+  StageTimingsDto,
 } from '@/modules/commission-stages/dto/stage-plan.dto';
+import { medianStageDays } from '@/modules/commission-stages/utils/stage-timings';
 import { stagePlanProblem } from '@/modules/commission-stages/utils/validate-stage-plan';
 
 const STARTER: Pick<StagePlanDto, 'stages' | 'payments'> = {
@@ -47,6 +50,53 @@ export class CommissionStagesService {
       isStarter: list === null,
       ...(list ?? STARTER),
       sharedTypeIds,
+    };
+  }
+
+  /**
+   * How long each stage of the list really took on recent finished orders,
+   * next to the days the artist set. Read only.
+   */
+  async getTimings(
+    artistId: string,
+    commissionTypeId: string | null,
+  ): Promise<StageTimingsDto> {
+    const plan = await this.getPlan(artistId, commissionTypeId);
+    const where = {
+      artistId,
+      status: CommissionStatus.COMPLETED,
+      ...(commissionTypeId ? { detail: { commissionTypeId } } : {}),
+    };
+    const finishedOrders = await this.db.commission.count({ where });
+    const base = {
+      finishedOrders,
+      minimumOrders: TIMING_LIMITS.minimum,
+      lookedAt: Math.min(finishedOrders, TIMING_LIMITS.orders),
+    };
+    if (finishedOrders < TIMING_LIMITS.minimum) return { ...base, stages: [] };
+
+    const orders = await this.db.commission.findMany({
+      where,
+      orderBy: { updatedAt: 'desc' },
+      take: TIMING_LIMITS.orders,
+      select: {
+        stages: {
+          select: { key: true, startedAt: true, doneAt: true, skipped: true },
+        },
+      },
+    });
+    const timed = medianStageDays(orders.map((order) => order.stages));
+    return {
+      ...base,
+      stages: plan.stages
+        .filter((stage) => stage.active)
+        .map((stage) => ({
+          key: stage.key,
+          label: stage.label,
+          setDays: stage.days,
+          actualDays: timed.get(stage.key)?.days ?? null,
+          orders: timed.get(stage.key)?.orders ?? 0,
+        })),
     };
   }
 

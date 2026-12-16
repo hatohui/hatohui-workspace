@@ -32,6 +32,7 @@ import {
 } from '@/lib/stage-plan';
 import { StageList, type IdeaActions, type StageActions } from './StageList';
 import { StagePaymentsPanel, type PaymentActions } from './StagePaymentsPanel';
+import { StageTimingsPanel } from './StageTimingsPanel';
 
 type StagePlan = ReturnType<typeof useStagePlan>;
 
@@ -172,6 +173,7 @@ export function StagePlanEditor({
   const [focusKey, setFocusKey] = useState<string | null>(null);
   const [paymentOpen, setPaymentOpen] = useState<string | null>(null);
   const [confirmShared, setConfirmShared] = useState(false);
+  const [showTimings, setShowTimings] = useState(false);
   const { doc, check, change } = plan;
   // Ideas belong to the list being edited: the type's own, or the shared one.
   const ai = useStageSuggestions(
@@ -358,8 +360,19 @@ export function StagePlanEditor({
             <Lock aria-hidden className="size-4" />
             {t('app.orderForms.stages.startsAtQuote')}
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <SaveLine plan={plan} />
+            {!showTimings && (
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => setShowTimings(true)}
+                className={QUIET_BUTTON_CLASS}
+              >
+                <Clock aria-hidden />
+                {t('app.orderForms.stages.timings.open')}
+              </Button>
+            )}
             {ai.isReady && (ai.status === 'idle' || ai.status === 'none') && (
               <Button
                 type="button"
@@ -375,6 +388,14 @@ export function StagePlanEditor({
         </div>
 
         <SuggestionLine ai={ai} />
+
+        {showTimings && (
+          <StageTimingsPanel
+            scope={scope}
+            stages={doc.stages}
+            onClose={() => setShowTimings(false)}
+          />
+        )}
 
         {onShared && (scope !== null || sharedNames.length > 1) && (
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl bg-sunken px-4 py-1">

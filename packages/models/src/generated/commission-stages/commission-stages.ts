@@ -27,6 +27,7 @@ import type {
 import type {
   MyStagePlanParams,
   MyStageSuggestionsParams,
+  MyStageTimingsParams,
   RunStageSuggestionsDto,
   RunStageSuggestionsParams,
   SaveStagePlanDto,
@@ -35,6 +36,7 @@ import type {
   StageSuggestionDto,
   StageSuggestionRunDto,
   StageSuggestionsDto,
+  StageTimingsDto,
   UseSharedStagePlanParams
 } from '../schemas';
 
@@ -358,7 +360,126 @@ export const useUseSharedStagePlan = <TError = unknown,
       > => {
       return useMutation(getUseSharedStagePlanMutationOptions(options), queryClient);
     }
-    export type myStageSuggestionsResponse200 = {
+    export type myStageTimingsResponse200 = {
+  data: StageTimingsDto
+  status: 200
+}
+
+export type myStageTimingsResponseSuccess = (myStageTimingsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type myStageTimingsResponse = (myStageTimingsResponseSuccess)
+
+export const getMyStageTimingsUrl = (params?: MyStageTimingsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/commission-stages/mine/timings?${stringifiedParams}` : `/commission-stages/mine/timings`
+}
+
+/**
+ * @summary How long each stage really took on recent finished orders, next to the days set
+ */
+export const myStageTimings = async (params?: MyStageTimingsParams, options?: RequestInit): Promise<myStageTimingsResponse> => {
+
+  return customFetch<myStageTimingsResponse>(getMyStageTimingsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getMyStageTimingsQueryKey = (params?: MyStageTimingsParams,) => {
+    return [
+    `/commission-stages/mine/timings`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getMyStageTimingsQueryOptions = <TData = Awaited<ReturnType<typeof myStageTimings>>, TError = unknown>(params?: MyStageTimingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myStageTimings>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getMyStageTimingsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof myStageTimings>>> = ({ signal }) => myStageTimings(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof myStageTimings>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type MyStageTimingsQueryResult = NonNullable<Awaited<ReturnType<typeof myStageTimings>>>
+export type MyStageTimingsQueryError = unknown
+
+
+export function useMyStageTimings<TData = Awaited<ReturnType<typeof myStageTimings>>, TError = unknown>(
+ params: undefined |  MyStageTimingsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof myStageTimings>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof myStageTimings>>,
+          TError,
+          Awaited<ReturnType<typeof myStageTimings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMyStageTimings<TData = Awaited<ReturnType<typeof myStageTimings>>, TError = unknown>(
+ params?: MyStageTimingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myStageTimings>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof myStageTimings>>,
+          TError,
+          Awaited<ReturnType<typeof myStageTimings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMyStageTimings<TData = Awaited<ReturnType<typeof myStageTimings>>, TError = unknown>(
+ params?: MyStageTimingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myStageTimings>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary How long each stage really took on recent finished orders, next to the days set
+ */
+
+export function useMyStageTimings<TData = Awaited<ReturnType<typeof myStageTimings>>, TError = unknown>(
+ params?: MyStageTimingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myStageTimings>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getMyStageTimingsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type myStageSuggestionsResponse200 = {
   data: StageSuggestionsDto
   status: 200
 }

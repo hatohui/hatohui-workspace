@@ -42,6 +42,12 @@ export const STARTER_STAGES = [
   },
 ] as const;
 
+/** "How long stages really take": recent finished orders it reads */
+export const TIMING_LIMITS = {
+  orders: 12,
+  minimum: 5,
+} as const;
+
 export const STARTER_PAYMENTS = [
   { stageKey: 'sketch', amount: 50 },
   { stageKey: DELIVERY_STAGE_KEY, amount: 50 },

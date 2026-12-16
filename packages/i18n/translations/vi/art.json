@@ -1772,6 +1772,19 @@
           "failed": "Chưa lấy được gợi ý lúc này. Các công đoạn của bạn vẫn giữ nguyên.",
           "limit": "Bạn đã dùng hết lượt gợi ý hôm nay. Sáng mai sẽ có thêm.",
           "none": "Không có gợi ý mới cho các công đoạn này."
+        },
+        "timings": {
+          "open": "Các giai đoạn thực sự mất bao lâu",
+          "title": "Các giai đoạn thực sự mất bao lâu",
+          "close": "Đóng",
+          "failed": "Không tải được thời gian các giai đoạn. Hãy thử lại.",
+          "unlock_other": "Hiện sau {{count}} đơn hoàn thành. Bạn có {{have}}.",
+          "from_other": "Từ {{count}} đơn hoàn thành gần nhất.",
+          "set_other": "Bạn đặt ~{{count}} ngày",
+          "noneSet": "Chưa đặt số ngày",
+          "really_other": "Thực tế {{count}} ngày",
+          "notTimed": "Chưa có số liệu",
+          "slower_other": "{{label}} thường lâu hơn {{count}} ngày so với bạn đặt."
         }
       },
       "examples": {

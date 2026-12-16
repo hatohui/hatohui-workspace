@@ -1564,6 +1564,19 @@
           "failed": "暂时无法获取建议。你的阶段没有变化。",
           "limit": "今天的建议次数已用完，明天早上会恢复。",
           "none": "这些阶段暂无新建议。"
+        },
+        "timings": {
+          "open": "各阶段实际用时",
+          "title": "各阶段实际用时",
+          "close": "关闭",
+          "failed": "无法加载阶段用时，请重试。",
+          "unlock_other": "完成 {{count}} 个订单后显示。你已有 {{have}} 个。",
+          "from_other": "来自最近 {{count}} 个已完成订单。",
+          "set_other": "你设定约 {{count}} 天",
+          "noneSet": "未设定天数",
+          "really_other": "实际 {{count}} 天",
+          "notTimed": "暂无记录",
+          "slower_other": "{{label}}通常比你设定的多用 {{count}} 天。"
         }
       },
       "examples": {

@@ -130,4 +130,64 @@ describe('CommissionStagesService', () => {
       ],
     });
   });
+
+  describe('getTimings', () => {
+    const at = (day: number) => new Date(Date.UTC(2026, 0, 1 + day));
+    const withOrders = (count: number) => {
+      const built = build();
+      const order = {
+        stages: [
+          { key: 'sketch', startedAt: at(0), doneAt: at(2), skipped: false },
+          { key: 'line-art', startedAt: at(2), doneAt: at(8), skipped: false },
+        ],
+      };
+      Object.assign(built.db, {
+        commission: {
+          count: jest.fn().mockResolvedValue(count),
+          findMany: jest.fn().mockResolvedValue(Array(count).fill(order)),
+        },
+      });
+      return built;
+    };
+
+    it('shows nothing below five finished orders', async () => {
+      const { service, db } = withOrders(3);
+      const timings = await service.getTimings('artist', null);
+      expect(timings).toMatchObject({ finishedOrders: 3, minimumOrders: 5 });
+      expect(timings.stages).toEqual([]);
+      expect(
+        (db as unknown as { commission: { findMany: jest.Mock } }).commission
+          .findMany,
+      ).not.toHaveBeenCalled();
+    });
+
+    it('puts real days next to the days set', async () => {
+      const { service } = withOrders(20);
+      const timings = await service.getTimings('artist', null);
+      expect(timings.lookedAt).toBe(12);
+      expect(timings.stages.slice(0, 3)).toEqual([
+        {
+          key: 'sketch',
+          label: 'Sketch',
+          setDays: 3,
+          actualDays: 2,
+          orders: 20,
+        },
+        {
+          key: 'line-art',
+          label: 'Line art',
+          setDays: 4,
+          actualDays: 6,
+          orders: 20,
+        },
+        {
+          key: 'flat-colours',
+          label: 'Flat colours',
+          setDays: 3,
+          actualDays: null,
+          orders: 0,
+        },
+      ]);
+    });
+  });
 });
