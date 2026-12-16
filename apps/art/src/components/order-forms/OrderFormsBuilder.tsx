@@ -35,6 +35,7 @@ import {
 } from '@/lib/order-form-builder';
 import { blocksPublishing } from '@/lib/stage-plan';
 import type { QuestionActions } from './OrderFormQuestionEditor';
+import { ExampleTagPicker, NO_EXAMPLES } from './ExampleTagPicker';
 import { OrderFormNoForm } from './OrderFormNoForm';
 import { OrderFormPreview } from './OrderFormPreview';
 import { OrderFormPricePanel } from './OrderFormPricePanel';
@@ -100,6 +101,10 @@ export function OrderFormsBuilder() {
     id === null
       ? t('app.orderForms.defaultForm')
       : (scopes.types.find((type) => type.id === id)?.label ?? '');
+  const typeTag = (id: string | null) =>
+    id === null
+      ? null
+      : (scopes.types.find((type) => type.id === id)?.tagName ?? null);
   const nameOf = (field: BuilderField) =>
     field.label.trim() || t('app.orderForms.untitled');
 
@@ -410,12 +415,39 @@ export function OrderFormsBuilder() {
       </header>
 
       {!scopes.isLoading && (
-        <OrderFormTypeChips
-          types={scopes.types}
-          scope={scope}
-          showDefault={scopes.showDefault}
-          onPick={pickScope}
-        />
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <OrderFormTypeChips
+            types={scopes.types}
+            scope={scope}
+            showDefault={scopes.showDefault}
+            onPick={pickScope}
+          />
+          {ownForm && doc && (
+            <div className="flex items-center gap-3">
+              <span className="text-[15px] text-text-2">
+                {t('app.orderForms.examples.label')}
+              </span>
+              <ExampleTagPicker
+                value={
+                  doc.examplesHidden
+                    ? NO_EXAMPLES
+                    : (doc.exampleTag ?? typeTag(scope))
+                }
+                label={t('app.orderForms.examples.label')}
+                placeholder={t('app.orderForms.examples.pick')}
+                noneLabel={t('app.orderForms.examples.none')}
+                onChange={(next) =>
+                  change(t('app.orderForms.history.examples'), (current) =>
+                    next === NO_EXAMPLES
+                      ? { ...current, examplesHidden: true }
+                      : { ...current, exampleTag: next, examplesHidden: false },
+                  )
+                }
+                className="max-w-56"
+              />
+            </div>
+          )}
+        </div>
       )}
 
       {!scopes.isLoading && ownForm && doc && (

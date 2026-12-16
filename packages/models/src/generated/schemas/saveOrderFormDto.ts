@@ -10,6 +10,12 @@ import type { SaveOrderFormFieldDto } from './saveOrderFormFieldDto';
 export interface SaveOrderFormDto {
   /** Price every order starts from, in the currency's smallest unit */
   basePrice?: number;
+  /**
+     * Gallery tag for examples; null uses the type's own tag
+     * @nullable
+     */
+  exampleTag?: string | null;
+  examplesHidden?: boolean;
   /** Every question in the order clients see them */
   fields: SaveOrderFormFieldDto[];
 }

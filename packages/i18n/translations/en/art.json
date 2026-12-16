@@ -491,7 +491,8 @@
     "gallery": {
       "typeTitle": "{{type}} examples",
       "recentTitle": "Recent work",
-      "empty": "No examples for this type yet."
+      "empty": "No examples for this type yet.",
+      "closestMatch": "No exact match, so here are all {{type}} pieces"
     },
     "form": {
       "title": "Request a commission",
@@ -1534,7 +1535,8 @@
         "duplicate": "duplicating {{label}}",
         "move": "moving {{label}}",
         "basePrice": "the starting price change",
-        "choice": "changes to the {{label}} choices"
+        "choice": "changes to the {{label}} choices",
+        "examples": "Change examples"
       },
       "mode": {
         "label": "Show",
@@ -1802,6 +1804,18 @@
           "limit": "You've used today's suggestions. More tomorrow morning.",
           "none": "No new ideas for these stages."
         }
+      },
+      "examples": {
+        "label": "Examples",
+        "pick": "Pick a tag",
+        "none": "No examples",
+        "noneForChoice": "No examples for this choice",
+        "tag": "Tag",
+        "choiceLabel": "Examples tag for {{label}}",
+        "search": "Search tags",
+        "noTags": "Tag pieces in your gallery to use them here.",
+        "noMatch": "No tag matches that.",
+        "failed": "Tags didn't load. Try again"
       }
     },
     "inbox": {

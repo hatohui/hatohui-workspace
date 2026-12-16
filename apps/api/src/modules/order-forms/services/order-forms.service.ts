@@ -64,6 +64,7 @@ function fieldCreates(
       create: (field.choices ?? []).map((choice, choicePosition) => ({
         label: choice.label.trim(),
         imageUrl: choice.imageUrl ?? null,
+        exampleTag: choice.exampleTag?.trim() || null,
         priceMode: choice.priceMode,
         amount: choice.amount,
         maxAmount: choice.maxAmount ?? null,
@@ -240,6 +241,7 @@ export class OrderFormsService {
     commissionTypeId: string | null,
     fields: SaveOrderFormFieldDto[],
     basePrice?: number,
+    examples: { exampleTag?: string | null; examplesHidden?: boolean } = {},
   ): Promise<OrderFormDto> {
     await this.assertType(commissionTypeId);
     await this.ensureMigrated(artistId);
@@ -253,6 +255,12 @@ export class OrderFormsService {
         where: { id: draft.id },
         data: {
           ...(basePrice !== undefined ? { basePrice } : {}),
+          ...(examples.exampleTag !== undefined
+            ? { exampleTag: examples.exampleTag?.trim() || null }
+            : {}),
+          ...(examples.examplesHidden !== undefined
+            ? { examplesHidden: examples.examplesHidden }
+            : {}),
           fields: { create: fieldCreates(checked.fields) },
         },
         include: FORM_INCLUDE,
@@ -280,6 +288,8 @@ export class OrderFormsService {
           version: (latest?.version ?? 0) + 1,
           publishedAt: new Date(),
           basePrice: draft.basePrice,
+          exampleTag: draft.exampleTag,
+          examplesHidden: draft.examplesHidden,
           fields: { create: fieldCreates(toSaveFields(draft)) },
         },
         include: FORM_INCLUDE,
@@ -339,6 +349,8 @@ export class OrderFormsService {
         status: OrderFormStatus.DRAFT,
         version: latest?.version ?? 0,
         basePrice: latest?.basePrice ?? 0,
+        exampleTag: latest?.exampleTag ?? null,
+        examplesHidden: latest?.examplesHidden ?? false,
         fields: { create: fieldCreates(fields) },
       },
       include: FORM_INCLUDE,
@@ -366,6 +378,7 @@ function toSaveFields(form: OrderFormRecord): SaveOrderFormFieldDto[] {
     choices: field.choices.map((choice) => ({
       label: choice.label,
       imageUrl: choice.imageUrl,
+      exampleTag: choice.exampleTag,
       priceMode: choice.priceMode,
       amount: choice.amount,
       maxAmount: choice.maxAmount,

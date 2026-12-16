@@ -24,5 +24,12 @@ export interface OrderFormDto {
   updatedAt: string;
   /** Price every order starts from, in the currency's smallest unit */
   basePrice: number;
+  /**
+     * Gallery tag for examples; null uses the type's own tag
+     * @nullable
+     */
+  exampleTag: string | null;
+  /** Show no examples for this type */
+  examplesHidden: boolean;
   fields: OrderFormFieldDto[];
 }

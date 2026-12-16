@@ -122,6 +122,7 @@ export class OrderFormsController {
       commissionTypeId || null,
       dto.fields,
       dto.basePrice,
+      { exampleTag: dto.exampleTag, examplesHidden: dto.examplesHidden },
     );
   }
 

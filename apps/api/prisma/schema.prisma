@@ -640,13 +640,17 @@ model OrderForm {
   commissionTypeId String?
   commissionType   CommissionType? @relation(fields: [commissionTypeId], references: [id], onDelete: Cascade)
 
-  status      OrderFormStatus
-  version     Int             @default(0)
+  status         OrderFormStatus
+  version        Int             @default(0)
   /// Price every order starts from, in the currency's smallest unit
-  basePrice   Int             @default(0)
-  publishedAt DateTime?
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
+  basePrice      Int             @default(0)
+  /// Gallery tag whose pieces show as examples; null uses the type's own tag
+  exampleTag     String?
+  /// The artist chose to show no examples for this type
+  examplesHidden Boolean         @default(false)
+  publishedAt    DateTime?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
 
   fields  OrderFormField[]
   details CommissionDetail[]
@@ -682,12 +686,14 @@ model OrderFormChoice {
   fieldId String
   field   OrderFormField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
 
-  label     String
-  imageUrl  String?
-  priceMode PriceMode @default(FIXED)
-  amount    Int       @default(0)
-  maxAmount Int?
-  position  Int
+  label      String
+  imageUrl   String?
+  /// Gallery tag that narrows the examples once a client picks this choice
+  exampleTag String?
+  priceMode  PriceMode @default(FIXED)
+  amount     Int       @default(0)
+  maxAmount  Int?
+  position   Int
 
   @@index([fieldId, position])
 }

@@ -473,7 +473,8 @@
     "gallery": {
       "typeTitle": "Ví dụ {{type}}",
       "recentTitle": "Tác phẩm gần đây",
-      "empty": "Chưa có ví dụ cho loại này."
+      "empty": "Chưa có ví dụ cho loại này.",
+      "closestMatch": "Không có tác phẩm khớp hẳn, nên đây là mọi tác phẩm {{type}}"
     },
     "form": {
       "title": "Đặt vẽ tranh",
@@ -1506,7 +1507,8 @@
         "duplicate": "việc nhân bản {{label}}",
         "move": "việc di chuyển {{label}}",
         "basePrice": "thay đổi giá khởi điểm",
-        "choice": "thay đổi lựa chọn của {{label}}"
+        "choice": "thay đổi lựa chọn của {{label}}",
+        "examples": "Đổi ví dụ"
       },
       "mode": {
         "label": "Hiển thị",
@@ -1771,6 +1773,18 @@
           "limit": "Bạn đã dùng hết lượt gợi ý hôm nay. Sáng mai sẽ có thêm.",
           "none": "Không có gợi ý mới cho các công đoạn này."
         }
+      },
+      "examples": {
+        "label": "Ví dụ",
+        "pick": "Chọn thẻ",
+        "none": "Không có ví dụ",
+        "noneForChoice": "Không có ví dụ cho lựa chọn này",
+        "tag": "Thẻ",
+        "choiceLabel": "Thẻ ví dụ cho {{label}}",
+        "search": "Tìm thẻ",
+        "noTags": "Gắn thẻ cho tác phẩm trong thư viện để dùng ở đây.",
+        "noMatch": "Không có thẻ nào khớp.",
+        "failed": "Chưa tải được thẻ. Thử lại"
       }
     },
     "inbox": {

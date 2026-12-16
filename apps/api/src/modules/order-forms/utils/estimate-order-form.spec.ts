@@ -32,7 +32,15 @@ function choice(
   amount: number,
   maxAmount: number | null = null,
 ) {
-  return { id, label: id, imageUrl: null, priceMode, amount, maxAmount };
+  return {
+    id,
+    label: id,
+    imageUrl: null,
+    exampleTag: null,
+    priceMode,
+    amount,
+    maxAmount,
+  };
 }
 
 const form: OrderFormDto = {
@@ -44,6 +52,8 @@ const form: OrderFormDto = {
   publishedAt: null,
   updatedAt: NOW.toISOString(),
   basePrice: 0,
+  exampleTag: null,
+  examplesHidden: false,
   fields: [
     field('size', 'SINGLE_CHOICE', {
       required: true,

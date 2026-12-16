@@ -11,6 +11,8 @@ export interface SaveOrderFormChoiceDto {
   label: string;
   /** @nullable */
   imageUrl?: string | null;
+  /** @nullable */
+  exampleTag?: string | null;
   priceMode: SaveOrderFormChoiceDtoPriceMode;
   amount: number;
   /** @nullable */

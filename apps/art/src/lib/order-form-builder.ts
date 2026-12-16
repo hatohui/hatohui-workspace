@@ -41,6 +41,8 @@ export interface BuilderChoice {
   key: string;
   label: string;
   imageUrl: string | null;
+  /** Gallery tag that narrows the examples once a client picks this. */
+  exampleTag: string | null;
   priceMode: PriceMode;
   /** Null until the artist types a price. */
   amount: number | null;
@@ -60,6 +62,9 @@ export interface BuilderField {
 
 export interface BuilderDoc {
   basePrice: number;
+  /** Null shows the type's own tag. */
+  exampleTag: string | null;
+  examplesHidden: boolean;
   fields: BuilderField[];
 }
 
@@ -99,6 +104,8 @@ export function styleOf(field: BuilderField): QuestionStyle | null {
 export function toBuilderDoc(form: OrderFormDto): BuilderDoc {
   return {
     basePrice: form.basePrice,
+    exampleTag: form.exampleTag,
+    examplesHidden: form.examplesHidden,
     fields: form.fields.map((field) => ({
       key: newKey('f'),
       kind: field.kind,
@@ -111,6 +118,7 @@ export function toBuilderDoc(form: OrderFormDto): BuilderDoc {
         key: newKey('c'),
         label: choice.label,
         imageUrl: choice.imageUrl,
+        exampleTag: choice.exampleTag,
         priceMode: choice.priceMode,
         amount: choice.amount,
         maxAmount: choice.maxAmount,
@@ -122,6 +130,8 @@ export function toBuilderDoc(form: OrderFormDto): BuilderDoc {
 export function toSaveDto(doc: BuilderDoc): SaveOrderFormDto {
   return {
     basePrice: doc.basePrice,
+    exampleTag: doc.exampleTag,
+    examplesHidden: doc.examplesHidden,
     fields: doc.fields.map((field) => ({
       kind: field.kind,
       systemKey: field.systemKey,
@@ -133,6 +143,7 @@ export function toSaveDto(doc: BuilderDoc): SaveOrderFormDto {
         ? field.choices.map((choice) => ({
             label: choice.label.trim(),
             imageUrl: choice.imageUrl ?? undefined,
+            exampleTag: choice.exampleTag,
             priceMode: choice.priceMode,
             amount: choice.amount ?? 0,
             maxAmount:
@@ -159,6 +170,7 @@ export function toFieldDto(field: BuilderField): OrderFormFieldDto {
       id: choice.key,
       label: choice.label,
       imageUrl: choice.imageUrl,
+      exampleTag: choice.exampleTag,
       priceMode: choice.priceMode,
       amount: choice.amount ?? 0,
       maxAmount: choice.maxAmount,
@@ -171,6 +183,7 @@ export function newChoice(label = ''): BuilderChoice {
     key: newKey('c'),
     label,
     imageUrl: null,
+    exampleTag: null,
     priceMode: 'FIXED',
     amount: null,
     maxAmount: null,

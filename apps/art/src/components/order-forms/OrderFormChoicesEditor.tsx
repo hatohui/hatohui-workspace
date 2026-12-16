@@ -11,6 +11,7 @@ import {
   type BuilderField,
   type BuilderProblem,
 } from '@/lib/order-form-builder';
+import { ExampleTagPicker, NO_EXAMPLES } from './ExampleTagPicker';
 import { OrderFormChoicePicture } from './OrderFormChoicePicture';
 import { OrderFormPriceInput } from './OrderFormPriceInput';
 import { OrderFormProblem } from './OrderFormProblem';
@@ -115,6 +116,18 @@ export function OrderFormChoicesEditor({
           {label}
           {nameNote}
           {price}
+          <ExampleTagPicker
+            value={item.exampleTag}
+            label={t('app.orderForms.examples.choiceLabel', { label: name })}
+            placeholder={t('app.orderForms.examples.tag')}
+            noneLabel={t('app.orderForms.examples.noneForChoice')}
+            onChange={(next) =>
+              actions.change(item.key, {
+                exampleTag: next === NO_EXAMPLES ? null : next,
+              })
+            }
+            className="w-full"
+          />
         </li>
       );
     }
