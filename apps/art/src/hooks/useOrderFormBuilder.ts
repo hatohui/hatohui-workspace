@@ -6,7 +6,6 @@ import {
   getMyOrderFormDraftQueryKey,
   getMyOrderFormsQueryKey,
   getPublishedOrderFormQueryKey,
-  publishedOrderForm,
   useMyOrderFormDraft,
   usePublishOrderForm,
   usePublishedOrderForm,
@@ -239,24 +238,44 @@ export function useOrderFormBuilder(
 export function useStartTypeForm(artistId: string | undefined) {
   const queryClient = useQueryClient();
   const save = useSaveOrderFormDraft();
+  const publishForm = usePublishOrderForm();
   const [isStarting, setIsStarting] = useState(false);
+  const base = usePublishedOrderForm(
+    { artistId: artistId ?? '' },
+    { query: { enabled: !!artistId } },
+  );
+  const baseDoc = useMemo(
+    () => (base.data ? toBuilderDoc(base.data.data) : null),
+    [base.data],
+  );
 
-  const start = async (commissionTypeId: string): Promise<boolean> => {
+  /** Saves the type's first form, and shows it to clients when asked. */
+  const start = async (
+    commissionTypeId: string,
+    doc: BuilderDoc,
+    publish: boolean,
+  ): Promise<boolean> => {
     if (!artistId) return false;
     setIsStarting(true);
     try {
-      const base = await publishedOrderForm({ artistId });
-      const doc = toBuilderDoc(base.data);
       await save.mutateAsync({
         params: { commissionTypeId },
         data: toSaveDto(doc),
       });
+      if (publish)
+        await publishForm.mutateAsync({ params: { commissionTypeId } });
       queryClient.removeQueries({
         queryKey: getMyOrderFormDraftQueryKey({ commissionTypeId }),
       });
-      await queryClient.invalidateQueries({
-        queryKey: getMyOrderFormsQueryKey(),
-      });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: getMyOrderFormsQueryKey() }),
+        queryClient.invalidateQueries({
+          queryKey: getPublishedOrderFormQueryKey({
+            artistId,
+            commissionTypeId,
+          }),
+        }),
+      ]);
       return true;
     } catch {
       return false;
@@ -265,5 +284,12 @@ export function useStartTypeForm(artistId: string | undefined) {
     }
   };
 
-  return { start, isStarting };
+  return {
+    start,
+    isStarting,
+    base: baseDoc,
+    isBaseLoading: base.isPending,
+    isBaseError: base.isError,
+    retryBase: () => void base.refetch(),
+  };
 }

@@ -1577,6 +1577,48 @@
         "noTags": "在图库中为作品加标签后即可在此使用。",
         "noMatch": "没有匹配的标签。",
         "failed": "标签加载失败。重试"
+      },
+      "setup": {
+        "loadFailed": "无法加载默认表单，请重试。",
+        "step": "第 {{number}}/{{count}} 步 · {{name}}",
+        "steps": {
+          "start": "开始",
+          "prices": "价格",
+          "publish": "发布"
+        },
+        "startTitle": "创建{{type}}表单",
+        "startBody": "选择起点，之后随时可以修改。",
+        "recommended": "推荐",
+        "templates": {
+          "current": {
+            "title": "当前表单",
+            "body": "{{questions}}，含你的价格"
+          },
+          "simple": {
+            "title": "简洁",
+            "body": "只有{{questions}}"
+          },
+          "blank": {
+            "title": "空白",
+            "body_other": "只有每个表单都有的 {{count}} 个问题"
+          }
+        },
+        "pricesTitle": "设置价格",
+        "pricesBody": "起价，以及会增加的费用。客户作答时会看到总价变化。",
+        "startingHint": "每份{{type}}都从这里起价",
+        "addsTo": "附加费用",
+        "keep": "保留{{label}}",
+        "publishTitle": "可以发布了",
+        "publishBody": "已发送的订单不受影响。",
+        "clientsPay": "客户将支付",
+        "length_other": "{{count}} 个问题 · 约 {{minutes}} 分钟填完",
+        "failed": "无法保存表单，请重试。",
+        "cancel": "取消",
+        "back": "返回",
+        "continue": "继续",
+        "fineTune": "先微调",
+        "publish": "发布表单",
+        "publishing": "正在发布…"
       }
     },
     "inbox": {
