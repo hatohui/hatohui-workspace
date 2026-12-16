@@ -1223,9 +1223,8 @@
   "app": {
     "nav": {
       "toggle": "サイドバーを切り替え",
-      "dashboard": "ホーム",
+      "dashboard": "概要",
       "commissionOpening": "コミッション募集",
-      "backToSite": "サイトに戻る",
       "commissions": "注文",
       "gallery": "ギャラリー",
       "projects": "プロジェクト",
@@ -1237,7 +1236,8 @@
       "requests": "リクエスト",
       "menu": "ページ",
       "openings": "受付期間",
-      "terms": "規約"
+      "terms": "規約",
+      "viewPage": "自分のページを見る"
     },
     "commissionSettings": {
       "title": "設定",
@@ -2184,6 +2184,14 @@
         "confirm": "公開",
         "publishing": "公開中"
       }
+    },
+    "shell": {
+      "open": "依頼受付中",
+      "opens": "{{date}} に受付開始",
+      "closed": "依頼受付停止中",
+      "openShort": "受付中",
+      "closedShort": "停止中",
+      "slots": "{{taken}} / {{cap}}"
     }
   },
   "imageViewer": {

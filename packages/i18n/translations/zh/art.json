@@ -1154,14 +1154,15 @@
       "projects": "项目",
       "groups": "群组",
       "configure": "设置",
-      "dashboard": "主页",
+      "dashboard": "概览",
       "about": "关于页面",
       "faq": "问答",
       "orderForms": "订单表单",
       "requests": "请求",
       "menu": "页面",
       "openings": "开放期",
-      "terms": "条款"
+      "terms": "条款",
+      "viewPage": "查看我的页面"
     },
     "commissions": {
       "title": "订单",
@@ -1976,6 +1977,14 @@
         "confirm": "发布",
         "publishing": "正在发布"
       }
+    },
+    "shell": {
+      "open": "约稿开放中",
+      "opens": "{{date}} 开放",
+      "closed": "约稿已关闭",
+      "openShort": "开放中",
+      "closedShort": "已关闭",
+      "slots": "{{taken}} / {{cap}}"
     }
   },
   "imageViewer": {

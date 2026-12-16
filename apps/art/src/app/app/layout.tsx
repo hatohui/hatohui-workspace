@@ -18,8 +18,8 @@ export default async function AppShellLayout({
     <div className="flex min-h-[calc(100dvh-4rem)] md:h-[calc(100dvh-4rem)]">
       <AppSidebar />
       <main className="min-w-0 flex-1 overflow-y-auto">
+        <AppMobileNav />
         <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
-          <AppMobileNav />
           {children}
         </div>
       </main>
