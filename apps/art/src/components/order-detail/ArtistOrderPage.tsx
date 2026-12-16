@@ -101,6 +101,7 @@ export function ArtistOrderPage({ id }: { id: string }) {
         <CommissionPurgeBanner
           purgedAt={commission.purgedAt}
           purgeAt={commission.purgeAt}
+          finished={commission.status === 'COMPLETED'}
         />
         <CommissionHistoryList history={commission.history} />
       </div>
@@ -157,6 +158,7 @@ export function ArtistOrderPage({ id }: { id: string }) {
       <CommissionPurgeBanner
         purgedAt={commission.purgedAt}
         purgeAt={commission.purgeAt}
+        finished={commission.status === 'COMPLETED'}
       />
 
       <div className="mt-6 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">

@@ -18,8 +18,8 @@ import {
 } from 'class-validator';
 import { PriceMode } from '@prisma/client';
 import {
-  MAX_COMMISSION_RETENTION_DAYS,
   MIN_COMMISSION_RETENTION_DAYS,
+  RETENTION_HARD_MAX,
 } from '@/modules/commission-purge/commission-purge.constants';
 import { SUPPORTED_CURRENCIES } from '@/modules/commission-pricing/commission-pricing.constants';
 
@@ -277,6 +277,37 @@ export class UpsertPaymentMethodEntryDto {
   instructions?: string | null;
 }
 
+export class RetentionDaysDto {
+  @ApiProperty({ example: 30 })
+  completed: number;
+
+  @ApiProperty({ example: 30 })
+  cancelled: number;
+
+  @ApiProperty({ example: 7 })
+  declined: number;
+}
+
+export class UpsertRetentionDaysDto {
+  @ApiProperty({ example: 30 })
+  @IsInt()
+  @Min(MIN_COMMISSION_RETENTION_DAYS)
+  @Max(RETENTION_HARD_MAX)
+  completed: number;
+
+  @ApiProperty({ example: 30 })
+  @IsInt()
+  @Min(MIN_COMMISSION_RETENTION_DAYS)
+  @Max(RETENTION_HARD_MAX)
+  cancelled: number;
+
+  @ApiProperty({ example: 7 })
+  @IsInt()
+  @Min(MIN_COMMISSION_RETENTION_DAYS)
+  @Max(RETENTION_HARD_MAX)
+  declined: number;
+}
+
 export class CommissionSettingsDto {
   @ApiProperty({ enum: SUPPORTED_CURRENCIES, example: 'USD' })
   currency: string;
@@ -302,10 +333,16 @@ export class CommissionSettingsDto {
   paymentMethods: PaymentMethodEntryDto[];
 
   @ApiProperty({
-    example: 30,
-    description: 'Days after completion before the commission is purged',
+    type: () => RetentionDaysDto,
+    description: 'Days an order is kept after it ends, per status',
   })
-  retentionDays: number;
+  retention: RetentionDaysDto;
+
+  @ApiProperty({
+    type: () => RetentionDaysDto,
+    description: 'The most days allowed per status, from system parameters',
+  })
+  retentionMax: RetentionDaysDto;
 
   @ApiProperty({
     description: 'Default for the "OK to post in gallery" choice on new orders',
@@ -342,11 +379,10 @@ export class UpsertCommissionSettingsDto {
   @Type(() => UpsertPaymentMethodEntryDto)
   paymentMethods: UpsertPaymentMethodEntryDto[];
 
-  @ApiProperty({ example: 30 })
-  @IsInt()
-  @Min(MIN_COMMISSION_RETENTION_DAYS)
-  @Max(MAX_COMMISSION_RETENTION_DAYS)
-  retentionDays: number;
+  @ApiProperty({ type: () => UpsertRetentionDaysDto })
+  @ValidateNested()
+  @Type(() => UpsertRetentionDaysDto)
+  retention: UpsertRetentionDaysDto;
 
   @ApiProperty()
   @IsBoolean()

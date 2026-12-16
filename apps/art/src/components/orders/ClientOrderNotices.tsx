@@ -123,7 +123,14 @@ export function ClientOrderFailed({
 }
 
 /** Coral note: when the chat and files of this order are deleted. */
-export function ClientPurgeNotice({ purgeAt }: { purgeAt: string | null }) {
+export function ClientPurgeNotice({
+  purgeAt,
+  finished,
+}: {
+  purgeAt: string | null;
+  /** Completed orders have artwork to save; cancelled or declined ones don't. */
+  finished: boolean;
+}) {
   const { t } = useTranslation('art');
   const format = useCommissionFormatters();
   if (!purgeAt) return null;
@@ -131,7 +138,9 @@ export function ClientPurgeNotice({ purgeAt }: { purgeAt: string | null }) {
   return (
     <p className="flex gap-3 rounded-xl bg-tint-coral px-5 py-4 text-[14px] text-tint-coral-foreground">
       <Clock aria-hidden className="mt-0.5 size-4 shrink-0" />
-      {t('orders.purgeNotice', { date: format.shortDate(purgeAt) })}
+      {t(finished ? 'orders.purgeNotice' : 'orders.purgeNoticeClosed', {
+        date: format.shortDate(purgeAt),
+      })}
     </p>
   );
 }

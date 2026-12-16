@@ -468,7 +468,8 @@
         "body": "接続を確認して、もう一度お試しください。",
         "retry": "もう一度試す"
       }
-    }
+    },
+    "purgeNoticeClosed": "チャットとアップロードしたファイルは{{date}}に削除されます。"
   },
   "commission": {
     "gallery": {
@@ -880,7 +881,8 @@
       },
       "purge": {
         "purged": "{{date}}に削除済み。顧客情報、ステータス履歴、参考資料、完成作品のみ保持されています。",
-        "scheduled": "チャット、進行履歴、アップロードは{{date}}に削除されます。完成作品はギャラリーに残ります。"
+        "scheduled": "チャット、進行履歴、アップロードは{{date}}に削除されます。完成作品はギャラリーに残ります。",
+        "scheduledClosed": "チャット、経過、アップロードは{{date}}に削除されます。"
       }
     },
     "closed": {
@@ -1209,25 +1211,25 @@
       "openings": "受付期間"
     },
     "commissionSettings": {
-      "title": "コミッション設定",
+      "title": "設定",
       "types": "コミッション種別",
       "options": "オプション",
       "addons": "追加オプション",
       "rushFee": "特急料金",
       "settings": "一般",
       "currency": "通貨",
-      "autoAccept": "依頼を自動承認",
+      "autoAccept": "リクエストを自動で受け付ける",
       "retentionDays": "完了した依頼の保持期間(日)",
       "retentionDaysHint": "この日数の経過後、チャット・進行履歴・アップロードを削除し、作品はギャラリーへ移ります。",
-      "galleryPostDefault": "デフォルトでギャラリー掲載を許可",
+      "galleryPostDefault": "完成作品をギャラリーに載せる",
       "privateFee": "非公開依頼の追加料金(最小通貨単位)",
       "privateFeeHint": "クライアントがギャラリー掲載を許可しない場合に加算されます。空欄なら追加料金なし。",
-      "notificationEmail": "通知メール",
+      "notificationEmail": "新しいリクエストの通知先",
       "notificationEmailPlaceholder": "you@example.com",
       "paymentMethods": "支払い方法",
       "save": "設定を保存",
       "saved": "設定を保存しました。",
-      "saveFailed": "設定を保存できませんでした。",
+      "saveFailed": "設定を保存できませんでした。もう一度お試しください。",
       "tabs": {
         "general": "一般",
         "pricing": "料金"
@@ -1260,7 +1262,28 @@
         "uploadFailed": "画像をアップロードできませんでした。"
       },
       "priceMustBePositive": "0 より大きい価格を入力してください。",
-      "declineEmail": "リクエストをお断りしたときにクライアントへメールする"
+      "declineEmail": "お断りしたときにメールで知らせる",
+      "requests": "リクエスト",
+      "general": "一般",
+      "autoAcceptHint": "見積もりは送る前に必ず確認できます。",
+      "emailInvalid": "name@example.com の形式で入力してください。",
+      "galleryPostDefaultHint": "お客様は注文ごとに断ることができます。",
+      "keepTitle": "注文の保存期間",
+      "keepBody": "期間が過ぎると、注文のチャットとファイルは削除されます。お客様は注文ページで日付を確認できます。ここを変えると、終了済みの注文の日付も変わります。",
+      "keep": {
+        "completed": "完了",
+        "cancelled": "キャンセル",
+        "declined": "お断り"
+      },
+      "keepRange": "1〜{{max}}日",
+      "keepError": "1〜{{max}}日で入力してください。",
+      "days": "日",
+      "fixFirst": "赤い項目を直してから保存してください。",
+      "saving": "保存中…",
+      "savedShort": "保存しました",
+      "loading": "設定を読み込み中",
+      "loadError": "設定を読み込めませんでした。",
+      "tryAgain": "もう一度"
     },
     "dashboard": {
       "title": "ダッシュボード",

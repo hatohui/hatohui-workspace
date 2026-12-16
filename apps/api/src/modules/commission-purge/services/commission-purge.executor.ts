@@ -4,6 +4,7 @@ import { CommissionStatus, ProcessType } from '@prisma/client';
 import { Database } from '@/infra/db';
 import type { ProcessExecutor } from '@/modules/process-queue/process-queue.constants';
 import { AssetsService } from '@/modules/assets/services/assets.service';
+import { isRetentionStatus } from '@/modules/commission-purge/commission-purge.constants';
 import { CommissionAttachmentsService } from '@/modules/commission-attachments/services/commission-attachments.service';
 
 @Injectable()
@@ -27,13 +28,19 @@ export class CommissionPurgeExecutor implements ProcessExecutor {
       },
     });
     if (!commission || commission.purgedAt) return;
-    if (commission.status !== CommissionStatus.COMPLETED) return;
+    if (!isRetentionStatus(commission.status)) return;
 
-    const finalImages = [
-      ...new Set(
-        commission.progress.filter((p) => p.isFinal).flatMap((p) => p.images),
-      ),
-    ];
+    // Only a finished piece has a result worth keeping in the gallery.
+    const finalImages =
+      commission.status === CommissionStatus.COMPLETED
+        ? [
+            ...new Set(
+              commission.progress
+                .filter((p) => p.isFinal)
+                .flatMap((p) => p.images),
+            ),
+          ]
+        : [];
     const tagNames = [
       commission.detail?.commissionType?.tag?.name,
       commission.detail?.optionKey,

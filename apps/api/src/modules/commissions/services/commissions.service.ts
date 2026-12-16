@@ -96,6 +96,7 @@ import {
 } from '@/modules/commissions/commissions.constants';
 import { CommissionOpeningsService } from '@/modules/commission-openings/services/commission-openings.service';
 import { CommissionPricingService } from '@/modules/commission-pricing/services/commission-pricing.service';
+import { isRetentionStatus } from '@/modules/commission-purge/commission-purge.constants';
 import { CommissionPurgeService } from '@/modules/commission-purge/services/commission-purge.service';
 import { ClientIdentityService } from '@/modules/clients/services/client-identity.service';
 import {
@@ -754,9 +755,11 @@ export class CommissionsService {
     // a stale (pre-snapshot) originalQuote on exactly the call that set it.
     const commission = await this.findOwnedOrThrow(artistId, id);
 
-    if (dto.status === 'COMPLETED') {
-      await this.purge.schedule(artistId, id);
-    } else if (existing.status === 'COMPLETED') {
+    if (isRetentionStatus(dto.status)) {
+      if (dto.status !== existing.status) {
+        await this.purge.schedule(artistId, id, dto.status);
+      }
+    } else if (isRetentionStatus(existing.status)) {
       await this.purge.cancel(id);
     }
 

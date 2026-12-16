@@ -467,7 +467,8 @@
         "body": "Hãy kiểm tra kết nối rồi thử lại.",
         "retry": "Thử lại"
       }
-    }
+    },
+    "purgeNoticeClosed": "Tin nhắn và tệp đã tải lên sẽ bị xóa vào {{date}}."
   },
   "commission": {
     "gallery": {
@@ -881,7 +882,8 @@
       },
       "purge": {
         "purged": "Đã xóa dữ liệu vào {{date}}. Chỉ giữ lại khách hàng, nhật ký trạng thái, tài liệu tham khảo và tác phẩm hoàn thành.",
-        "scheduled": "Tin nhắn, dòng thời gian và tệp tải lên sẽ bị xóa vào {{date}}. Tác phẩm hoàn thành vẫn ở trong thư viện."
+        "scheduled": "Tin nhắn, dòng thời gian và tệp tải lên sẽ bị xóa vào {{date}}. Tác phẩm hoàn thành vẫn ở trong thư viện.",
+        "scheduledClosed": "Tin nhắn, tiến trình và tệp tải lên sẽ bị xóa vào {{date}}."
       }
     },
     "closed": {
@@ -1210,7 +1212,7 @@
       "openings": "Đợt nhận"
     },
     "commissionSettings": {
-      "title": "Cài đặt commission",
+      "title": "Cài đặt",
       "types": "Loại commission",
       "options": "Tùy chọn",
       "addons": "Dịch vụ thêm",
@@ -1220,15 +1222,15 @@
       "autoAccept": "Tự động nhận yêu cầu",
       "retentionDays": "Giữ hồ sơ hoàn thành trong (ngày)",
       "retentionDaysHint": "Sau số ngày này, tin nhắn, dòng thời gian và tệp tải lên sẽ bị xóa; tác phẩm chuyển vào thư viện của bạn.",
-      "galleryPostDefault": "Mặc định cho phép đăng lên thư viện",
+      "galleryPostDefault": "Cho phép tôi đăng tác phẩm hoàn thành lên gallery",
       "privateFee": "Phí commission riêng tư (đơn vị tiền nhỏ nhất)",
       "privateFeeHint": "Tính khi khách không cho phép đăng lên thư viện. Để trống nếu không thu phí.",
-      "notificationEmail": "Email thông báo",
-      "notificationEmailPlaceholder": "ban@example.com",
+      "notificationEmail": "Gửi thông báo yêu cầu mới đến",
+      "notificationEmailPlaceholder": "you@example.com",
       "paymentMethods": "Phương thức thanh toán",
       "save": "Lưu cài đặt",
       "saved": "Đã lưu cài đặt.",
-      "saveFailed": "Không thể lưu cài đặt.",
+      "saveFailed": "Không lưu được cài đặt. Hãy thử lại.",
       "tabs": {
         "general": "Chung",
         "pricing": "Định giá"
@@ -1261,7 +1263,28 @@
         "uploadFailed": "Không tải ảnh lên được."
       },
       "priceMustBePositive": "Nhập giá lớn hơn 0.",
-      "declineEmail": "Gửi email cho khách khi tôi từ chối yêu cầu"
+      "declineEmail": "Gửi email cho khách khi tôi từ chối",
+      "requests": "Yêu cầu",
+      "general": "Chung",
+      "autoAcceptHint": "Bạn vẫn xem lại mọi báo giá trước khi gửi.",
+      "emailInvalid": "Nhập email dạng name@example.com.",
+      "galleryPostDefaultHint": "Khách vẫn có thể từ chối trong đơn của họ.",
+      "keepTitle": "Giữ đơn trong",
+      "keepBody": "Sau thời gian này, tin nhắn và tệp của đơn sẽ bị xóa. Khách thấy ngày xóa trên trang đơn. Thay đổi ở đây cũng dời ngày của các đơn đã kết thúc.",
+      "keep": {
+        "completed": "Hoàn thành",
+        "cancelled": "Đã hủy",
+        "declined": "Đã từ chối"
+      },
+      "keepRange": "1 đến {{max}} ngày",
+      "keepError": "Chọn từ 1 đến {{max}} ngày.",
+      "days": "ngày",
+      "fixFirst": "Sửa các ô màu đỏ rồi lưu.",
+      "saving": "Đang lưu…",
+      "savedShort": "Đã lưu",
+      "loading": "Đang tải cài đặt",
+      "loadError": "Không tải được cài đặt.",
+      "tryAgain": "Thử lại"
     },
     "dashboard": {
       "title": "Bảng điều khiển",

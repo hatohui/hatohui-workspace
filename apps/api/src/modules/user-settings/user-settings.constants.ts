@@ -21,10 +21,6 @@ export const USER_SETTING_TYPES = {
     scope: AppScope.ART,
     type: 'art.commission.privatefee',
   },
-  commissionRetentionDays: {
-    scope: AppScope.ART,
-    type: 'art.commission.retentiondays',
-  },
   commissionGalleryPostDefault: {
     scope: AppScope.ART,
     type: 'art.commission.gallerypostdefault',

@@ -28,6 +28,8 @@ export function useCommissionArtSettings() {
   return {
     settings: settingsQuery.data?.data,
     isLoading: settingsQuery.isPending,
+    isError: settingsQuery.isError,
+    retry: () => void settingsQuery.refetch(),
     isSaving: update.isPending,
     save: update.mutateAsync,
   };

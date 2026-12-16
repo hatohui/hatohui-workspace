@@ -91,4 +91,18 @@ describe('CommissionPurgeExecutor', () => {
       data: { commissionId: 'c1', isPrivate: true },
     });
   });
+
+  it('purges cancelled and declined orders without keeping images', async () => {
+    for (const status of ['CANCELLED', 'DECLINED']) {
+      const { executor, db, assets, attachments } = build({ status });
+      await executor.execute('c1');
+      expect(assets.ensureForUrl).not.toHaveBeenCalled();
+      expect(attachments.queueDeletes).toHaveBeenCalledWith(
+        ['url/final.png', 'url/wip.png', 'url/chat.png'],
+        [null, 'see url/x.png', 'hi'],
+        [],
+      );
+      expect(db.$transaction).toHaveBeenCalledTimes(1);
+    }
+  });
 });
