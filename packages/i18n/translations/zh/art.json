@@ -2079,5 +2079,23 @@
       "handled": "已标为已处理",
       "handleFailed": "无法标为已处理，请重试。"
     }
+  },
+  "addOrder": {
+    "open": "为此客户添加订单",
+    "title": "添加订单",
+    "for": "{{name}}（{{email}}）",
+    "type": "类型",
+    "noType": "暂无类型",
+    "idea": "客户的需求",
+    "ideaPlaceholder": "写几行，方便你记住这件作品",
+    "ideaRequired": "请写几句关于作品的描述。",
+    "deadline": "截止日期",
+    "optional": "（可选）",
+    "hint": "订单从“尚未开始”起步，在你设为显示前不会出现在公开队列中。",
+    "failed": "订单未添加。请检查网络后重试。",
+    "cancel": "取消",
+    "submit": "添加订单",
+    "adding": "添加中…",
+    "added": "已为 {{name}} 添加订单"
   }
 }

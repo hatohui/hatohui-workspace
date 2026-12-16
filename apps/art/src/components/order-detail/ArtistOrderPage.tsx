@@ -174,7 +174,12 @@ export function ArtistOrderPage({ id }: { id: string }) {
           <OrderRequestCard commission={commission} />
           <ArtistMoreRequests
             source={{ kind: 'order', id: commission.id }}
-            clientName={commission.clientName}
+            client={{
+              name: commission.clientName,
+              email: commission.clientEmail,
+              contactPlatform: commission.contactPlatform,
+              contactValue: commission.contactValue,
+            }}
           />
         </div>
         <aside className="space-y-4 lg:row-span-2">

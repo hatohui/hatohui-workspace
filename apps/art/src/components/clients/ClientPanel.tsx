@@ -1,7 +1,10 @@
 'use client';
 
+import { useState } from 'react';
+import { Plus } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
 import {
+  Button,
   Sheet,
   SheetBody,
   SheetContent,
@@ -13,7 +16,9 @@ import {
 import { useClientPanel } from '@/hooks/useClientPanel';
 import { ClientAccountCard } from './ClientAccountCard';
 import { ClientCommissionList } from './ClientCommissionList';
+import { AddOrderDialog } from '@/components/shared/AddOrderDialog';
 import { ArtistMoreRequests } from '@/components/shared/ArtistMoreRequests';
+import { OUTLINE_BUTTON_CLASS } from '@/constants/ui';
 
 export function ClientPanel({
   clientId,
@@ -24,6 +29,7 @@ export function ClientPanel({
 }) {
   const { t } = useTranslation('art');
   const { client } = useClientPanel(clientId);
+  const [adding, setAdding] = useState(false);
 
   return (
     <Sheet open={clientId !== null} onOpenChange={(open) => !open && onClose()}>
@@ -38,7 +44,7 @@ export function ClientPanel({
             {clientId && (
               <ArtistMoreRequests
                 source={{ kind: 'client', id: clientId }}
-                clientName={client.name}
+                client={{ name: client.name, email: client.email }}
               />
             )}
             <ClientAccountCard account={client.account} />
@@ -49,6 +55,20 @@ export function ClientPanel({
               <p className="text-sm text-muted-foreground">{client.contact}</p>
             </section>
             <ClientCommissionList commissions={client.commissions} />
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setAdding(true)}
+              className={OUTLINE_BUTTON_CLASS}
+            >
+              <Plus aria-hidden className="size-4" />
+              {t('addOrder.open')}
+            </Button>
+            <AddOrderDialog
+              client={{ name: client.name, email: client.email }}
+              open={adding}
+              onOpenChange={setAdding}
+            />
           </SheetBody>
         ) : (
           <div className="space-y-4 p-6">

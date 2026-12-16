@@ -592,6 +592,25 @@ export class CreatePrivateCommissionDto extends CommissionRequestBaseDto {
   @ApiProperty({ example: 'jane@example.com' })
   @IsEmail()
   clientEmail: string;
+
+  @ApiProperty({
+    required: false,
+    example: 'Discord',
+    description:
+      "Where to reach the client, copied from another order: a SocialPlatform name, or 'email'",
+  })
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  contactPlatform?: string;
+
+  @ApiProperty({
+    required: false,
+    description: "Handle or address on contactPlatform; ignored for 'email'",
+  })
+  @IsOptional()
+  @IsString()
+  contactValue?: string;
 }
 
 export class UpdateCommissionStatusDto {
