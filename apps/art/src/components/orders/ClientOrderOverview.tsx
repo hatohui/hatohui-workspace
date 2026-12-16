@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
 import type { CommissionPublicDetailDto } from '@hatohui/models';
@@ -18,7 +18,10 @@ interface OverviewProps {
 }
 
 /** Desktop side column: the whole order, then what it costs. */
-export function ClientOrderAside(props: OverviewProps) {
+export function ClientOrderAside({
+  footer,
+  ...props
+}: OverviewProps & { footer?: ReactNode }) {
   const { t } = useTranslation('art');
 
   return (
@@ -36,6 +39,7 @@ export function ClientOrderAside(props: OverviewProps) {
         <ClientProgressList {...props} />
       </section>
       <ClientPriceFacts commission={props.commission} layout="rows" />
+      {footer}
     </aside>
   );
 }

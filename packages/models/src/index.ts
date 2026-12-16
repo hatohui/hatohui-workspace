@@ -19,6 +19,7 @@ export * from './generated/commission-progress/commission-progress';
 export * from './generated/clients/clients';
 export * from './generated/commission-followers/commission-followers';
 export * from './generated/artist-terms/artist-terms';
+export * from './generated/commission-more/commission-more';
 export * from './generated/commission-groups/commission-groups';
 export * from './generated/commission-access/commission-access';
 export * from './generated/commission-attachments/commission-attachments';

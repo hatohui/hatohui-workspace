@@ -13,6 +13,7 @@ import {
 import { useClientPanel } from '@/hooks/useClientPanel';
 import { ClientAccountCard } from './ClientAccountCard';
 import { ClientCommissionList } from './ClientCommissionList';
+import { ArtistMoreRequests } from '@/components/shared/ArtistMoreRequests';
 
 export function ClientPanel({
   clientId,
@@ -34,6 +35,12 @@ export function ClientPanel({
 
         {client ? (
           <SheetBody>
+            {clientId && (
+              <ArtistMoreRequests
+                source={{ kind: 'client', id: clientId }}
+                clientName={client.name}
+              />
+            )}
             <ClientAccountCard account={client.account} />
             <section className="space-y-1">
               <h3 className="text-sm font-medium">

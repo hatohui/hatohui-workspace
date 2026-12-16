@@ -4,6 +4,7 @@ import { useTranslation } from '@hatohui/i18n';
 import { FIELD_SCOPE_CLASS } from '@/constants/ui';
 import type { useCommissionOrder } from '@/hooks/useCommissionOrder';
 import { OrderDraftNotice } from '../OrderDraftNotice';
+import { OrderMoreNote } from '../OrderMoreNote';
 import { OrderDesktopStep } from './OrderDesktopStep';
 import { OrderDesktopBar } from './OrderDesktopBar';
 
@@ -28,6 +29,7 @@ export function OrderDesktopLayout({
           />
         </div>
       )}
+      <OrderMoreNote form={form} className="mb-6" />
       <form noValidate className={FIELD_SCOPE_CLASS} onSubmit={order.onSubmit}>
         <OrderDesktopStep order={order} />
         <OrderDesktopBar order={order} />

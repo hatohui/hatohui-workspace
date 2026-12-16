@@ -2294,5 +2294,30 @@
     "failed": "Couldn't load these terms.",
     "tryAgain": "Try again",
     "close": "Close"
+  },
+  "moreRequest": {
+    "formTitle_one": "You have {{count}} request waiting",
+    "formTitle_other": "You have {{count}} requests waiting",
+    "formTitleUnknown": "You have requests waiting",
+    "body": "If you want to commission more than one, please wait until the piece is done, or click this button to request it, and I'll reach out to you.",
+    "open": "Request more",
+    "messageLabel": "How many pieces, and what kind?",
+    "optional": "Optional",
+    "messagePlaceholder": "Two more portraits in the same style",
+    "send": "Send request",
+    "sending": "Sending…",
+    "tryAgain": "Try again",
+    "cancel": "Cancel",
+    "failed": "Couldn't send your request.",
+    "sentTitle": "Request sent",
+    "sentBody": "The artist will reach out to you.",
+    "artist": {
+      "title": "{{name}} would like more pieces",
+      "asked": "Asked {{date}}",
+      "askedOn": "Asked {{date}} on {{code}}",
+      "markHandled": "Mark handled",
+      "handled": "Marked handled",
+      "handleFailed": "Couldn't mark it handled. Try again."
+    }
   }
 }

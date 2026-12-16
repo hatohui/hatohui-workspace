@@ -2262,5 +2262,30 @@
     "failed": "規約を読み込めませんでした。",
     "tryAgain": "もう一度試す",
     "close": "閉じる"
+  },
+  "moreRequest": {
+    "formTitle_one": "確認待ちの依頼が{{count}}件あります",
+    "formTitle_other": "確認待ちの依頼が{{count}}件あります",
+    "formTitleUnknown": "確認待ちの依頼があります",
+    "body": "複数の依頼をご希望の場合は、作品が完成するまでお待ちいただくか、このボタンからリクエストしてください。こちらからご連絡します。",
+    "open": "追加をリクエスト",
+    "messageLabel": "何点、どんな作品をご希望ですか？",
+    "optional": "任意",
+    "messagePlaceholder": "同じスタイルの立ち絵をあと2点",
+    "send": "リクエストを送る",
+    "sending": "送信中…",
+    "tryAgain": "もう一度試す",
+    "cancel": "キャンセル",
+    "failed": "リクエストを送れませんでした。",
+    "sentTitle": "リクエストを送りました",
+    "sentBody": "アーティストから連絡があります。",
+    "artist": {
+      "title": "{{name}}さんが追加の作品を希望しています",
+      "asked": "{{date}}にリクエスト",
+      "askedOn": "{{date}}に{{code}}でリクエスト",
+      "markHandled": "対応済みにする",
+      "handled": "対応済みにしました",
+      "handleFailed": "対応済みにできませんでした。もう一度お試しください。"
+    }
   }
 }

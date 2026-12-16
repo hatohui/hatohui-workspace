@@ -35,6 +35,7 @@ import { OrderHistoryCard } from './OrderHistoryCard';
 import { OrderNowCard } from './OrderNowCard';
 import { OrderPaymentsCard } from './OrderPaymentsCard';
 import { OrderRequestCard } from './OrderRequestCard';
+import { ArtistMoreRequests } from '@/components/shared/ArtistMoreRequests';
 import { OrderStageStrip } from './OrderStageStrip';
 import { ORDER_COMPOSER_TITLE_ID } from './OrderUpdateComposer';
 import { OrderUpdatesSection } from './OrderUpdatesSection';
@@ -171,6 +172,10 @@ export function ArtistOrderPage({ id }: { id: string }) {
             onPostUpdate={postUpdate}
           />
           <OrderRequestCard commission={commission} />
+          <ArtistMoreRequests
+            source={{ kind: 'order', id: commission.id }}
+            clientName={commission.clientName}
+          />
         </div>
         <aside className="space-y-4 lg:row-span-2">
           {plan && (!closed || plan.paid > 0) && (

@@ -2054,5 +2054,30 @@
     "failed": "无法加载这些条款。",
     "tryAgain": "重试",
     "close": "关闭"
+  },
+  "moreRequest": {
+    "formTitle_one": "你有{{count}}个请求在等待确认",
+    "formTitle_other": "你有{{count}}个请求在等待确认",
+    "formTitleUnknown": "你有请求在等待确认",
+    "body": "如果你想委托不止一件，请等这件完成，或点击此按钮提出请求，我会联系你。",
+    "open": "请求更多",
+    "messageLabel": "几件，什么类型？",
+    "optional": "可选",
+    "messagePlaceholder": "再画两张同风格的肖像",
+    "send": "发送请求",
+    "sending": "正在发送…",
+    "tryAgain": "重试",
+    "cancel": "取消",
+    "failed": "无法发送请求。",
+    "sentTitle": "请求已发送",
+    "sentBody": "画师会联系你。",
+    "artist": {
+      "title": "{{name}}想要更多作品",
+      "asked": "{{date}}提出",
+      "askedOn": "{{date}}在{{code}}提出",
+      "markHandled": "标为已处理",
+      "handled": "已标为已处理",
+      "handleFailed": "无法标为已处理，请重试。"
+    }
   }
 }

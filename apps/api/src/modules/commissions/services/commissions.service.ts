@@ -37,6 +37,7 @@ import {
 } from '@/modules/commissions/dto/commission-query.dto';
 import { QuoteReviewService } from '@/modules/commission-quote/services/quote-review.service';
 import { readPayload } from '@/modules/commission-quote/services/order-draft.service';
+import { CommissionMoreService } from '@/modules/commission-more/services/commission-more.service';
 import { ArtistTermsService } from '@/modules/artist-terms/services/artist-terms.service';
 import { CommissionDeclineService } from '@/modules/commission-decline/services/commission-decline.service';
 import {
@@ -115,6 +116,9 @@ import { randomPublicCode } from '@/modules/commissions/utils/public-code';
 
 const DEFAULT_CURRENCY = 'USD';
 
+/// Error code clients read to ask for the terms to be ticked again
+const TERMS_CHANGED_CODE = 'TERMS_CHANGED';
+
 type CommissionWithRelations = Commission & {
   detail: (CommissionDetail & { commissionType: CommissionType | null }) | null;
   client: Client;
@@ -163,6 +167,7 @@ export class CommissionsService {
     private readonly decline: CommissionDeclineService,
     private readonly quotes: QuoteReviewService,
     private readonly terms: ArtistTermsService,
+    private readonly more: CommissionMoreService,
   ) {}
 
   async submit(
@@ -198,14 +203,19 @@ export class CommissionsService {
       );
     }
     if (terms && dto.termsVersionId !== terms.versionId) {
-      throw new ConflictException(
-        "The artist's terms changed. Read them again and tick the box to agree.",
-      );
+      throw new ConflictException({
+        statusCode: 409,
+        error: 'Conflict',
+        code: TERMS_CHANGED_CODE,
+        message:
+          "The artist's terms changed. Read them again and tick the box to agree.",
+      });
     }
     const { client, contact } = await this.clientIdentity.resolve(
       { ...dto, contact: submittedContact(dto) },
       submitter,
     );
+    await this.more.assertUnderLimit(dto.artistId, client.id);
 
     const commission = await this.db.commission.create({
       data: {

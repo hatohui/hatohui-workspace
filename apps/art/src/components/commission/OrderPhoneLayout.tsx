@@ -7,6 +7,7 @@ import type { useCommissionOrder } from '@/hooks/useCommissionOrder';
 import { OrderTitle } from './order/OrderTitle';
 import { OrderBarProgress } from './order/desktop/OrderBarProgress';
 import { OrderDraftNotice } from './order/OrderDraftNotice';
+import { OrderMoreNote } from './order/OrderMoreNote';
 import { OrderExampleStrip } from './order/OrderExampleStrip';
 import { OrderStepBody } from './order/OrderStepBody';
 import { OrderPhoneBar } from './order/OrderPhoneBar';
@@ -37,6 +38,7 @@ export function OrderPhoneLayout({
           onDismiss={form.dismissDraftNotice}
         />
       )}
+      <OrderMoreNote form={form} />
       {steps.step === 'choices' && order.hasExamples && (
         <OrderExampleStrip gallery={examples} />
       )}

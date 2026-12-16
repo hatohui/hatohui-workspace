@@ -1,11 +1,13 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { JSONContent } from '@tiptap/react';
 import {
   ApiError,
   useCurrentArtistTerms,
   useMyCommissionIdentity,
+  useMyUnconfirmedLimit,
+  useRequestMorePieces,
   useSubmitCommission,
   type CommissionIdentityDto,
 } from '@hatohui/models';
@@ -66,6 +68,7 @@ const INITIAL_STATE: CommissionFormState = {
 };
 
 const DRAFT_STORAGE_KEY = 'hatohui:art:commission-draft';
+const UNCONFIRMED_LIMIT_CODE = 'UNCONFIRMED_LIMIT';
 
 function hasDraftContent(state: CommissionFormState): boolean {
   return (
@@ -127,6 +130,10 @@ export function useCommissionForm(artistId: string) {
   const [isDraftRestored, setIsDraftRestored] = useState(initialDraft !== null);
   const [hasSubmitError, setHasSubmitError] = useState(false);
   const [termsChanged, setTermsChanged] = useState(false);
+  // How many requests the server said were waiting when it refused a send.
+  const [refusedAt, setRefusedAt] = useState<number | null>(null);
+  const [moreSent, setMoreSent] = useState(false);
+  const moreHeadingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (isSubmitted) return;
@@ -143,6 +150,11 @@ export function useCommissionForm(artistId: string) {
   });
   const myIdentity = mine?.data.identity ?? null;
   const submitCommission = useSubmitCommission();
+  const requestMore = useRequestMorePieces();
+  const limitQuery = useMyUnconfirmedLimit(
+    { artistId },
+    { query: { enabled: Boolean(user) } },
+  );
   const { uploadImage, isUploading } = useImageUpload();
   const catalog = useCommissionPricingEstimate(
     artistId,
@@ -230,6 +242,40 @@ export function useCommissionForm(artistId: string) {
     isEstimating: estimate.isUpdating,
   };
 
+  const limitInfo = limitQuery.data?.data;
+  const waiting =
+    refusedAt ??
+    (limitInfo && limitInfo.count >= limitInfo.limit ? limitInfo.count : null);
+  const more = {
+    atLimit: waiting !== null,
+    waiting: waiting ?? 0,
+    sent: moreSent || Boolean(limitInfo?.moreRequested),
+    headingRef: moreHeadingRef,
+    send: async (message: string) => {
+      await requestMore.mutateAsync({
+        data: {
+          artistId,
+          message: message || undefined,
+          ...(user
+            ? {}
+            : {
+                clientEmail: state.matchedIdentity?.hasEmail
+                  ? undefined
+                  : state.clientEmail.trim() || undefined,
+                matchedProfileId: state.matchedIdentity?.profileId,
+              }),
+        },
+      });
+      setMoreSent(true);
+    },
+  };
+  const showMoreNote = () =>
+    requestAnimationFrame(() => {
+      const heading = moreHeadingRef.current;
+      heading?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      heading?.focus({ preventScroll: true });
+    });
+
   const isIdeaEmpty = isTiptapDocEmpty(state.idea);
   const contactHandle = contactHandleOf(state);
   const needsIdentity = !isAuthLoading && !user;
@@ -261,6 +307,10 @@ export function useCommissionForm(artistId: string) {
 
   const submit = async () => {
     if (isIdeaEmpty) return;
+    if (more.atLimit) {
+      showMoreNote();
+      return;
+    }
     if (!layout.form) {
       setHasSubmitError(true);
       schema.refetch();
@@ -271,6 +321,12 @@ export function useCommissionForm(artistId: string) {
     try {
       setSubmittedOrder(await submitWithUploads(layout.form.id));
     } catch (error) {
+      if (error instanceof ApiError && error.code === UNCONFIRMED_LIMIT_CODE) {
+        const limit = error.body?.limit;
+        setRefusedAt(typeof limit === 'number' ? limit : 0);
+        showMoreNote();
+        return;
+      }
       if (error instanceof ApiError && error.status === 409) {
         // The artist published new terms; the client reads and ticks again.
         setTermsChanged(true);
@@ -372,6 +428,7 @@ export function useCommissionForm(artistId: string) {
       setFiles(next);
     },
     terms,
+    more,
     submit,
     reset,
     isSubmitting: submitCommission.isPending || isUploading,
