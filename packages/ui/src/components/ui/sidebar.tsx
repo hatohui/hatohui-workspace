@@ -150,6 +150,7 @@ export function SidebarNavItem({
   href,
   active,
   icon,
+  badge,
   children,
   className,
   as: Component = 'a',
@@ -157,16 +158,23 @@ export function SidebarNavItem({
   href: string;
   active?: boolean;
   icon: React.ReactNode;
+  /** A short count shown at the end of the row, and as a dot when collapsed. */
+  badge?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
-  as?: React.ElementType<{ href: string; className?: string }>;
+  as?: React.ElementType<{
+    href: string;
+    className?: string;
+    'aria-current'?: 'page';
+  }>;
 }) {
   const { collapsed } = useSidebarContext();
   return (
     <Component
       href={href}
+      aria-current={active ? 'page' : undefined}
       className={cn(
-        'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200 ease-out motion-reduce:transition-none',
+        'relative flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200 ease-out motion-reduce:transition-none',
         active
           ? 'bg-accent text-accent-foreground'
           : 'cursor-pointer text-muted-foreground hover:bg-accent hover:text-accent-foreground',
@@ -183,6 +191,18 @@ export function SidebarNavItem({
       >
         {children}
       </span>
+      {badge != null &&
+        (collapsed ? (
+          <>
+            <span
+              aria-hidden
+              className="absolute top-1.5 right-2.5 size-2 rounded-full bg-primary"
+            />
+            <span className="sr-only">{badge}</span>
+          </>
+        ) : (
+          <span className="ml-auto shrink-0">{badge}</span>
+        ))}
     </Component>
   );
 }

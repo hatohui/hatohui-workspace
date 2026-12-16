@@ -2,9 +2,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
 import {
+  Avatar,
   cn,
   Sheet,
   SheetBody,
@@ -13,31 +14,53 @@ import {
   SheetTitle,
 } from '@hatohui/ui';
 import { useAppNav } from '@/hooks/useAppNav';
+import { useArtistShellStatus } from '@/hooks/useArtistShellStatus';
+import { ShellStatusDot } from './ShellStatusDot';
 
-/** On phones: the page you're on, one tap from every other page. */
+/** On phones: a bar with the menu, who you are and whether you're open. */
 export function AppMobileNav() {
   const { t } = useTranslation('art');
   const navItems = useAppNav();
+  const { user, status } = useArtistShellStatus();
   const [open, setOpen] = useState(false);
-  const current = navItems.find((item) => item.active) ?? navItems[0];
 
-  if (navItems.length < 2 || !current) return null;
+  if (navItems.length < 2) return null;
 
   return (
-    <nav aria-label={t('app.nav.menu')} className="mb-5 md:hidden">
+    <nav
+      aria-label={t('app.nav.menu')}
+      className="flex min-h-14 items-center gap-2 bg-night px-2 text-night-foreground md:hidden"
+    >
       <button
         type="button"
         aria-haspopup="dialog"
         aria-expanded={open}
+        aria-label={t('app.nav.menu')}
         onClick={() => setOpen(true)}
-        className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-lg border border-control bg-field px-3 text-left text-[15px] font-semibold focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none [&_svg]:size-4 [&_svg]:shrink-0"
+        className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-night-foreground/8 focus-visible:ring-[3px] focus-visible:ring-night-accent/50 focus-visible:outline-none"
       >
-        <span aria-hidden className="text-accent-foreground">
-          {current.icon}
-        </span>
-        <span className="min-w-0 flex-1 truncate">{current.label}</span>
-        <ChevronDown aria-hidden className="text-text-2" />
+        <Menu aria-hidden className="size-5" />
       </button>
+      {user && (
+        <Avatar
+          src={user.avatarUrl}
+          alt=""
+          className="size-8 shrink-0 ring-1 ring-night-foreground/20"
+        />
+      )}
+      <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">
+        {user?.name}
+      </span>
+      {status && (
+        <span
+          className="nums flex shrink-0 items-center gap-1.5 pr-2 text-[14px] text-night-muted"
+          title={status.label}
+        >
+          <ShellStatusDot open={status.isOpen} />
+          <span aria-hidden>{status.short}</span>
+          <span className="sr-only">{status.label}</span>
+        </span>
+      )}
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="bottom" closeLabel={t('app.requests.panel.close')}>
           <SheetHeader>
@@ -59,7 +82,14 @@ export function AppMobileNav() {
                     )}
                   >
                     {item.icon}
-                    {item.label}
+                    <span className="min-w-0 flex-1 truncate">
+                      {item.label}
+                    </span>
+                    {item.badge ? (
+                      <span className="nums inline-flex min-w-6 justify-center rounded-full bg-primary px-1.5 text-[13px] font-semibold text-primary-foreground">
+                        {item.badge}
+                      </span>
+                    ) : null}
                   </Link>
                 </li>
               ))}

@@ -1224,21 +1224,21 @@
   "app": {
     "nav": {
       "toggle": "Thu gọn thanh bên",
-      "dashboard": "Trang chủ",
+      "dashboard": "Tổng quan",
       "commissionOpening": "Đợt nhận commission",
-      "backToSite": "Về trang chính",
       "commissions": "Đơn hàng",
       "gallery": "Thư viện",
       "projects": "Dự án",
       "groups": "Nhóm",
-      "configure": "Thiết lập",
+      "configure": "Cài đặt",
       "about": "Trang giới thiệu",
       "faq": "Hỏi đáp",
       "orderForms": "Mẫu đặt tranh",
       "requests": "Yêu cầu",
       "menu": "Trang",
       "openings": "Đợt nhận",
-      "terms": "Điều khoản"
+      "terms": "Điều khoản",
+      "viewPage": "Xem trang của tôi"
     },
     "commissionSettings": {
       "title": "Cài đặt",
@@ -2185,6 +2185,14 @@
         "confirm": "Đăng",
         "publishing": "Đang đăng"
       }
+    },
+    "shell": {
+      "open": "Đang nhận đơn",
+      "opens": "Mở {{date}}",
+      "closed": "Đang đóng đơn",
+      "openShort": "Đang mở",
+      "closedShort": "Đã đóng",
+      "slots": "{{taken}} / {{cap}}"
     }
   },
   "imageViewer": {

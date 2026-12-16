@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
 import { useAuth } from '@hatohui/libs';
+import { useCommissionInboxCounts } from '@hatohui/models';
 
 export interface AppNavItem {
   href: string;
@@ -25,12 +26,18 @@ export interface AppNavItem {
   icon: ReactNode;
   active: boolean;
   placement: 'main' | 'footer';
+  /** A count that needs the artist, like requests waiting. */
+  badge?: number;
 }
 
 export function useAppNav(): AppNavItem[] {
   const { t } = useTranslation('art');
   const { user } = useAuth();
   const pathname = usePathname() ?? '';
+  const counts = useCommissionInboxCounts({
+    query: { enabled: Boolean(user?.isArtist) },
+  });
+  const pending = counts.data?.data.pending ?? 0;
 
   const item = (
     href: string,
@@ -50,7 +57,7 @@ export function useAppNav(): AppNavItem[] {
 
   return [
     home,
-    item('/app/requests', 'requests', <Inbox />),
+    { ...item('/app/requests', 'requests', <Inbox />), badge: pending },
     item('/app/commissions', 'commissions', <ClipboardList />),
     item('/app/openings', 'openings', <CalendarDays />),
     item('/app/order-forms', 'orderForms', <ListChecks />),

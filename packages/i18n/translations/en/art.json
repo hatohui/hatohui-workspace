@@ -1249,21 +1249,21 @@
   "app": {
     "nav": {
       "toggle": "Toggle sidebar",
-      "dashboard": "Home",
+      "dashboard": "Overview",
       "commissionOpening": "Commission opening",
-      "backToSite": "Back to site",
       "commissions": "Orders",
       "gallery": "Gallery",
       "projects": "Projects",
       "groups": "Groups",
-      "configure": "Configure",
+      "configure": "Settings",
       "about": "About page",
       "faq": "Q&A",
       "orderForms": "Order forms",
       "requests": "Requests",
       "menu": "Pages",
       "openings": "Openings",
-      "terms": "Terms"
+      "terms": "Terms",
+      "viewPage": "View my page"
     },
     "commissionSettings": {
       "title": "Settings",
@@ -2216,6 +2216,14 @@
         "confirm": "Publish",
         "publishing": "Publishing"
       }
+    },
+    "shell": {
+      "open": "Commissions open",
+      "opens": "Opens {{date}}",
+      "closed": "Commissions closed",
+      "openShort": "Open",
+      "closedShort": "Closed",
+      "slots": "{{taken}} of {{cap}}"
     }
   },
   "imageViewer": {

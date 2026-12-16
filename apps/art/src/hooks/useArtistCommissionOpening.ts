@@ -2,10 +2,10 @@
 
 import { ApiError, useCurrentCommissionOpening } from '@hatohui/models';
 
-export function useArtistCommissionOpening(artistId: string) {
+export function useArtistCommissionOpening(artistId: string, enabled = true) {
   const query = useCurrentCommissionOpening(
     { artistId },
-    { query: { retry: false } },
+    { query: { retry: false, enabled: enabled && Boolean(artistId) } },
   );
   const opening = query.data?.data;
 
