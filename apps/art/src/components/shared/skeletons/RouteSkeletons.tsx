@@ -78,12 +78,18 @@ export function ArtworkPageSkeleton({ padded = true }: { padded?: boolean }) {
 /** The FAQ page: title, intro, then question rows. */
 export function FaqPageSkeleton() {
   return (
-    <main className="mx-auto max-w-2xl px-6 py-10">
-      <LoadingRegion className="space-y-6">
-        <HeaderSkeleton />
-        <div className="divide-y divide-border border-t border-border">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-10 lg:py-14">
+      <LoadingRegion className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+        <div className="space-y-6">
+          <Skeleton className="h-11 w-64 max-w-full" />
+          <Skeleton className="hidden h-11 w-52 rounded-lg lg:block" />
+        </div>
+        <div className="mt-6 space-y-2 lg:mt-0">
           {Array.from({ length: 6 }, (_, index) => (
-            <div key={index} className="py-4">
+            <div
+              key={index}
+              className="flex min-h-16 items-center rounded-xl bg-surface px-6 shadow-card"
+            >
               <Skeleton className="h-5 w-3/4" />
             </div>
           ))}
