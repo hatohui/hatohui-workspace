@@ -24,11 +24,37 @@ function getBaseUrl(): string {
 
 export class ApiError extends Error {
   readonly status: number;
+  /** The JSON error body, when the server sent one */
+  readonly body: Record<string, unknown> | null;
 
-  constructor(status: number, statusText: string) {
+  constructor(
+    status: number,
+    statusText: string,
+    body: Record<string, unknown> | null = null,
+  ) {
     super(`Request failed: ${status} ${statusText}`);
     this.name = 'ApiError';
     this.status = status;
+    this.body = body;
+  }
+
+  /** A machine-readable code the server put in the body, if any */
+  get code(): string | null {
+    const code = this.body?.code;
+    return typeof code === 'string' ? code : null;
+  }
+}
+
+async function errorBodyOf(
+  response: Response,
+): Promise<Record<string, unknown> | null> {
+  try {
+    const body: unknown = await response.json();
+    return body && typeof body === 'object'
+      ? (body as Record<string, unknown>)
+      : null;
+  } catch {
+    return null;
   }
 }
 
@@ -45,7 +71,11 @@ export const customFetch = async <T>(
   });
 
   if (!response.ok) {
-    throw new ApiError(response.status, response.statusText);
+    throw new ApiError(
+      response.status,
+      response.statusText,
+      await errorBodyOf(response),
+    );
   }
 
   const data: unknown =

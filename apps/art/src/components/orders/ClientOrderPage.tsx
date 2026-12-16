@@ -6,6 +6,7 @@ import { useCommissionProgressByAccessCode } from '@/hooks/useCommissionProgress
 import { useClientAttachmentUpload } from '@/hooks/useAttachmentUpload';
 import { ImagePreviewProvider } from '@/components/shared/ImagePreviewProvider';
 import { clientMoment, clientProgress } from '@/lib/client-order';
+import { ClientMoreRequest } from './ClientMoreRequest';
 import { ClientNextSteps } from './ClientNextSteps';
 import { ClientOrderAside, ClientOrderSummary } from './ClientOrderOverview';
 import { ClientOrderHeader } from './ClientOrderHeader';
@@ -80,8 +81,16 @@ export function ClientOrderPage({ code }: { code: string }) {
             <div className="pt-2">
               <OrderTabs code={code} commission={commission} lookup={lookup} />
             </div>
+            <ClientMoreRequest
+              code={code}
+              commission={commission}
+              className="lg:hidden"
+            />
           </div>
-          <ClientOrderAside {...overview} />
+          <ClientOrderAside
+            {...overview}
+            footer={<ClientMoreRequest code={code} commission={commission} />}
+          />
         </div>
       </div>
       <ClientQuoteDialog

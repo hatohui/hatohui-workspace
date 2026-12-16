@@ -2263,5 +2263,30 @@
     "failed": "Không tải được điều khoản này.",
     "tryAgain": "Thử lại",
     "close": "Đóng"
+  },
+  "moreRequest": {
+    "formTitle_one": "Bạn có {{count}} yêu cầu đang chờ",
+    "formTitle_other": "Bạn có {{count}} yêu cầu đang chờ",
+    "formTitleUnknown": "Bạn có yêu cầu đang chờ",
+    "body": "Nếu bạn muốn đặt nhiều hơn một tranh, hãy đợi đến khi tranh này xong, hoặc bấm nút này để yêu cầu, mình sẽ liên hệ với bạn.",
+    "open": "Yêu cầu thêm",
+    "messageLabel": "Bao nhiêu tranh, loại gì?",
+    "optional": "Không bắt buộc",
+    "messagePlaceholder": "Thêm hai chân dung cùng phong cách",
+    "send": "Gửi yêu cầu",
+    "sending": "Đang gửi…",
+    "tryAgain": "Thử lại",
+    "cancel": "Hủy",
+    "failed": "Không gửi được yêu cầu.",
+    "sentTitle": "Đã gửi yêu cầu",
+    "sentBody": "Họa sĩ sẽ liên hệ với bạn.",
+    "artist": {
+      "title": "{{name}} muốn đặt thêm tranh",
+      "asked": "Yêu cầu ngày {{date}}",
+      "askedOn": "Yêu cầu ngày {{date}} trên đơn {{code}}",
+      "markHandled": "Đánh dấu đã xử lý",
+      "handled": "Đã đánh dấu đã xử lý",
+      "handleFailed": "Không đánh dấu được. Hãy thử lại."
+    }
   }
 }

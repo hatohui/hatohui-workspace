@@ -8016,6 +8016,238 @@
         ]
       }
     },
+    "/commission-more/limit": {
+      "get": {
+        "operationId": "myUnconfirmedLimit",
+        "parameters": [
+          {
+            "name": "artistId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnconfirmedLimitDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "How many of your requests wait on this artist, and the limit",
+        "tags": [
+          "commission-more"
+        ]
+      }
+    },
+    "/commission-more": {
+      "post": {
+        "operationId": "requestMorePieces",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestMoreFromFormDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoreRequestSentDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "From the order form at the limit: ask the artist for more pieces. Creates no order",
+        "tags": [
+          "commission-more"
+        ]
+      }
+    },
+    "/commission-more/code/{code}": {
+      "get": {
+        "operationId": "orderMoreRequest",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientMoreRequestDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The open request for more pieces on the client's order",
+        "tags": [
+          "commission-more"
+        ]
+      },
+      "post": {
+        "operationId": "requestMorePiecesForOrder",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestMorePiecesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoreRequestDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "From the client's order page: ask the artist for more pieces",
+        "tags": [
+          "commission-more"
+        ]
+      }
+    },
+    "/commission-more/orders/{commissionId}": {
+      "get": {
+        "operationId": "orderMoreRequests",
+        "parameters": [
+          {
+            "name": "commissionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ArtistMoreRequestDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Requests for more pieces on one of the artist's orders",
+        "tags": [
+          "commission-more"
+        ]
+      }
+    },
+    "/commission-more/clients/{clientId}": {
+      "get": {
+        "operationId": "clientMoreRequests",
+        "parameters": [
+          {
+            "name": "clientId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ArtistMoreRequestDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "A client's requests for more pieces across the artist's orders",
+        "tags": [
+          "commission-more"
+        ]
+      }
+    },
+    "/commission-more/{id}/handled": {
+      "post": {
+        "operationId": "markMoreRequestHandled",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtistMoreRequestDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The artist reached out about more pieces",
+        "tags": [
+          "commission-more"
+        ]
+      }
+    },
     "/commission-types": {
       "get": {
         "operationId": "commissionTypes",
@@ -20378,6 +20610,151 @@
         },
         "required": [
           "sections"
+        ]
+      },
+      "UnconfirmedLimitDto": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "number",
+            "description": "Requests still waiting on the artist"
+          },
+          "limit": {
+            "type": "number",
+            "description": "How many may wait at once"
+          },
+          "moreRequested": {
+            "type": "boolean",
+            "description": "Whether an open request for more is waiting"
+          }
+        },
+        "required": [
+          "count",
+          "limit",
+          "moreRequested"
+        ]
+      },
+      "RequestMoreFromFormDto": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "How many pieces, what kind"
+          },
+          "artistId": {
+            "type": "string"
+          },
+          "clientEmail": {
+            "type": "string",
+            "description": "The email the client used on the form, when not signed in"
+          },
+          "matchedProfileId": {
+            "type": "string",
+            "description": "Profile the client confirmed as theirs on the form"
+          }
+        },
+        "required": [
+          "artistId"
+        ]
+      },
+      "MoreRequestSentDto": {
+        "type": "object",
+        "properties": {
+          "sent": {
+            "type": "boolean",
+            "description": "Always true, so the answer never shows whether an email has orders"
+          }
+        },
+        "required": [
+          "sent"
+        ]
+      },
+      "MoreRequestDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "handledAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "message",
+          "handledAt",
+          "createdAt"
+        ]
+      },
+      "ClientMoreRequestDto": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "nullable": true,
+            "description": "The open request on this order; null when there is none",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MoreRequestDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "RequestMorePiecesDto": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "How many pieces, what kind"
+          }
+        }
+      },
+      "ArtistMoreRequestDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "handledAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "commissionId": {
+            "type": "string"
+          },
+          "publicCode": {
+            "type": "string",
+            "example": "PLVANE"
+          }
+        },
+        "required": [
+          "id",
+          "message",
+          "handledAt",
+          "createdAt",
+          "commissionId",
+          "publicCode"
         ]
       },
       "CommissionTypeDto": {

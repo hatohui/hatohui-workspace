@@ -166,7 +166,7 @@ export class ClientIdentityService {
     return { client, contact };
   }
 
-  private async emailOnFile(
+  async emailOnFile(
     profileId: string | undefined,
   ): Promise<string | undefined> {
     if (!profileId) return undefined;

@@ -728,8 +728,10 @@ model Commission {
 
   /// The terms version the client accepted; kept by the purge as the record of the agreement
   termsVersionId  String?
-  termsVersion    ArtistTermsVersion? @relation(fields: [termsVersionId], references: [id], onDelete: SetNull)
+  termsVersion    ArtistTermsVersion?     @relation(fields: [termsVersionId], references: [id], onDelete: SetNull)
   termsAcceptedAt DateTime?
+  /// Requests from the client for more pieces after this one
+  moreRequests    CommissionMoreRequest[]
 
   /// The stage being worked on; null before work starts or once every stage is done
   currentStageId String?
@@ -1682,4 +1684,17 @@ model ArtistTermsVersion {
   commissions Commission[]
 
   @@unique([termsId, number])
+}
+
+/// A client asking for more pieces once their requests reach the limit.
+/// Creates no order; the artist reaches out and marks it handled.
+model CommissionMoreRequest {
+  id           String     @id @default(cuid())
+  commissionId String
+  commission   Commission @relation(fields: [commissionId], references: [id], onDelete: Cascade)
+  message      String?
+  handledAt    DateTime?
+  createdAt    DateTime   @default(now())
+
+  @@index([commissionId, handledAt])
 }
