@@ -1803,6 +1803,24 @@
           "failed": "Couldn't get suggestions just now. Your stages are unchanged.",
           "limit": "You've used today's suggestions. More tomorrow morning.",
           "none": "No new ideas for these stages."
+        },
+        "timings": {
+          "open": "How long stages really take",
+          "title": "How long stages really take",
+          "close": "Close",
+          "failed": "Couldn't load your stage times. Try again.",
+          "unlock_one": "Shows after {{count}} finished order. You have {{have}}.",
+          "unlock_other": "Shows after {{count}} finished orders. You have {{have}}.",
+          "from_one": "From your last finished order.",
+          "from_other": "From your last {{count}} finished orders.",
+          "set_one": "You set ~{{count}} day",
+          "set_other": "You set ~{{count}} days",
+          "noneSet": "No days set",
+          "really_one": "Really {{count}} day",
+          "really_other": "Really {{count}} days",
+          "notTimed": "Not timed yet",
+          "slower_one": "{{label}} usually takes {{count}} day longer than you set.",
+          "slower_other": "{{label}} usually takes {{count}} days longer than you set."
         }
       },
       "examples": {

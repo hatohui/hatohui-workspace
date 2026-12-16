@@ -1771,6 +1771,19 @@
           "limit": "今日の提案はすべて使いました。明日の朝にまた使えます。",
           "none": "この工程に新しい提案はありません。",
           "lookingOrders_other": "直近{{count}}件の注文を確認しています…"
+        },
+        "timings": {
+          "open": "各ステージの実際の日数",
+          "title": "各ステージの実際の日数",
+          "close": "閉じる",
+          "failed": "ステージの日数を読み込めませんでした。もう一度お試しください。",
+          "unlock_other": "完了した依頼が {{count}} 件になると表示されます。現在 {{have}} 件です。",
+          "from_other": "直近の完了した依頼 {{count}} 件から。",
+          "set_other": "設定 約{{count}}日",
+          "noneSet": "日数未設定",
+          "really_other": "実際 {{count}}日",
+          "notTimed": "まだ記録なし",
+          "slower_other": "{{label}}は設定より{{count}}日長くかかることが多いです。"
         }
       },
       "examples": {

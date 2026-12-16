@@ -126,3 +126,45 @@ export class StagePlanDto {
   })
   sharedTypeIds: string[];
 }
+
+export class StageTimingDto {
+  @ApiProperty()
+  key: string;
+
+  @ApiProperty()
+  label: string;
+
+  @ApiProperty({
+    nullable: true,
+    type: Number,
+    description: 'Days the artist set for this stage',
+  })
+  setDays: number | null;
+
+  @ApiProperty({
+    nullable: true,
+    type: Number,
+    description: 'Median whole days it really took; null with no finished run',
+  })
+  actualDays: number | null;
+
+  @ApiProperty({ description: 'Finished orders this stage was timed on' })
+  orders: number;
+}
+
+export class StageTimingsDto {
+  @ApiProperty({ description: 'Finished orders for this list' })
+  finishedOrders: number;
+
+  @ApiProperty({ description: 'Finished orders needed before timings show' })
+  minimumOrders: number;
+
+  @ApiProperty({ description: 'Recent finished orders the timings read' })
+  lookedAt: number;
+
+  @ApiProperty({
+    type: [StageTimingDto],
+    description: "The list's active stages in order; empty below the minimum",
+  })
+  stages: StageTimingDto[];
+}
