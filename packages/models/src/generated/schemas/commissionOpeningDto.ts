@@ -5,6 +5,7 @@
  * OpenAPI specification for the Hatohui workspace API
  * OpenAPI spec version: 0.1.0
  */
+import type { CommissionOpeningDtoCloseReason } from './commissionOpeningDtoCloseReason';
 import type { CommissionOpeningDtoEndMode } from './commissionOpeningDtoEndMode';
 import type { CommissionOpeningDtoPostBody } from './commissionOpeningDtoPostBody';
 import type { CommissionOpeningDtoStatus } from './commissionOpeningDtoStatus';
@@ -26,15 +27,21 @@ export interface CommissionOpeningDto {
      */
   slotCap: number | null;
   /**
-     * Closes automatically at this time regardless of slot count
+     * Closes automatically at this time (TIME_LIMIT, SLOT_CAP_OR_TIME)
      * @nullable
      */
-  slotCapEndsAt: string | null;
+  closesAt: string | null;
   /**
-     * How many non-pending, non-declined commissions this opening has taken
+     * Why a closed opening closed
      * @nullable
      */
-  slotsTaken: number | null;
+  closeReason: CommissionOpeningDtoCloseReason;
+  /** How many pending requests were declined when it closed */
+  declinedAtClose: number;
+  /** How many non-pending, non-declined commissions this opening has taken */
+  slotsTaken: number;
+  /** Requests still waiting on this opening; closing it declines them */
+  pendingCount: number;
   /** @nullable */
   postTitle: string | null;
   /** @nullable */

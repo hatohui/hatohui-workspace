@@ -1,9 +1,7 @@
 import {
   CommissionDtoStatus,
   CommissionDtoPaymentStatus,
-  CommissionOpeningDtoStatus,
 } from '@hatohui/models';
-import type { CommissionOpeningDto } from '@hatohui/models';
 
 export const EMAIL_INPUT_PATTERN = String.raw`[^@\s]+@[^@\s]+\.[^@\s]+`;
 export const EMAIL_REGEX = new RegExp(`^${EMAIL_INPUT_PATTERN}$`);
@@ -37,20 +35,12 @@ export type CommissionStepKey = (typeof COMMISSION_STEP_KEYS)[number];
 
 export const COMMISSION_PAGE_SIZE = 20;
 
-export const OPENING_ACTIVE_STATUSES: CommissionOpeningDto['status'][] = [
-  CommissionOpeningDtoStatus.OPEN,
-  CommissionOpeningDtoStatus.SCHEDULED,
-];
-
-export const OPENING_SAVED_FLASH_MS = 2500;
 export const AUTOSAVE_SAVED_FLASH_MS = 2500;
 
 export const PUBLIC_COMMISSION_QUERY_PREFIXES = [
   '/commission-pricing',
   '/commission-types/by-artist/',
 ] as const;
-
-export const OPENING_END_MODES = ['MANUAL', 'SLOT_CAP', 'INDEFINITE'] as const;
 
 export const PRICING_SECTIONS = ['types', 'addons', 'rushFee'] as const;
 

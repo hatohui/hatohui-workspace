@@ -6,12 +6,16 @@ import {
   IsObject,
   IsOptional,
   IsString,
+  Max,
+  MaxLength,
   Min,
 } from 'class-validator';
 import {
+  CommissionOpeningCloseReason,
   CommissionOpeningEndMode,
   CommissionOpeningStatus,
 } from '@prisma/client';
+import { OPENING_TITLE_MAX } from '@/modules/commission-openings/commission-openings.constants';
 
 export class CommissionOpeningDto {
   @ApiProperty()
@@ -43,16 +47,35 @@ export class CommissionOpeningDto {
 
   @ApiProperty({
     nullable: true,
-    description: 'Closes automatically at this time regardless of slot count',
+    type: String,
+    description:
+      'Closes automatically at this time (TIME_LIMIT, SLOT_CAP_OR_TIME)',
   })
-  slotCapEndsAt: string | null;
+  closesAt: string | null;
 
   @ApiProperty({
     nullable: true,
+    enum: CommissionOpeningCloseReason,
+    description: 'Why a closed opening closed',
+  })
+  closeReason: CommissionOpeningCloseReason | null;
+
+  @ApiProperty({
+    description: 'How many pending requests were declined when it closed',
+  })
+  declinedAtClose: number;
+
+  @ApiProperty({
     description:
       'How many non-pending, non-declined commissions this opening has taken',
   })
   slotsTaken: number;
+
+  @ApiProperty({
+    description:
+      'Requests still waiting on this opening; closing it declines them',
+  })
+  pendingCount: number;
 
   @ApiProperty({ nullable: true, type: String })
   postTitle: string | null;
@@ -83,21 +106,26 @@ export class UpsertCommissionOpeningDto {
 
   @ApiProperty({
     required: false,
-    description: 'Required when endMode is SLOT_CAP',
+    description: 'Required when endMode is SLOT_CAP or SLOT_CAP_OR_TIME',
   })
   @IsOptional()
   @IsInt()
   @Min(1)
+  @Max(999)
   slotCap?: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({
+    required: false,
+    description: 'Required when endMode is TIME_LIMIT or SLOT_CAP_OR_TIME',
+  })
   @IsOptional()
   @IsDateString()
-  slotCapEndsAt?: string;
+  closesAt?: string;
 
   @ApiProperty({ required: false })
   @IsOptional()
   @IsString()
+  @MaxLength(OPENING_TITLE_MAX)
   postTitle?: string;
 
   @ApiProperty({ required: false, type: Object })

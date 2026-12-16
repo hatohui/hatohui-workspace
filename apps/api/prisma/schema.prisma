@@ -383,6 +383,8 @@ enum ProcessType {
   COMMISSION_PURGE
   COMMISSION_DECLINE_EMAIL
   COMMISSION_ORDER_DRAFT
+  COMMISSION_OPENING_OPEN
+  COMMISSION_OPENING_CLOSE
   TRAVEL_DISH_THUMBNAIL
   TRAVEL_RECOMMENDATION_IMAGE_THUMBNAIL
   TRAVEL_EVENT_THUMBNAIL
@@ -963,7 +965,15 @@ model CommissionStatusHistory {
 enum CommissionOpeningEndMode {
   MANUAL
   SLOT_CAP
+  TIME_LIMIT
+  SLOT_CAP_OR_TIME
   INDEFINITE
+}
+
+enum CommissionOpeningCloseReason {
+  MANUAL
+  SLOTS
+  TIME
 }
 
 enum CommissionOpeningStatus {
@@ -980,11 +990,14 @@ model CommissionOpening {
   artistId String
   artist   User   @relation("ArtistCommissionOpenings", fields: [artistId], references: [id], onDelete: Cascade)
 
-  scheduledAt   DateTime?
-  openedAt      DateTime?
-  closedAt      DateTime?
-  slotCap       Int?
-  slotCapEndsAt DateTime?
+  scheduledAt     DateTime?
+  openedAt        DateTime?
+  closedAt        DateTime?
+  slotCap         Int?
+  closesAt        DateTime?
+  closeReason     CommissionOpeningCloseReason?
+  /// How many pending requests were declined when this opening closed
+  declinedAtClose Int                           @default(0)
 
   postTitle String?
   postBody  Json?

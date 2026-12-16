@@ -1,10 +1,10 @@
 'use client';
 
+import Link from 'next/link';
 import { Settings2 } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
 import { Skeleton, cn } from '@hatohui/ui';
 import { useOpeningBar } from '@/hooks/useOpeningBar';
-import { OpeningOptionsSheet } from '@/components/commission/opening/OpeningOptionsSheet';
 
 const DOT_CLASS = {
   OPEN: 'bg-primary',
@@ -37,17 +37,15 @@ export function InboxHeader() {
               {bar.slots}
             </span>
           )}
-          <button
-            type="button"
-            onClick={() => bar.setIsOptionsOpen(true)}
+          <Link
+            href="/app/openings"
             aria-label={t('app.inbox.opening.options')}
             className="ml-0.5 flex size-11 items-center justify-center rounded-full text-text-2 transition-colors hover:bg-sunken hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             <Settings2 className="size-4" aria-hidden />
-          </button>
+          </Link>
         </div>
       )}
-      <OpeningOptionsSheet bar={bar} />
     </header>
   );
 }
