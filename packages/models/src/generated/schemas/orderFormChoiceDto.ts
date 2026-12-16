@@ -12,6 +12,11 @@ export interface OrderFormChoiceDto {
   label: string;
   /** @nullable */
   imageUrl: string | null;
+  /**
+     * Gallery tag that narrows the examples once picked
+     * @nullable
+     */
+  exampleTag: string | null;
   priceMode: OrderFormChoiceDtoPriceMode;
   /** In the currency's smallest unit, or a whole percent when priceMode is PERCENTAGE */
   amount: number;

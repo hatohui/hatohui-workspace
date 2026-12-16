@@ -14,6 +14,8 @@ export function toOrderFormDto(form: OrderFormRecord): OrderFormDto {
     publishedAt: form.publishedAt?.toISOString() ?? null,
     updatedAt: form.updatedAt.toISOString(),
     basePrice: form.basePrice,
+    exampleTag: form.exampleTag,
+    examplesHidden: form.examplesHidden,
     fields: form.fields.map((field) => ({
       id: field.id,
       kind: field.kind,
@@ -26,6 +28,7 @@ export function toOrderFormDto(form: OrderFormRecord): OrderFormDto {
         id: choice.id,
         label: choice.label,
         imageUrl: choice.imageUrl,
+        exampleTag: choice.exampleTag,
         priceMode: choice.priceMode,
         amount: choice.amount,
         maxAmount: choice.maxAmount,
@@ -38,6 +41,8 @@ export function toOrderFormDto(form: OrderFormRecord): OrderFormDto {
 export function formContent(form: OrderFormRecord): string {
   return JSON.stringify([
     form.basePrice,
+    form.exampleTag,
+    form.examplesHidden,
     ...form.fields.map((field) => [
       field.kind,
       field.systemKey,
@@ -48,6 +53,7 @@ export function formContent(form: OrderFormRecord): string {
       field.choices.map((choice) => [
         choice.label,
         choice.imageUrl,
+        choice.exampleTag,
         choice.priceMode,
         choice.amount,
         choice.maxAmount,

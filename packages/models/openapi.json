@@ -20050,6 +20050,11 @@
             "type": "string",
             "nullable": true
           },
+          "exampleTag": {
+            "type": "string",
+            "nullable": true,
+            "description": "Gallery tag that narrows the examples once picked"
+          },
           "priceMode": {
             "type": "string",
             "enum": [
@@ -20072,6 +20077,7 @@
           "id",
           "label",
           "imageUrl",
+          "exampleTag",
           "priceMode",
           "amount",
           "maxAmount"
@@ -20177,6 +20183,15 @@
             "type": "number",
             "description": "Price every order starts from, in the currency's smallest unit"
           },
+          "exampleTag": {
+            "type": "string",
+            "nullable": true,
+            "description": "Gallery tag for examples; null uses the type's own tag"
+          },
+          "examplesHidden": {
+            "type": "boolean",
+            "description": "Show no examples for this type"
+          },
           "fields": {
             "type": "array",
             "items": {
@@ -20193,6 +20208,8 @@
           "publishedAt",
           "updatedAt",
           "basePrice",
+          "exampleTag",
+          "examplesHidden",
           "fields"
         ]
       },
@@ -20275,6 +20292,10 @@
             "example": "Half body"
           },
           "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "exampleTag": {
             "type": "string",
             "nullable": true
           },
@@ -20367,6 +20388,14 @@
           "basePrice": {
             "type": "number",
             "description": "Price every order starts from, in the currency's smallest unit"
+          },
+          "exampleTag": {
+            "type": "string",
+            "nullable": true,
+            "description": "Gallery tag for examples; null uses the type's own tag"
+          },
+          "examplesHidden": {
+            "type": "boolean"
           },
           "fields": {
             "description": "Every question in the order clients see them",

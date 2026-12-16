@@ -474,7 +474,8 @@
     "gallery": {
       "typeTitle": "{{type}}の参考例",
       "recentTitle": "最近の作品",
-      "empty": "このタイプの参考例はまだありません。"
+      "empty": "このタイプの参考例はまだありません。",
+      "closestMatch": "完全一致がないため、{{type}} の作品をすべて表示しています"
     },
     "form": {
       "title": "コミッション依頼",
@@ -1505,7 +1506,8 @@
         "duplicate": "{{label}}の複製",
         "move": "{{label}}の移動",
         "basePrice": "基本料金の変更",
-        "choice": "{{label}}の選択肢の変更"
+        "choice": "{{label}}の選択肢の変更",
+        "examples": "参考例を変更"
       },
       "mode": {
         "label": "表示",
@@ -1770,6 +1772,18 @@
           "none": "この工程に新しい提案はありません。",
           "lookingOrders_other": "直近{{count}}件の注文を確認しています…"
         }
+      },
+      "examples": {
+        "label": "参考例",
+        "pick": "タグを選ぶ",
+        "none": "参考例なし",
+        "noneForChoice": "この選択肢には参考例なし",
+        "tag": "タグ",
+        "choiceLabel": "{{label}} の参考例タグ",
+        "search": "タグを検索",
+        "noTags": "ギャラリーの作品にタグを付けるとここで使えます。",
+        "noMatch": "一致するタグがありません。",
+        "failed": "タグを読み込めませんでした。もう一度試す"
       }
     },
     "inbox": {

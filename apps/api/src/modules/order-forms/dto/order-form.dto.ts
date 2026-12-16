@@ -108,6 +108,13 @@ export class OrderFormChoiceDto {
   @ApiProperty({ nullable: true, type: String })
   imageUrl: string | null;
 
+  @ApiProperty({
+    nullable: true,
+    type: String,
+    description: 'Gallery tag that narrows the examples once picked',
+  })
+  exampleTag: string | null;
+
   @ApiProperty({ enum: PriceMode })
   priceMode: PriceMode;
 
@@ -179,6 +186,16 @@ export class OrderFormDto {
   })
   basePrice: number;
 
+  @ApiProperty({
+    nullable: true,
+    type: String,
+    description: "Gallery tag for examples; null uses the type's own tag",
+  })
+  exampleTag: string | null;
+
+  @ApiProperty({ description: 'Show no examples for this type' })
+  examplesHidden: boolean;
+
   @ApiProperty({ type: [OrderFormFieldDto] })
   fields: OrderFormFieldDto[];
 }
@@ -208,6 +225,12 @@ export class SaveOrderFormChoiceDto {
   @IsOptional()
   @IsUrl({ protocols: ['https'], require_protocol: true })
   imageUrl?: string | null;
+
+  @ApiProperty({ required: false, nullable: true, type: String })
+  @IsOptional()
+  @IsString()
+  @MaxLength(ORDER_FORM_LIMITS.label)
+  exampleTag?: string | null;
 
   @ApiProperty({ enum: PriceMode, default: PriceMode.FIXED })
   @IsEnum(PriceMode)
@@ -279,6 +302,22 @@ export class SaveOrderFormDto {
   @Min(0)
   @Max(ORDER_FORM_LIMITS.amount)
   basePrice?: number;
+
+  @ApiProperty({
+    required: false,
+    nullable: true,
+    type: String,
+    description: "Gallery tag for examples; null uses the type's own tag",
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(ORDER_FORM_LIMITS.label)
+  exampleTag?: string | null;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsBoolean()
+  examplesHidden?: boolean;
 
   @ApiProperty({
     type: [SaveOrderFormFieldDto],

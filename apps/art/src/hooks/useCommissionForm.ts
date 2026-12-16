@@ -421,6 +421,7 @@ export function useCommissionForm(artistId: string) {
     update,
     setAnswer,
     layout,
+    answers,
     catalog,
     files,
     setFiles: (next: File[]) => {

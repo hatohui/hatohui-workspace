@@ -25,6 +25,7 @@ export function useCommissionOrder(artistId: string, isDesktop: boolean) {
     artistId,
     form.catalog,
     form.state.commissionTypeId,
+    { form: form.layout.form, answers: form.answers },
   );
   const [isClearOpen, setIsClearOpen] = useState(false);
 

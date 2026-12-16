@@ -474,7 +474,8 @@
     "gallery": {
       "typeTitle": "{{type}}示例",
       "recentTitle": "近期作品",
-      "empty": "此类型暂无示例。"
+      "empty": "此类型暂无示例。",
+      "closestMatch": "没有完全匹配的作品，这里显示全部{{type}}作品"
     },
     "form": {
       "title": "委托绘画",
@@ -1298,7 +1299,8 @@
         "duplicate": "复制 {{label}}",
         "move": "移动 {{label}}",
         "basePrice": "起步价的改动",
-        "choice": "对 {{label}} 选项的改动"
+        "choice": "对 {{label}} 选项的改动",
+        "examples": "更改示例"
       },
       "mode": {
         "label": "显示",
@@ -1563,6 +1565,18 @@
           "limit": "今天的建议次数已用完，明天早上会恢复。",
           "none": "这些阶段暂无新建议。"
         }
+      },
+      "examples": {
+        "label": "示例",
+        "pick": "选择标签",
+        "none": "不显示示例",
+        "noneForChoice": "此选项不显示示例",
+        "tag": "标签",
+        "choiceLabel": "{{label}} 的示例标签",
+        "search": "搜索标签",
+        "noTags": "在图库中为作品加标签后即可在此使用。",
+        "noMatch": "没有匹配的标签。",
+        "failed": "标签加载失败。重试"
       }
     },
     "inbox": {
