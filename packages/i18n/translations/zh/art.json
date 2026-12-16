@@ -769,11 +769,31 @@
       }
     },
     "closed": {
-      "title": "目前未开放约稿",
-      "body": "{{name}} 暂时不接受新的约稿请求。请稍后再来，或看看正在进行中的作品。",
-      "opensAt": "预计 {{date}} 开放",
-      "lastOpenAt": "上次开放 {{date}}",
-      "seeQueue": "查看队列"
+      "title": "约稿已关闭",
+      "body": "我现在正忙着队列里的作品。请稍后再来，很期待你的想法。",
+      "nextOpening": "下次开放",
+      "lastOpen": "上次开放 {{date}}",
+      "seeQueue": "查看队列",
+      "browseArt": "看看我的作品",
+      "follow": {
+        "title": "开放时给我发邮件",
+        "emailLabel": "你的邮箱",
+        "placeholder": "you@example.com",
+        "notify": "通知我",
+        "sending": "正在添加",
+        "tryAgain": "重试",
+        "hint": "每次开放只发一封邮件。",
+        "invalid": "请检查邮箱地址，似乎没写完。",
+        "failed": "暂时无法添加你。",
+        "stopFailed": "暂时无法停止邮件，请重试。",
+        "sendTo": "我会发送到 {{email}}。",
+        "addedTitle": "你已加入名单",
+        "addedBody": "开放时我会发邮件到 {{email}}。",
+        "alreadyTitle": "你已经在名单上了",
+        "alreadyBody": "每次开放 {{email}} 都会收到邮件。",
+        "another": "换一个邮箱",
+        "stop": "停止这些邮件"
+      }
     },
     "passcode": {
       "title": "队列口令",
@@ -1871,5 +1891,21 @@
     "sendNew": "发送新链接",
     "sendFailed": "链接没有发出，请重试。",
     "tooMany": "发送的链接太多了，请几分钟后再试。"
+  },
+  "unsubscribe": {
+    "title": "停止开放通知邮件？",
+    "body": "{{artist}} 每次开放约稿时，{{email}} 都会收到邮件。",
+    "stop": "停止这些邮件",
+    "stopping": "正在停止",
+    "doneTitle": "你不会再收到这些邮件",
+    "doneBody": "{{email}} 已从 {{artist}} 的名单中移除。",
+    "resume": "重新接收",
+    "failed": "没有成功，请重试。",
+    "unknownTitle": "此链接无法使用",
+    "unknownBody": "链接可能已过期或复制不完整。最新的开放邮件中有可用链接。",
+    "loadError": "无法加载此页面",
+    "retryBody": "请检查网络后重试。",
+    "tryAgain": "重试",
+    "home": "返回首页"
   }
 }

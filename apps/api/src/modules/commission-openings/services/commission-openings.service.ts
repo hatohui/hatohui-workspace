@@ -32,6 +32,7 @@ import {
 import { ProcessQueueService } from '@/modules/process-queue/services/process-queue.service';
 import { CommissionDeclineService } from '@/modules/commission-decline/services/commission-decline.service';
 import { CommissionPurgeService } from '@/modules/commission-purge/services/commission-purge.service';
+import { CommissionFollowersService } from '@/modules/commission-followers/services/commission-followers.service';
 
 @Injectable()
 export class CommissionOpeningsService {
@@ -42,6 +43,7 @@ export class CommissionOpeningsService {
     private readonly processQueue: ProcessQueueService,
     private readonly decline: CommissionDeclineService,
     private readonly purge: CommissionPurgeService,
+    private readonly followers: CommissionFollowersService,
   ) {}
 
   /** The opening a storefront should show for an artist: the open one, else the
@@ -258,6 +260,7 @@ export class CommissionOpeningsService {
       row.id,
     );
     if (claimed.count === 0) return null;
+    await this.followers.announce(row.id);
     return this.db.commissionOpening.findUnique({ where: { id: row.id } });
   }
 
@@ -323,6 +326,12 @@ export class CommissionOpeningsService {
   }
 
   private async scheduleJobs(row: CommissionOpening): Promise<void> {
+    if (
+      row.status === CommissionOpeningStatus.OPEN &&
+      !row.followersNotifiedAt
+    ) {
+      await this.followers.announce(row.id);
+    }
     if (row.status === CommissionOpeningStatus.SCHEDULED && row.scheduledAt) {
       await this.processQueue.schedule(
         ProcessType.COMMISSION_OPENING_OPEN,

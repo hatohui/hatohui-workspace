@@ -2,16 +2,16 @@
 
 import { useArtistCommissionOpening } from '@/hooks/useArtistCommissionOpening';
 import { CommissionForm } from './CommissionForm';
-import { CommissionClosedNotice } from './CommissionClosedNotice';
+import { CommissionClosedPage } from '@/components/closed/CommissionClosedPage';
 import { Skeleton } from '@hatohui/ui';
 import { OrderFormSkeleton } from './order/OrderFormSkeleton';
 
 export function CommissionIntake({
   artistId,
-  artistName,
+  coverUrl,
 }: {
   artistId: string;
-  artistName: string;
+  coverUrl: string | null;
 }) {
   const { opening, isOpen, isLoading } = useArtistCommissionOpening(artistId);
 
@@ -29,8 +29,10 @@ export function CommissionIntake({
   }
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-10">
-      <CommissionClosedNotice opening={opening} artistName={artistName} />
-    </div>
+    <CommissionClosedPage
+      artistId={artistId}
+      opening={opening}
+      coverUrl={coverUrl}
+    />
   );
 }

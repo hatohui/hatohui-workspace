@@ -385,6 +385,7 @@ enum ProcessType {
   COMMISSION_ORDER_DRAFT
   COMMISSION_OPENING_OPEN
   COMMISSION_OPENING_CLOSE
+  COMMISSION_FOLLOWERS_EMAIL
   TRAVEL_DISH_THUMBNAIL
   TRAVEL_RECOMMENDATION_IMAGE_THUMBNAIL
   TRAVEL_EVENT_THUMBNAIL
@@ -990,14 +991,15 @@ model CommissionOpening {
   artistId String
   artist   User   @relation("ArtistCommissionOpenings", fields: [artistId], references: [id], onDelete: Cascade)
 
-  scheduledAt     DateTime?
-  openedAt        DateTime?
-  closedAt        DateTime?
-  slotCap         Int?
-  closesAt        DateTime?
-  closeReason     CommissionOpeningCloseReason?
+  scheduledAt         DateTime?
+  openedAt            DateTime?
+  closedAt            DateTime?
+  slotCap             Int?
+  closesAt            DateTime?
+  closeReason         CommissionOpeningCloseReason?
   /// How many pending requests were declined when this opening closed
-  declinedAtClose Int                           @default(0)
+  declinedAtClose     Int                           @default(0)
+  followersNotifiedAt DateTime?
 
   postTitle String?
   postBody  Json?
@@ -1015,11 +1017,12 @@ model CommissionFollower {
   artistId String
   artist   User   @relation("ArtistFollowers", fields: [artistId], references: [id], onDelete: Cascade)
 
-  email            String
-  isActive         Boolean  @default(true)
-  unsubscribeToken String   @unique @default(cuid())
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  email                 String
+  isActive              Boolean  @default(true)
+  unsubscribeToken      String   @unique @default(cuid())
+  lastNotifiedOpeningId String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
 
   @@unique([artistId, email])
 }

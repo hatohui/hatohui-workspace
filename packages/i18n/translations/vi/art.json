@@ -887,11 +887,31 @@
       }
     },
     "closed": {
-      "title": "Hiện chưa mở nhận commission",
-      "body": "{{name}} hiện không nhận yêu cầu mới. Hãy quay lại sau, hoặc xem các tác phẩm đang thực hiện.",
-      "opensAt": "Dự kiến mở vào {{date}}",
-      "lastOpenAt": "Lần mở gần nhất {{date}}",
-      "seeQueue": "Xem hàng đợi"
+      "title": "Đang đóng nhận commission",
+      "body": "Hiện mình đang bận với các tác phẩm trong hàng chờ. Bạn quay lại sớm nhé, mình rất muốn xem ý tưởng của bạn.",
+      "nextOpening": "Lần mở tiếp theo",
+      "lastOpen": "Lần mở gần nhất {{date}}",
+      "seeQueue": "Xem hàng chờ",
+      "browseArt": "Xem tranh của mình",
+      "follow": {
+        "title": "Nhận email khi mình mở",
+        "emailLabel": "Email của bạn",
+        "placeholder": "you@example.com",
+        "notify": "Báo cho tôi",
+        "sending": "Đang thêm bạn",
+        "tryAgain": "Thử lại",
+        "hint": "Chỉ một email mỗi lần mình mở.",
+        "invalid": "Kiểm tra lại email, có vẻ chưa đủ.",
+        "failed": "Chưa thêm được bạn lúc này.",
+        "stopFailed": "Chưa dừng được email lúc này. Thử lại nhé.",
+        "sendTo": "Mình sẽ gửi tới {{email}}.",
+        "addedTitle": "Bạn đã có trong danh sách",
+        "addedBody": "Mình sẽ email tới {{email}} khi mở.",
+        "alreadyTitle": "Bạn đã có trong danh sách rồi",
+        "alreadyBody": "{{email}} nhận email mỗi lần mình mở.",
+        "another": "Dùng email khác",
+        "stop": "Dừng các email này"
+      }
     },
     "passcode": {
       "title": "Mật mã hàng đợi",
@@ -2080,5 +2100,21 @@
     "sendNew": "Gửi link mới",
     "sendFailed": "Không gửi được link. Hãy thử lại.",
     "tooMany": "Bạn đã gửi nhiều link quá. Hãy thử lại sau vài phút."
+  },
+  "unsubscribe": {
+    "title": "Dừng email báo mở?",
+    "body": "{{email}} nhận email mỗi lần {{artist}} mở nhận commission.",
+    "stop": "Dừng các email này",
+    "stopping": "Đang dừng",
+    "doneTitle": "Bạn sẽ không nhận các email này nữa",
+    "doneBody": "{{email}} đã rời danh sách của {{artist}}.",
+    "resume": "Nhận lại",
+    "failed": "Chưa thực hiện được. Thử lại nhé.",
+    "unknownTitle": "Liên kết này không dùng được",
+    "unknownBody": "Có thể liên kết đã cũ hoặc bị chép sai. Email báo mở mới nhất có liên kết dùng được.",
+    "loadError": "Không tải được trang này",
+    "retryBody": "Kiểm tra kết nối rồi thử lại.",
+    "tryAgain": "Thử lại",
+    "home": "Về trang chủ"
   }
 }
