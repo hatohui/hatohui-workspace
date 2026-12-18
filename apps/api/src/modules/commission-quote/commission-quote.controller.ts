@@ -83,3 +83,19 @@ export class CommissionQuoteController {
     return this.quotes.markAgreed(user.id, id, user);
   }
 }
+
+@ApiTags('commission-quote')
+@Controller('commissions/lookup/code/:code/quote')
+export class ClientQuoteController {
+  constructor(private readonly quotes: QuoteReviewService) {}
+
+  @Post('agree')
+  @HttpCode(204)
+  @ApiOperation({
+    operationId: 'agreeToQuote',
+    summary: 'The client agrees to their quote: the order starts',
+  })
+  agree(@Param('code') code: string): Promise<void> {
+    return this.quotes.agreeByCode(code);
+  }
+}

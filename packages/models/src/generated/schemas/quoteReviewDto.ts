@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { QuoteDraftState } from './quoteDraftState';
+import type { QuoteOrderStepDto } from './quoteOrderStepDto';
 import type { QuotePlanDto } from './quotePlanDto';
 import type { QuoteTimingDto } from './quoteTimingDto';
 
@@ -29,6 +30,8 @@ export interface QuoteReviewDto {
   agreedAt: string | null;
   /** Some payment step is already marked paid */
   hasPaidSteps: boolean;
+  /** The order's own payment steps as they stand */
+  steps: QuoteOrderStepDto[];
   timing: QuoteTimingDto;
   /** Where the quote email goes */
   recipient: string;

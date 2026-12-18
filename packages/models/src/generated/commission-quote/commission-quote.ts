@@ -492,3 +492,85 @@ export const useMarkQuoteAgreed = <TError = unknown,
       > => {
       return useMutation(getMarkQuoteAgreedMutationOptions(options), queryClient);
     }
+    export type agreeToQuoteResponse204 = {
+  data: void
+  status: 204
+}
+
+export type agreeToQuoteResponseSuccess = (agreeToQuoteResponse204) & {
+  headers: Headers;
+};
+;
+
+export type agreeToQuoteResponse = (agreeToQuoteResponseSuccess)
+
+export const getAgreeToQuoteUrl = (code: string,) => {
+
+
+
+
+  return `/commissions/lookup/code/${code}/quote/agree`
+}
+
+/**
+ * @summary The client agrees to their quote: the order starts
+ */
+export const agreeToQuote = async (code: string, options?: RequestInit): Promise<agreeToQuoteResponse> => {
+
+  return customFetch<agreeToQuoteResponse>(getAgreeToQuoteUrl(code),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getAgreeToQuoteMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof agreeToQuote>>, TError,{code: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof agreeToQuote>>, TError,{code: string}, TContext> => {
+
+const mutationKey = ['agreeToQuote'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof agreeToQuote>>, {code: string}> = (props) => {
+          const {code} = props ?? {};
+
+          return  agreeToQuote(code,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AgreeToQuoteMutationResult = NonNullable<Awaited<ReturnType<typeof agreeToQuote>>>
+
+    export type AgreeToQuoteMutationError = unknown
+
+    /**
+ * @summary The client agrees to their quote: the order starts
+ */
+export const useAgreeToQuote = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof agreeToQuote>>, TError,{code: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof agreeToQuote>>,
+        TError,
+        {code: string},
+        TContext
+      > => {
+      return useMutation(getAgreeToQuoteMutationOptions(options), queryClient);
+    }

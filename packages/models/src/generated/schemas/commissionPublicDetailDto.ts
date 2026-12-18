@@ -72,6 +72,8 @@ export interface CommissionPublicDetailDto {
   artistName: string;
   /** @nullable */
   quoteSentAt: string | null;
+  /** @nullable */
+  quoteAgreedAt: string | null;
   /**
      * The order's stages and payment steps; null until the artist plans them
      * @nullable

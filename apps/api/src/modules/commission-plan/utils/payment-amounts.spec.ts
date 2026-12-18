@@ -2,6 +2,7 @@ import { PaymentAmountMode } from '@prisma/client';
 import {
   derivePaymentStatus,
   resolveAmounts,
+  spreadDue,
 } from '@/modules/commission-plan/utils/payment-amounts';
 
 const percent = (value: number) => ({ mode: PaymentAmountMode.PERCENT, value });
@@ -43,5 +44,41 @@ describe('derivePaymentStatus', () => {
     expect(derivePaymentStatus([unpaid, unpaid])).toBe('NOT_YET');
     expect(derivePaymentStatus([paid, unpaid])).toBe('PARTIAL');
     expect(derivePaymentStatus([paid, paid])).toBe('FULL');
+  });
+});
+
+describe('spreadDue', () => {
+  const paid = (amount: number) => ({ amount, paid: true });
+  const due = (amount: number) => ({ amount, paid: false });
+
+  it('puts the whole price change on the steps still due', () => {
+    expect(spreadDue([paid(5000), due(5000)], 12000)).toEqual({
+      amounts: [5000, 7000],
+      extra: 0,
+    });
+  });
+
+  it('keeps the share of each due step and adds up to the new price', () => {
+    const { amounts } = spreadDue([paid(3000), due(3000), due(4000)], 13001);
+    expect(amounts[0]).toBe(3000);
+    expect(amounts[1]).toBe(4286);
+    expect(amounts.reduce((a, b) => a + b, 0)).toBe(13001);
+  });
+
+  it('shares evenly when the due steps were all zero', () => {
+    expect(spreadDue([paid(100), due(0), due(0)], 301).amounts).toEqual([
+      100, 100, 101,
+    ]);
+  });
+
+  it('never asks for less than nothing', () => {
+    expect(spreadDue([paid(8000), due(2000)], 6000).amounts).toEqual([8000, 0]);
+  });
+
+  it('hands back the rest when every step is paid', () => {
+    expect(spreadDue([paid(5000), paid(5000)], 12000)).toEqual({
+      amounts: [5000, 5000],
+      extra: 2000,
+    });
   });
 });

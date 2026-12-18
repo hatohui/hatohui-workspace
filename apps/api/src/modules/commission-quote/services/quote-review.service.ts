@@ -17,6 +17,7 @@ import { DELIVERY_STAGE_KEY } from '@/modules/commission-stages/commission-stage
 import { QUOTE_EMAIL_TEMPLATE_CONFIG_TYPE } from '@/modules/commissions/commissions.constants';
 import {
   QuoteDraftState,
+  QuoteDueSteps,
   type QuoteReviewDto,
   type SendQuotePlanDto,
 } from '@/modules/commission-quote/dto/quote-review.dto';
@@ -65,6 +66,13 @@ export class QuoteReviewService {
       sentAt: detail?.quoteSentAt?.toISOString() ?? null,
       agreedAt: detail?.quoteAgreedAt?.toISOString() ?? null,
       hasPaidSteps: order.payments.some((payment) => payment.paidAt !== null),
+      steps: order.payments.map((payment) => ({
+        id: payment.id,
+        label: payment.label,
+        stageKey: payment.stageKey,
+        amount: payment.amount,
+        paidAt: payment.paidAt?.toISOString() ?? null,
+      })),
       timing: basis.timing,
       recipient: order.client.email,
       dailyLimit,
@@ -119,6 +127,14 @@ export class QuoteReviewService {
     if (problem) throw new BadRequestException(problem);
 
     const keepPayments = order.payments.some((payment) => payment.paidAt);
+    const paid = order.payments
+      .filter((payment) => payment.paidAt)
+      .reduce((sum, payment) => sum + payment.amount, 0);
+    if (keepPayments && dto.quote < paid) {
+      throw new BadRequestException(
+        'The new price is less than what was already paid',
+      );
+    }
     const message = dto.message?.trim() || null;
     const amounts = resolveAmounts(
       dto.payments.map((payment) => ({
@@ -189,7 +205,13 @@ export class QuoteReviewService {
         });
       }
     });
-    if (keepPayments) await this.orderPlan.followQuote(id, dto.quote);
+    if (keepPayments) {
+      await this.orderPlan.followQuote(
+        id,
+        dto.quote,
+        dto.dueSteps === QuoteDueSteps.KEEP ? 'keep' : 'spread',
+      );
+    }
 
     await this.emailQuote(await this.owned(artistId, id), {
       message,
@@ -216,6 +238,29 @@ export class QuoteReviewService {
     });
     await this.orderPlan.start(artistId, id, viewer.id);
     return this.review(artistId, id);
+  }
+
+  /** The client agrees on their order page: the order starts its first stage. */
+  async agreeByCode(code: string): Promise<void> {
+    const order = await this.db.commission.findUnique({
+      where: { accessCode: code },
+      include: quoteOrderInclude,
+    });
+    if (!order) throw new NotFoundException('Order not found');
+    if (order.detail?.quoteAgreedAt) return;
+    this.assertQuotable(order);
+    if (!order.detail?.quoteSentAt) {
+      throw new BadRequestException('There is no quote to agree to yet');
+    }
+    await this.db.commissionDetail.update({
+      where: { commissionId: order.id },
+      data: { quoteAgreedAt: new Date() },
+    });
+    await this.orderPlan.start(
+      order.artistId,
+      order.id,
+      order.client.userId ?? order.artistId,
+    );
   }
 
   private assertQuotable(order: QuoteOrder) {

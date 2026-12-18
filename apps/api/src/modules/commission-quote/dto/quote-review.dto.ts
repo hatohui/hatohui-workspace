@@ -30,6 +30,14 @@ export enum QuoteDraftState {
   DISCARDED = 'DISCARDED',
 }
 
+/** What the steps still due do when the price changes after a payment */
+export enum QuoteDueSteps {
+  /** Share what is left of the new price */
+  SPREAD = 'SPREAD',
+  /** Stay as they are */
+  KEEP = 'KEEP',
+}
+
 export class QuoteLineDto {
   @ApiProperty()
   label: string;
@@ -111,6 +119,23 @@ export class QuotePlanDto {
   message: string | null;
 }
 
+export class QuoteOrderStepDto {
+  @ApiProperty()
+  id: string;
+
+  @ApiProperty({ nullable: true, type: String })
+  label: string | null;
+
+  @ApiProperty({ description: 'A stage key of this order, or "delivery"' })
+  stageKey: string;
+
+  @ApiProperty({ description: "In the currency's smallest unit" })
+  amount: number;
+
+  @ApiProperty({ nullable: true, type: String })
+  paidAt: string | null;
+}
+
 export class QuoteTimingDto {
   @ApiProperty({ description: 'Working days of orders before this one' })
   queueDays: number;
@@ -161,6 +186,13 @@ export class QuoteReviewDto {
 
   @ApiProperty({ description: 'Some payment step is already marked paid' })
   hasPaidSteps: boolean;
+
+  @ApiProperty({
+    type: QuoteOrderStepDto,
+    isArray: true,
+    description: "The order's own payment steps as they stand",
+  })
+  steps: QuoteOrderStepDto[];
 
   @ApiProperty()
   timing: QuoteTimingDto;
@@ -213,4 +245,15 @@ export class SendQuotePlanDto {
   @IsString()
   @MaxLength(QUOTE_LIMITS.note)
   note?: string | null;
+
+  @ApiProperty({
+    required: false,
+    enum: QuoteDueSteps,
+    enumName: 'QuoteDueSteps',
+    description:
+      'When a step is already paid: what the steps still due do. Defaults to SPREAD',
+  })
+  @IsOptional()
+  @IsEnum(QuoteDueSteps)
+  dueSteps?: QuoteDueSteps;
 }

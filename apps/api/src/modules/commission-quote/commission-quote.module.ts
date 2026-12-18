@@ -4,7 +4,10 @@ import { AuthModule } from '@/modules/auth/auth.module';
 import { CommissionPlanModule } from '@/modules/commission-plan/commission-plan.module';
 import { CommissionStagesModule } from '@/modules/commission-stages/commission-stages.module';
 import { ProcessQueueModule } from '@/modules/process-queue/process-queue.module';
-import { CommissionQuoteController } from '@/modules/commission-quote/commission-quote.controller';
+import {
+  ClientQuoteController,
+  CommissionQuoteController,
+} from '@/modules/commission-quote/commission-quote.controller';
 import { CommissionOrderDraftExecutor } from '@/modules/commission-quote/services/order-draft.executor';
 import { OrderDraftService } from '@/modules/commission-quote/services/order-draft.service';
 import { QuoteBasisService } from '@/modules/commission-quote/services/quote-basis.service';
@@ -18,7 +21,7 @@ import { QuoteReviewService } from '@/modules/commission-quote/services/quote-re
     CommissionStagesModule,
     ProcessQueueModule,
   ],
-  controllers: [CommissionQuoteController],
+  controllers: [CommissionQuoteController, ClientQuoteController],
   providers: [
     QuoteBasisService,
     OrderDraftService,

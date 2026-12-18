@@ -5,6 +5,7 @@
  * OpenAPI specification for the Hatohui workspace API
  * OpenAPI spec version: 0.1.0
  */
+import type { QuoteDueSteps } from './quoteDueSteps';
 import type { QuotePaymentDto } from './quotePaymentDto';
 import type { QuoteStageDto } from './quoteStageDto';
 
@@ -25,4 +26,6 @@ export interface SendQuotePlanDto {
      * @nullable
      */
   note?: string | null;
+  /** When a step is already paid: what the steps still due do. Defaults to SPREAD */
+  dueSteps?: QuoteDueSteps;
 }

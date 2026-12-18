@@ -37,6 +37,44 @@ export function resolveAmounts(rules: AmountRule[], base: number): number[] {
   return amounts;
 }
 
+export interface DueStep {
+  amount: number;
+  paid: boolean;
+}
+
+/**
+ * After some steps are paid and the price changes, the steps still due share
+ * what is left of the new price, each keeping its share of what was due
+ * before. Paid steps never change. With nothing left unpaid, the rest comes
+ * back as `extra` for a new step.
+ */
+export function spreadDue(
+  steps: DueStep[],
+  quote: number,
+): { amounts: number[]; extra: number } {
+  const paid = steps
+    .filter((step) => step.paid)
+    .reduce((sum, step) => sum + step.amount, 0);
+  const rest = Math.max(0, quote - paid);
+  const amounts = steps.map((step) => step.amount);
+  const due = steps
+    .map((step, index) => (step.paid ? -1 : index))
+    .filter((index) => index >= 0);
+  const last = due.at(-1);
+  if (last === undefined) return { amounts, extra: rest };
+
+  const before = due.reduce((sum, index) => sum + steps[index].amount, 0);
+  for (const index of due) {
+    amounts[index] =
+      before > 0
+        ? Math.floor((rest * steps[index].amount) / before)
+        : Math.floor(rest / due.length);
+  }
+  const spread = due.reduce((sum, index) => sum + amounts[index], 0);
+  amounts[last] += rest - spread;
+  return { amounts, extra: 0 };
+}
+
 /** NOT_YET until a step is paid, FULL once every step is; null with no steps. */
 export function derivePaymentStatus(
   payments: { paidAt: Date | null }[],
