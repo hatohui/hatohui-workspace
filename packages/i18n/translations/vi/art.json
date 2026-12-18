@@ -397,7 +397,9 @@
           "DECLINED": "Yêu cầu này đã bị từ chối",
           "CANCELLED": "Đơn này đã bị huỷ"
         },
-        "closedBody": "Bạn vẫn có thể đọc mọi thứ bên dưới."
+        "closedBody": "Bạn vẫn có thể đọc mọi thứ bên dưới.",
+        "lockInAgree": "Mở báo giá và đồng ý, suất này sẽ là của bạn.",
+        "lockInAgreeDeposit": "Mở báo giá và đồng ý. Sau đó gửi tiền cọc theo báo giá, suất này sẽ là của bạn."
       },
       "next": {
         "title": "Tiếp theo là gì",
@@ -409,7 +411,9 @@
         "startWork": "Tôi bắt đầu vẽ",
         "startBody": "Nó sẽ hiện ở đây để bạn xem.",
         "reply": "Trả lời báo giá",
-        "replyBody": "Đồng ý, hoặc hỏi về bất cứ điều gì trong đó."
+        "replyBody": "Đồng ý, hoặc hỏi về bất cứ điều gì trong đó.",
+        "agree": "Đồng ý với báo giá",
+        "agreeBody": "Ngay tại đây, hoặc hỏi mình trước về bất cứ điều gì trong đó."
       },
       "progress": {
         "title": "Tiến độ",
@@ -449,7 +453,13 @@
         "inbox": "Đã gửi đến {{email}}.",
         "delivery": "Giao hàng",
         "step": "{{amount}} khi {{stage}}",
-        "howToPay": "Cách thanh toán có trong email báo giá."
+        "howToPay": "Cách thanh toán có trong email báo giá.",
+        "agree": "Đồng ý với báo giá này",
+        "agreeing": "Đang đồng ý…",
+        "agreed": "Bạn đã đồng ý với báo giá.",
+        "agreedOn": "Bạn đã đồng ý ngày {{date}}",
+        "agreeFailed": "Không lưu được. Hãy thử lại.",
+        "dueOnAgree": "Bạn cần trả {{amount}} khi đồng ý."
       },
       "tied": {
         "title": "Đơn này gắn với một email khác",
@@ -1963,7 +1973,7 @@
       "stageMissing": "Hãy đặt tên cho mọi giai đoạn.",
       "payments": "Các đợt thanh toán",
       "paymentsFrom": "Theo các đợt thanh toán của bạn",
-      "paymentsLocked": "Đã có đợt được thanh toán, nên các đợt thanh toán giữ nguyên.",
+      "paymentsLocked": "Đã có bước được thanh toán, nên các bước đã trả giữ nguyên.",
       "paymentName": "Tên đợt thanh toán {{n}}",
       "paymentValue": "Số tiền của {{label}}",
       "dueFor": "Khi nào cần trả {{label}}",
@@ -2008,13 +2018,25 @@
       "draftAgain": "Soạn lại",
       "draftForMe": "Soạn giúp mình",
       "amountBefore": "{{amount}} trước {{stage}}",
-      "sentHint": "Đánh dấu đã đồng ý khi {{name}} đồng ý. Công việc bắt đầu từ lúc đó.",
+      "sentHint": "Đang chờ {{name}} đồng ý trên trang đơn hàng. Nếu họ đồng ý qua cách khác, hãy đánh dấu là đã đồng ý.",
       "editQuote": "Sửa báo giá",
       "markAgreed": "Đánh dấu đã đồng ý",
       "openOrder": "Mở đơn hàng",
       "actionFailed": "Không thực hiện được. Hãy thử lại.",
       "loadError": "Không tải được báo giá này.",
-      "loadErrorBody": "Kiểm tra kết nối rồi thử lại."
+      "loadErrorBody": "Kiểm tra kết nối rồi thử lại.",
+      "locked": {
+        "paidOn": "Đã trả {{date}}",
+        "was": "trước là {{amount}}",
+        "new": "Mới",
+        "belowPaid": "Giá không thể thấp hơn {{amount}} đã trả.",
+        "addsUpTo": "Các bước cộng lại {{total}} trên {{price}}",
+        "spread": "Chia {{amount}} còn lại",
+        "addStep": "Thêm bước {{amount}} trước khi giao",
+        "spreadDone": "Các bước chưa trả giờ chia nhau {{amount}}.",
+        "addedStep": "Một bước mới trước khi giao nhận phần còn lại.",
+        "undo": "Hoàn tác"
+      }
     },
     "openings": {
       "title": "Đợt nhận",

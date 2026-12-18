@@ -68,7 +68,7 @@ export function formFromPlan(plan: QuotePlanDto): QuoteForm {
     deadline: plan.deadline ?? '',
     message: plan.message ?? '',
     note: '',
-    dueSteps: 'SPREAD',
+    dueSteps: 'KEEP',
   };
 }
 

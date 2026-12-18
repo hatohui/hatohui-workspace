@@ -7,9 +7,12 @@ import { inSentence } from '@/lib/client-order';
 
 /** Before work starts: how the quote turns into a booked spot. */
 export function ClientNextSteps({
+  canAgree,
   hasDeposit,
   firstStage,
 }: {
+  /** The quote can be agreed to here, on the order page. */
+  canAgree: boolean;
   hasDeposit: boolean;
   firstStage: string | null;
 }) {
@@ -19,16 +22,25 @@ export function ClientNextSteps({
         stage: inSentence(firstStage, i18n.language),
       })
     : t('orders.page.next.startWork');
-  const steps = hasDeposit
-    ? [
-        [t('orders.page.next.deposit'), t('orders.page.next.depositBody')],
-        [t('orders.page.next.markPaid'), t('orders.page.next.markPaidBody')],
-        [start, t('orders.page.next.startBody')],
-      ]
-    : [
-        [t('orders.page.next.reply'), t('orders.page.next.replyBody')],
-        [start, t('orders.page.next.startBody')],
-      ];
+  const agree = [t('orders.page.next.agree'), t('orders.page.next.agreeBody')];
+  const steps = canAgree
+    ? hasDeposit
+      ? [
+          agree,
+          [t('orders.page.next.deposit'), t('orders.page.next.depositBody')],
+          [start, t('orders.page.next.startBody')],
+        ]
+      : [agree, [start, t('orders.page.next.startBody')]]
+    : hasDeposit
+      ? [
+          [t('orders.page.next.deposit'), t('orders.page.next.depositBody')],
+          [t('orders.page.next.markPaid'), t('orders.page.next.markPaidBody')],
+          [start, t('orders.page.next.startBody')],
+        ]
+      : [
+          [t('orders.page.next.reply'), t('orders.page.next.replyBody')],
+          [start, t('orders.page.next.startBody')],
+        ];
 
   return (
     <section

@@ -1,19 +1,17 @@
 'use client';
 
-import { useId } from 'react';
-import { Check, CircleAlert } from 'lucide-react';
+import { Check, CircleAlert, Split, Undo2 } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
 import type { QuoteDueSteps, QuoteOrderStepDto } from '@hatohui/models';
-import { cn } from '@hatohui/ui';
+import { Button, cn } from '@hatohui/ui';
+import { OUTLINE_BUTTON_CLASS, QUIET_BUTTON_CLASS } from '@/constants/ui';
 import type { OrderFormMoney } from '@/hooks/useOrderFormMoney';
 import { DELIVERY_KEY, paidSoFar, stepsAfterPrice } from '@/lib/quote-review';
 import { usePaymentNames } from './usePaymentNames';
 
-const CHOICES: QuoteDueSteps[] = ['SPREAD', 'KEEP'];
-
 /**
- * Payment steps once one is paid: paid steps stay, and a new price either
- * spreads over the steps still due or leaves them as they are.
+ * Payment steps once one is paid. Paid steps stay; when the price no longer
+ * matches the steps, the steps still due can take what is left of it.
  */
 export function QuoteLockedPayments({
   steps,
@@ -33,18 +31,21 @@ export function QuoteLockedPayments({
   disabled: boolean;
   onDueSteps: (due: QuoteDueSteps) => void;
 }) {
-  const { t } = useTranslation('art');
+  const { t, i18n } = useTranslation('art');
   const names = usePaymentNames();
-  const groupId = useId();
   const paid = paidSoFar(steps);
   const total = steps.reduce((sum, step) => sum + step.amount, 0);
-  const priceChanged = quote != null && quote !== total && !belowPaid;
-  const after = priceChanged
-    ? stepsAfterPrice(steps, quote, dueSteps)
-    : { amounts: steps.map((step) => step.amount), extra: 0 };
+  const mismatch = quote != null && quote !== total && !belowPaid;
+  const spread = mismatch && dueSteps === 'SPREAD';
+  const after =
+    spread && quote != null
+      ? stepsAfterPrice(steps, quote, 'SPREAD')
+      : { amounts: steps.map((step) => step.amount), extra: 0 };
+  const rest = quote != null ? Math.max(0, quote - paid) : 0;
+  const allPaid = steps.every((step) => step.paidAt);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <ul className="divide-y divide-edge border-y border-edge">
         {steps.map((step, index) => {
           const amount = after.amounts[index];
@@ -54,29 +55,34 @@ export function QuoteLockedPayments({
               key={step.id}
               className="flex min-h-12 items-center justify-between gap-4 py-2.5"
             >
-              <span
-                className={cn(
-                  'min-w-0 text-[15px]',
-                  step.paidAt && 'text-text-2',
-                )}
-              >
-                {names.of(step, index, steps.length)}
-              </span>
-              <span className="nums flex shrink-0 items-center gap-2 text-[15px]">
-                {step.paidAt ? (
-                  <span className="inline-flex items-center gap-1 text-[13px] font-medium text-text-2">
+              <span className="min-w-0">
+                <span
+                  className={cn(
+                    'block text-[15px]',
+                    step.paidAt && 'text-text-2',
+                  )}
+                >
+                  {names.of(step, index, steps.length)}
+                </span>
+                {step.paidAt && (
+                  <span className="nums flex items-center gap-1 text-[13px] text-text-2">
                     <Check aria-hidden className="size-3.5" />
-                    {t('app.quote.locked.paid')}
+                    {t('app.quote.locked.paidOn', {
+                      date: new Date(step.paidAt).toLocaleDateString(
+                        i18n.language,
+                        { month: 'short', day: 'numeric' },
+                      ),
+                    })}
                   </span>
-                ) : (
-                  changed && (
-                    <s className="text-[13px] text-text-2">
-                      <span className="sr-only">
-                        {t('app.quote.locked.wasSr')}
-                      </span>
-                      {money.money(step.amount)}
-                    </s>
-                  )
+                )}
+              </span>
+              <span className="nums flex shrink-0 items-baseline gap-2 text-[15px]">
+                {changed && (
+                  <span className="text-[13px] text-text-2">
+                    {t('app.quote.locked.was', {
+                      amount: money.money(step.amount),
+                    })}
+                  </span>
                 )}
                 <span
                   className={cn(
@@ -116,69 +122,51 @@ export function QuoteLockedPayments({
         </p>
       )}
 
-      {priceChanged && (
-        <fieldset disabled={disabled} className="space-y-2">
-          <legend id={groupId} className="mb-2 text-[14px] font-semibold">
-            {t(
-              quote > total
-                ? 'app.quote.locked.higher'
-                : 'app.quote.locked.lower',
-              { amount: money.money(Math.abs(quote - total)) },
-            )}
-          </legend>
-          {CHOICES.map((choice) => {
-            const checked = dueSteps === choice;
-            const result =
-              choice === 'SPREAD'
-                ? stepsAfterPrice(steps, quote, 'SPREAD')
-                : null;
-            const hint =
-              choice === 'SPREAD'
-                ? result && result.extra > 0
-                  ? t('app.quote.locked.spreadNew', {
-                      amount: money.money(result.extra),
-                    })
-                  : t('app.quote.locked.spreadHint', {
-                      total: money.money(quote),
-                    })
-                : t('app.quote.locked.keepHint', {
-                    total: money.money(total),
-                  });
-            return (
-              <label
-                key={choice}
-                className={cn(
-                  'flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border px-4 py-3 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
-                  checked
-                    ? 'border-primary bg-tint-coral/40'
-                    : 'border-edge hover:bg-sunken',
-                )}
-              >
-                <input
-                  type="radio"
-                  name={groupId}
-                  value={choice}
-                  checked={checked}
-                  onChange={() => onDueSteps(choice)}
-                  className="mt-1 size-4 shrink-0 accent-primary"
-                />
-                <span className="min-w-0">
-                  <span className="block text-[15px] font-medium">
-                    {t(
-                      choice === 'SPREAD'
-                        ? 'app.quote.locked.spread'
-                        : 'app.quote.locked.keep',
-                    )}
-                  </span>
-                  <span className="nums block text-[13px] text-text-2">
-                    {hint}
-                  </span>
-                </span>
-              </label>
-            );
-          })}
-        </fieldset>
-      )}
+      <div aria-live="polite">
+        {mismatch && quote != null && !spread && (
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg bg-tint-coral/50 px-4 py-3">
+            <p className="nums min-w-0 text-[14px] font-medium">
+              {t('app.quote.locked.addsUpTo', {
+                total: money.money(total),
+                price: money.money(quote),
+              })}
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={disabled}
+              onClick={() => onDueSteps('SPREAD')}
+              className={cn(OUTLINE_BUTTON_CLASS, 'max-sm:w-full')}
+            >
+              <Split aria-hidden />
+              {allPaid
+                ? t('app.quote.locked.addStep', { amount: money.money(rest) })
+                : t('app.quote.locked.spread', { amount: money.money(rest) })}
+            </Button>
+          </div>
+        )}
+        {spread && (
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <p className="nums min-w-0 text-[14px] text-text-2">
+              {allPaid
+                ? t('app.quote.locked.addedStep')
+                : t('app.quote.locked.spreadDone', {
+                    amount: money.money(rest),
+                  })}
+            </p>
+            <Button
+              type="button"
+              variant="ghost"
+              disabled={disabled}
+              onClick={() => onDueSteps('KEEP')}
+              className={QUIET_BUTTON_CLASS}
+            >
+              <Undo2 aria-hidden />
+              {t('app.quote.locked.undo')}
+            </Button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,11 +1,17 @@
 'use client';
 
 import { useState } from 'react';
+import { useTranslation } from '@hatohui/i18n';
+import { useToast } from '@hatohui/ui';
 import { useCommissionCodeLookup } from '@/hooks/useCommissionLookup';
 import { useCommissionProgressByAccessCode } from '@/hooks/useCommissionProgress';
 import { useClientAttachmentUpload } from '@/hooks/useAttachmentUpload';
 import { ImagePreviewProvider } from '@/components/shared/ImagePreviewProvider';
-import { clientMoment, clientProgress } from '@/lib/client-order';
+import {
+  canAgreeToQuote,
+  clientMoment,
+  clientProgress,
+} from '@/lib/client-order';
 import { ClientMoreRequest } from './ClientMoreRequest';
 import { ClientNextSteps } from './ClientNextSteps';
 import { ClientOrderAside, ClientOrderSummary } from './ClientOrderOverview';
@@ -26,6 +32,8 @@ export function ClientOrderPage({ code }: { code: string }) {
   const progress = useCommissionProgressByAccessCode(code);
   const upload = useClientAttachmentUpload(code);
   const [quoteOpen, setQuoteOpen] = useState(false);
+  const { t } = useTranslation('art');
+  const toast = useToast();
   const commission = lookup.commission;
 
   if (lookup.isLoading || (commission && progress.isLoading)) {
@@ -69,6 +77,7 @@ export function ClientOrderPage({ code }: { code: string }) {
             />
             {moment.kind === 'lockIn' && (
               <ClientNextSteps
+                canAgree={canAgreeToQuote(commission)}
                 hasDeposit={moment.deposit !== null}
                 firstStage={moment.firstStage?.label ?? null}
               />
@@ -96,7 +105,13 @@ export function ClientOrderPage({ code }: { code: string }) {
       <ClientQuoteDialog
         commission={commission}
         open={quoteOpen}
+        isAgreeing={lookup.isAgreeing}
         onOpenChange={setQuoteOpen}
+        onAgree={async () => {
+          await lookup.agree();
+          setQuoteOpen(false);
+          toast.success(t('orders.page.quote.agreed'));
+        }}
       />
     </ImagePreviewProvider>
   );

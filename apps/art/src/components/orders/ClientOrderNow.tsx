@@ -20,7 +20,11 @@ import {
 import type { AttachmentUploader } from '@/hooks/useAttachmentUpload';
 import type { CommentInput } from '@/hooks/useCommentComposer';
 import { useCommissionFormatters } from '@/hooks/useCommissionFormatters';
-import { inSentence, type ClientMoment } from '@/lib/client-order';
+import {
+  canAgreeToQuote,
+  inSentence,
+  type ClientMoment,
+} from '@/lib/client-order';
 import { ClientChangesForm } from './ClientChangesForm';
 
 const NIGHT_BUTTON_CLASS =
@@ -80,9 +84,13 @@ export function ClientOrderNow({
           eyebrow={t('orders.page.now.yourTurn')}
           title={t('orders.page.now.lockIn')}
           body={
-            moment.deposit
-              ? t('orders.page.now.lockInDeposit')
-              : t('orders.page.now.lockInReply')
+            canAgreeToQuote(commission)
+              ? moment.deposit
+                ? t('orders.page.now.lockInAgreeDeposit')
+                : t('orders.page.now.lockInAgree')
+              : moment.deposit
+                ? t('orders.page.now.lockInDeposit')
+                : t('orders.page.now.lockInReply')
           }
           actions={quoteButton}
         />

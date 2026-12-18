@@ -5,6 +5,7 @@ import {
   useLookupCommissionByCode,
   useAddClientCommissionNote,
   useApproveCommissionProgress,
+  useAgreeToQuote,
   getLookupCommissionByCodeQueryKey,
   getCommissionProgressByCodeQueryKey,
 } from '@hatohui/models';
@@ -35,6 +36,12 @@ export function useCommissionCodeLookup(code: string) {
     },
   });
 
+  const agree = useAgreeToQuote({
+    mutation: {
+      onSuccess: () => Promise.all([invalidate(), invalidateProgress()]),
+    },
+  });
+
   return {
     commission: detailQuery.data?.data,
     isLoading: detailQuery.isPending,
@@ -53,5 +60,8 @@ export function useCommissionCodeLookup(code: string) {
     approve: (progressId: string) =>
       approve.mutateAsync({ code, id: progressId }),
     approvingId: approve.isPending ? approve.variables.id : null,
+
+    agree: () => agree.mutateAsync({ code }),
+    isAgreeing: agree.isPending,
   };
 }

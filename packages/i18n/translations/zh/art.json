@@ -397,7 +397,9 @@
           "DECLINED": "这个委托已被婉拒",
           "CANCELLED": "这个订单已取消"
         },
-        "closedBody": "下面的内容仍然可以查看。"
+        "closedBody": "下面的内容仍然可以查看。",
+        "lockInAgree": "打开报价并同意，名额就是你的。",
+        "lockInAgreeDeposit": "打开报价并同意，然后按报价支付定金，名额就是你的。"
       },
       "next": {
         "title": "接下来",
@@ -409,7 +411,9 @@
         "startWork": "我开始创作",
         "startBody": "会显示在这里供你查看。",
         "reply": "回复报价",
-        "replyBody": "表示同意，或询问报价里的任何内容。"
+        "replyBody": "表示同意，或询问报价里的任何内容。",
+        "agree": "同意报价",
+        "agreeBody": "就在这里同意，或先问我报价里的任何问题。"
       },
       "progress": {
         "title": "进度",
@@ -449,7 +453,13 @@
         "inbox": "已发送到{{email}}。",
         "delivery": "交付",
         "step": "{{stage}}时付{{amount}}",
-        "howToPay": "付款方式写在报价邮件里。"
+        "howToPay": "付款方式写在报价邮件里。",
+        "agree": "同意此报价",
+        "agreeing": "正在同意…",
+        "agreed": "你已同意报价。",
+        "agreedOn": "已于 {{date}} 同意",
+        "agreeFailed": "未能保存，请重试。",
+        "dueOnAgree": "同意后需支付 {{amount}}。"
       },
       "tied": {
         "title": "这个订单绑定在另一个邮箱",
@@ -1755,7 +1765,7 @@
       "stageMissing": "请为每个阶段命名。",
       "payments": "付款步骤",
       "paymentsFrom": "来自你的付款步骤",
-      "paymentsLocked": "已有步骤付过款，付款步骤保持不变。",
+      "paymentsLocked": "已有付款步骤已付，已付步骤保持不变。",
       "paymentName": "付款步骤{{n}}的名称",
       "paymentValue": "{{label}}的金额",
       "dueFor": "{{label}}的付款时间",
@@ -1800,13 +1810,25 @@
       "draftAgain": "重新起草",
       "draftForMe": "帮我起草",
       "amountBefore": "{{stage}}之前付{{amount}}",
-      "sentHint": "{{name}}同意后，请标记为已同意，工作随即开始。",
+      "sentHint": "正在等待{{name}}在订单页上同意。如果对方用其他方式答应了，请标记为已同意。",
       "editQuote": "编辑报价",
       "markAgreed": "标记为已同意",
       "openOrder": "打开订单",
       "actionFailed": "没有成功，请重试。",
       "loadError": "无法加载这份报价。",
-      "loadErrorBody": "请检查网络后重试。"
+      "loadErrorBody": "请检查网络后重试。",
+      "locked": {
+        "paidOn": "{{date}} 已付",
+        "was": "原为 {{amount}}",
+        "new": "新增",
+        "belowPaid": "价格不能低于已付的 {{amount}}。",
+        "addsUpTo": "各步骤合计 {{total}}，价格为 {{price}}",
+        "spread": "分摊剩余的 {{amount}}",
+        "addStep": "在交付前添加 {{amount}} 的步骤",
+        "spreadDone": "未付步骤现在分摊 {{amount}}。",
+        "addedStep": "交付前的新步骤承担剩余部分。",
+        "undo": "撤销"
+      }
     },
     "openings": {
       "title": "开放期",
