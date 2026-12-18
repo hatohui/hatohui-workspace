@@ -475,6 +475,7 @@ export class CommissionsService {
       clientEmail: commission.client.email,
       artistName: artist?.name ?? '',
       quoteSentAt: commission.detail?.quoteSentAt?.toISOString() ?? null,
+      quoteAgreedAt: commission.detail?.quoteAgreedAt?.toISOString() ?? null,
       plan,
       isViewersOrder: viewer ? isViewersOrder(commission.client, viewer) : null,
       viewerEmail: viewer?.email ?? null,

@@ -18,6 +18,22 @@ const BEFORE_WORK_STATUSES: readonly CommissionPublicDetailDto['status'][] = [
   'QUEUED',
 ];
 
+/** Statuses where a sent quote can still be agreed to. */
+const AGREEABLE_STATUSES: readonly CommissionPublicDetailDto['status'][] = [
+  'ACCEPTED',
+  'NOT_YET_STARTED',
+  'QUEUED',
+];
+
+/** The client can say yes to the quote on their order page. */
+export function canAgreeToQuote(commission: CommissionPublicDetailDto) {
+  return (
+    !!commission.quoteSentAt &&
+    !commission.quoteAgreedAt &&
+    AGREEABLE_STATUSES.includes(commission.status)
+  );
+}
+
 /** The one thing the client should know or do right now. */
 export type ClientMoment =
   | { kind: 'closed' }

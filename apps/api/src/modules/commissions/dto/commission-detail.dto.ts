@@ -50,6 +50,9 @@ export class CommissionPublicDetailDto extends CommissionPublicDto {
   @ApiProperty({ nullable: true, type: String })
   quoteSentAt: string | null;
 
+  @ApiProperty({ nullable: true, type: String })
+  quoteAgreedAt: string | null;
+
   @ApiProperty({
     type: OrderPlanDto,
     nullable: true,

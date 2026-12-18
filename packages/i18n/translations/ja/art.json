@@ -398,7 +398,9 @@
           "DECLINED": "この依頼はお断りしました",
           "CANCELLED": "この注文はキャンセルされました"
         },
-        "closedBody": "下の内容はこれまでどおり読めます。"
+        "closedBody": "下の内容はこれまでどおり読めます。",
+        "lockInAgree": "見積もりを開いて同意すると、枠が確保されます。",
+        "lockInAgreeDeposit": "見積もりを開いて同意してください。その後、記載の前金を送ると枠が確保されます。"
       },
       "next": {
         "title": "この後の流れ",
@@ -410,7 +412,9 @@
         "startWork": "制作を始めます",
         "startBody": "ここに表示されるので確認できます。",
         "reply": "見積もりに返信",
-        "replyBody": "了承の返事や、気になる点の質問をどうぞ。"
+        "replyBody": "了承の返事や、気になる点の質問をどうぞ。",
+        "agree": "見積もりに同意する",
+        "agreeBody": "このページで同意するか、先に気になる点を質問してください。"
       },
       "progress": {
         "title": "進み具合",
@@ -450,7 +454,13 @@
         "inbox": "{{email}}へ送りました。",
         "delivery": "納品",
         "step": "{{stage}}で{{amount}}",
-        "howToPay": "支払い方法は見積もりのメールに書いてあります。"
+        "howToPay": "支払い方法は見積もりのメールに書いてあります。",
+        "agree": "この見積もりに同意する",
+        "agreeing": "同意しています…",
+        "agreed": "見積もりに同意しました。",
+        "agreedOn": "{{date}} に同意済み",
+        "agreeFailed": "保存できませんでした。もう一度お試しください。",
+        "dueOnAgree": "同意すると {{amount}} のお支払いが必要になります。"
       },
       "tied": {
         "title": "この注文は別のメールアドレスに紐づいています",
@@ -1962,7 +1972,7 @@
       "stageMissing": "すべての工程に名前をつけてください。",
       "payments": "支払いステップ",
       "paymentsFrom": "あなたの支払いステップから",
-      "paymentsLocked": "支払い済みのステップがあるため、支払いステップは変更できません。",
+      "paymentsLocked": "支払い済みのステップがあるため、支払い済みのステップはそのままです。",
       "paymentName": "支払いステップ{{n}}の名前",
       "paymentValue": "{{label}}の金額",
       "dueFor": "{{label}}の支払い時期",
@@ -2007,13 +2017,25 @@
       "draftAgain": "もう一度下書き",
       "draftForMe": "下書きを作ってもらう",
       "amountBefore": "{{stage}}の前に{{amount}}",
-      "sentHint": "{{name}}さんがOKしたら合意済みにしてください。そこから制作が始まります。",
+      "sentHint": "{{name}}さんが注文ページで同意するのを待っています。別の方法で了承をもらったら、同意済みにしてください。",
       "editQuote": "見積もりを編集",
       "markAgreed": "合意済みにする",
       "openOrder": "注文を開く",
       "actionFailed": "うまくいきませんでした。もう一度お試しください。",
       "loadError": "見積もりを読み込めませんでした。",
-      "loadErrorBody": "接続を確認して、もう一度お試しください。"
+      "loadErrorBody": "接続を確認して、もう一度お試しください。",
+      "locked": {
+        "paidOn": "{{date}} 支払い済み",
+        "was": "元は {{amount}}",
+        "new": "新規",
+        "belowPaid": "価格は支払い済みの {{amount}} より低くできません。",
+        "addsUpTo": "ステップの合計は {{price}} のうち {{total}} です",
+        "spread": "残りの {{amount}} を振り分ける",
+        "addStep": "納品前に {{amount}} のステップを追加",
+        "spreadDone": "未払いのステップで {{amount}} を分けています。",
+        "addedStep": "納品前の新しいステップが残りを受け持ちます。",
+        "undo": "元に戻す"
+      }
     },
     "openings": {
       "title": "受付期間",

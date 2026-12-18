@@ -21,6 +21,7 @@ import type { OrderFormMoney } from '@/hooks/useOrderFormMoney';
 import type { QuoteReviewAdmin } from '@/hooks/useQuoteReviewAdmin';
 import {
   formFromPlan,
+  paidSoFar,
   quoteProblems,
   toSendDto,
   todayIso,
@@ -83,7 +84,10 @@ export function QuoteCard({
   };
   const fail = () => toast.error(t('app.quote.actionFailed'));
 
-  const problems = form ? quoteProblems(form, editingSent) : new Set<never>();
+  const lockedSteps = review.hasPaidSteps ? review.steps : null;
+  const problems = form
+    ? quoteProblems(form, editingSent, paidSoFar(review.steps))
+    : new Set<never>();
 
   const send = async () => {
     if (!form) return;
@@ -186,7 +190,7 @@ export function QuoteCard({
           timing={review.timing}
           clientName={clientName}
           recipient={review.recipient}
-          paymentsLocked={review.hasPaidSteps}
+          lockedSteps={lockedSteps}
           problems={problems}
           showProblems={showProblems}
           isSending={admin.isSending}

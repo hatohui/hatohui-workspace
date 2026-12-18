@@ -415,7 +415,9 @@
           "DECLINED": "This request was declined",
           "CANCELLED": "This order was cancelled"
         },
-        "closedBody": "You can still read everything below."
+        "closedBody": "You can still read everything below.",
+        "lockInAgree": "Open your quote and agree to it, and the slot is yours.",
+        "lockInAgreeDeposit": "Open your quote and agree to it. Then send the deposit it asks for and the slot is yours."
       },
       "next": {
         "title": "What happens next",
@@ -427,7 +429,9 @@
         "startWork": "I start your piece",
         "startBody": "It shows up here for you to look at.",
         "reply": "Reply to the quote",
-        "replyBody": "Say yes, or ask about anything in it."
+        "replyBody": "Say yes, or ask about anything in it.",
+        "agree": "Agree to the quote",
+        "agreeBody": "Right here, or ask me about anything in it first."
       },
       "progress": {
         "title": "Progress",
@@ -467,7 +471,13 @@
         "inbox": "Sent to {{email}}.",
         "delivery": "Delivery",
         "step": "{{amount}} at {{stage}}",
-        "howToPay": "How to pay is in the quote email."
+        "howToPay": "How to pay is in the quote email.",
+        "agree": "Agree to this quote",
+        "agreeing": "Agreeing…",
+        "agreed": "You agreed to the quote.",
+        "agreedOn": "You agreed {{date}}",
+        "agreeFailed": "Couldn't save that. Try again.",
+        "dueOnAgree": "{{amount}} is due once you agree."
       },
       "tied": {
         "title": "This order is tied to another email",
@@ -2001,7 +2011,7 @@
       "stageMissing": "Give every stage a name.",
       "payments": "Payment steps",
       "paymentsFrom": "From your payment steps",
-      "paymentsLocked": "A step is already paid, so the payment steps stay as they are.",
+      "paymentsLocked": "A step is already paid, so paid steps stay as they are.",
       "paymentName": "Name of payment step {{n}}",
       "paymentValue": "Amount of {{label}}",
       "dueFor": "When {{label}} is due",
@@ -2046,13 +2056,25 @@
       "draftAgain": "Draft again",
       "draftForMe": "Draft it for me",
       "amountBefore": "{{amount}} before {{stage}}",
-      "sentHint": "Mark it agreed once {{name}} says yes. Work starts then.",
+      "sentHint": "Waiting for {{name}} to agree on their order page. If they say yes another way, mark it agreed.",
       "editQuote": "Edit quote",
       "markAgreed": "Mark agreed",
       "openOrder": "Open the order",
       "actionFailed": "That didn't work. Try again.",
       "loadError": "I couldn't load this quote.",
-      "loadErrorBody": "Check your connection and try again."
+      "loadErrorBody": "Check your connection and try again.",
+      "locked": {
+        "paidOn": "Paid {{date}}",
+        "was": "was {{amount}}",
+        "new": "New",
+        "belowPaid": "The price can't be less than the {{amount}} already paid.",
+        "addsUpTo": "Steps add up to {{total}} of {{price}}",
+        "spread": "Spread the {{amount}} still due",
+        "addStep": "Add a {{amount}} step before delivery",
+        "spreadDone": "The steps still due now share {{amount}}.",
+        "addedStep": "A new step before delivery takes the rest.",
+        "undo": "Undo"
+      }
     },
     "openings": {
       "title": "Openings",

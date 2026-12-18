@@ -2649,6 +2649,30 @@
         ]
       }
     },
+    "/commissions/lookup/code/{code}/quote/agree": {
+      "post": {
+        "operationId": "agreeToQuote",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "The client agrees to their quote: the order starts",
+        "tags": [
+          "commission-quote"
+        ]
+      }
+    },
     "/commissions/{id}/plan": {
       "get": {
         "operationId": "orderPlan",
@@ -13846,6 +13870,37 @@
           "message"
         ]
       },
+      "QuoteOrderStepDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          },
+          "stageKey": {
+            "type": "string",
+            "description": "A stage key of this order, or \"delivery\""
+          },
+          "amount": {
+            "type": "number",
+            "description": "In the currency's smallest unit"
+          },
+          "paidAt": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "stageKey",
+          "amount",
+          "paidAt"
+        ]
+      },
       "QuoteTimingDto": {
         "type": "object",
         "properties": {
@@ -13924,6 +13979,13 @@
             "type": "boolean",
             "description": "Some payment step is already marked paid"
           },
+          "steps": {
+            "description": "The order's own payment steps as they stand",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuoteOrderStepDto"
+            }
+          },
           "timing": {
             "$ref": "#/components/schemas/QuoteTimingDto"
           },
@@ -13943,10 +14005,19 @@
           "sentAt",
           "agreedAt",
           "hasPaidSteps",
+          "steps",
           "timing",
           "recipient",
           "dailyLimit"
         ]
+      },
+      "QuoteDueSteps": {
+        "type": "string",
+        "enum": [
+          "SPREAD",
+          "KEEP"
+        ],
+        "description": "When a step is already paid: what the steps still due do. Defaults to SPREAD"
       },
       "SendQuotePlanDto": {
         "type": "object",
@@ -13980,6 +14051,14 @@
             "type": "string",
             "nullable": true,
             "description": "What changed; needed when the quote was already sent"
+          },
+          "dueSteps": {
+            "description": "When a step is already paid: what the steps still due do. Defaults to SPREAD",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/QuoteDueSteps"
+              }
+            ]
           }
         },
         "required": [
@@ -18390,6 +18469,10 @@
             "type": "string",
             "nullable": true
           },
+          "quoteAgreedAt": {
+            "type": "string",
+            "nullable": true
+          },
           "plan": {
             "nullable": true,
             "description": "The order's stages and payment steps; null until the artist plans them",
@@ -18442,6 +18525,7 @@
           "clientEmail",
           "artistName",
           "quoteSentAt",
+          "quoteAgreedAt",
           "plan",
           "isViewersOrder",
           "viewerEmail"

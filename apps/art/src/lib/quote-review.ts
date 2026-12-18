@@ -1,4 +1,6 @@
 import type {
+  QuoteDueSteps,
+  QuoteOrderStepDto,
   QuotePaymentDto,
   QuotePlanDto,
   SendQuotePlanDto,
@@ -48,6 +50,8 @@ export interface QuoteForm {
   deadline: string;
   message: string;
   note: string;
+  /** Once a step is paid: what the steps still due do with a new price. */
+  dueSteps: QuoteDueSteps;
 }
 
 export function formFromPlan(plan: QuotePlanDto): QuoteForm {
@@ -64,6 +68,7 @@ export function formFromPlan(plan: QuotePlanDto): QuoteForm {
     deadline: plan.deadline ?? '',
     message: plan.message ?? '',
     note: '',
+    dueSteps: 'KEEP',
   };
 }
 
@@ -100,12 +105,18 @@ export function paymentAmounts(
 }
 
 export type QuoteProblem =
-  'price' | 'stageName' | 'paymentValue' | 'paymentPercent' | 'note';
+  | 'price'
+  | 'belowPaid'
+  | 'stageName'
+  | 'paymentValue'
+  | 'paymentPercent'
+  | 'note';
 
 /** What has to be fixed before the quote can go out, if anything. */
-export function quoteProblems(form: QuoteForm, needsNote: boolean) {
+export function quoteProblems(form: QuoteForm, needsNote: boolean, paid = 0) {
   const problems = new Set<QuoteProblem>();
   if (form.quote == null) problems.add('price');
+  else if (paid > 0 && form.quote < paid) problems.add('belowPaid');
   if (form.stages.some((stage) => !stage.label.trim()))
     problems.add('stageName');
   if (form.payments.some((payment) => !payment.value))
@@ -154,7 +165,45 @@ export function toSendDto(
     deadline: form.deadline || null,
     message: form.message.trim() || null,
     note: withNote ? form.note.trim() || null : null,
+    dueSteps: form.dueSteps,
   };
+}
+
+export function paidSoFar(steps: QuoteOrderStepDto[]): number {
+  return steps
+    .filter((step) => step.paidAt)
+    .reduce((sum, step) => sum + step.amount, 0);
+}
+
+/**
+ * The order's steps after a price change once something is paid, the way the
+ * server works it out: with SPREAD the steps still due share what is left of
+ * the new price, and when none is left unpaid a new step before delivery
+ * takes it (`extra`). With KEEP nothing changes.
+ */
+export function stepsAfterPrice(
+  steps: QuoteOrderStepDto[],
+  quote: number,
+  due: QuoteDueSteps,
+): { amounts: number[]; extra: number } {
+  const amounts = steps.map((step) => step.amount);
+  if (due === 'KEEP') return { amounts, extra: 0 };
+  const rest = Math.max(0, quote - paidSoFar(steps));
+  const open = steps
+    .map((step, index) => (step.paidAt ? -1 : index))
+    .filter((index) => index >= 0);
+  const last = open.at(-1);
+  if (last === undefined) return { amounts, extra: rest };
+  const before = open.reduce((sum, index) => sum + steps[index].amount, 0);
+  for (const index of open) {
+    amounts[index] =
+      before > 0
+        ? Math.floor((rest * steps[index].amount) / before)
+        : Math.floor(rest / open.length);
+  }
+  const spread = open.reduce((sum, index) => sum + amounts[index], 0);
+  amounts[last] += rest - spread;
+  return { amounts, extra: 0 };
 }
 
 /** A YYYY-MM-DD day in the reader's language, without shifting a day. */

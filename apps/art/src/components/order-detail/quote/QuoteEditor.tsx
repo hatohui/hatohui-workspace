@@ -10,7 +10,11 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useTranslation } from '@hatohui/i18n';
-import type { QuoteLineDto, QuoteTimingDto } from '@hatohui/models';
+import type {
+  QuoteLineDto,
+  QuoteOrderStepDto,
+  QuoteTimingDto,
+} from '@hatohui/models';
 import { Button, Input, Textarea, cn } from '@hatohui/ui';
 import { OrderFormNumberBox } from '@/components/order-forms/OrderFormNumberBox';
 import {
@@ -27,9 +31,9 @@ import {
   type QuoteFormStage,
   type QuoteProblem,
 } from '@/lib/quote-review';
+import { QuoteLockedPayments } from './QuoteLockedPayments';
 import { QuotePaymentsEditor } from './QuotePaymentsEditor';
 import { QuoteStagesEditor } from './QuoteStagesEditor';
-import { usePaymentNames } from './usePaymentNames';
 
 const SECTION_CLASS = 'space-y-3 border-t border-edge pt-5';
 const LABEL_CLASS = 'block text-[15px] font-semibold';
@@ -73,7 +77,7 @@ export function QuoteEditor({
   timing,
   clientName,
   recipient,
-  paymentsLocked,
+  lockedSteps,
   problems,
   showProblems,
   isSending,
@@ -93,7 +97,8 @@ export function QuoteEditor({
   timing: QuoteTimingDto;
   clientName: string;
   recipient: string;
-  paymentsLocked: boolean;
+  /** The order's own steps, once one of them is paid. */
+  lockedSteps: QuoteOrderStepDto[] | null;
   problems: Set<QuoteProblem>;
   showProblems: boolean;
   isSending: boolean;
@@ -106,7 +111,6 @@ export function QuoteEditor({
   onSend: () => void;
 }) {
   const { t, i18n } = useTranslation('art');
-  const names = usePaymentNames();
   const ids = useId();
   const priceId = `${ids}-price`;
   const dateId = `${ids}-date`;
@@ -158,7 +162,9 @@ export function QuoteEditor({
             format={money.toInput}
             prefix={money.symbol}
             label={t('app.quote.price')}
-            invalid={priceMissing}
+            invalid={
+              priceMissing || (showProblems && problems.has('belowPaid'))
+            }
             disabled={disabled}
             className="h-13 w-full text-[22px] font-semibold sm:w-44"
             onChange={(value) => onChange({ ...form, quote: value })}
@@ -239,25 +245,27 @@ export function QuoteEditor({
       <Section
         title={t('app.quote.payments')}
         aside={
-          !paymentsLocked && (
+          !lockedSteps && (
             <span className="text-[13px] text-text-2">
               {t('app.quote.paymentsFrom')}
             </span>
           )
         }
       >
-        {paymentsLocked ? (
-          <div className="space-y-2">
+        {lockedSteps ? (
+          <div className="space-y-3">
             <p className="text-[14px] text-text-2">
               {t('app.quote.paymentsLocked')}
             </p>
-            <ul className="text-[15px]">
-              {form.payments.map((payment, index) => (
-                <li key={payment.id} className="py-1">
-                  {names.of(payment, index, form.payments.length)}
-                </li>
-              ))}
-            </ul>
+            <QuoteLockedPayments
+              steps={lockedSteps}
+              quote={form.quote}
+              dueSteps={form.dueSteps}
+              belowPaid={problems.has('belowPaid')}
+              money={money}
+              disabled={disabled}
+              onDueSteps={(dueSteps) => onChange({ ...form, dueSteps })}
+            />
           </div>
         ) : (
           <QuotePaymentsEditor

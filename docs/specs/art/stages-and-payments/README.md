@@ -143,6 +143,17 @@ requires.
 - The order page shows the header with the stage strip, the "Now" card with
   the next action, the request, payments, history and updates with private
   notes. History is built from status changes, finished stages and paid steps.
-- Still to come: the client order page (#121), the "How long stages really
-  take" panel, the ask to recalculate paid steps when a quote changes (#122),
-  and the status migration (#103).
+- Still to come: the status migration (#103).
+
+## What is built (a new price after a payment, and the client's yes)
+
+- Once a step is paid, editing the quote keeps paid steps. When the new price
+  no longer matches the steps, the artist can spread what is left of it over
+  the steps still due (each keeps its share), or leave them as they are.
+  With every step paid, spreading adds one step before delivery for the rest.
+  A price below what was already paid is refused. `SendQuotePlanDto.dueSteps`
+  carries the choice (`SPREAD` or `KEEP`).
+- The client agrees to a sent quote in the quote window of their order page
+  (`POST /commissions/lookup/code/:code/quote/agree`). That records the
+  agreement and starts the order on its first stage, the same as the artist
+  marking it agreed after a DM.

@@ -34,6 +34,7 @@ import {
 import {
   derivePaymentStatus,
   resolveAmounts,
+  spreadDue,
 } from '@/modules/commission-plan/utils/payment-amounts';
 import {
   finishStage,
@@ -302,15 +303,60 @@ export class OrderPlanService {
   }
 
   /**
-   * Unpaid percent steps follow a new quote. Paid steps and fixed sums keep
-   * what they were.
+   * Steps follow a new quote. Before anything is paid, unpaid percent steps
+   * take their share of the new price and fixed sums stay. Once a step is
+   * paid, `spread` has the steps still due share what is left of the new
+   * price (a new step before delivery takes it when nothing is left unpaid),
+   * and `keep` leaves them as they were.
    */
-  async followQuote(commissionId: string, quote: number): Promise<void> {
+  async followQuote(
+    commissionId: string,
+    quote: number,
+    due: 'spread' | 'keep' = 'spread',
+  ): Promise<void> {
     const payments = await this.db.commissionPayment.findMany({
       where: { commissionId },
       orderBy: { position: 'asc' },
     });
     if (payments.length === 0) return;
+
+    if (payments.some((payment) => payment.paidAt !== null)) {
+      if (due === 'keep') return;
+      const { amounts, extra } = spreadDue(
+        payments.map((payment) => ({
+          amount: payment.amount,
+          paid: payment.paidAt !== null,
+        })),
+        quote,
+      );
+      await this.db.$transaction(async (tx) => {
+        for (const [index, payment] of payments.entries()) {
+          if (payment.paidAt !== null || payment.amount === amounts[index]) {
+            continue;
+          }
+          await tx.commissionPayment.update({
+            where: { id: payment.id },
+            data: { amount: amounts[index] },
+          });
+        }
+        if (extra > 0) {
+          await tx.commissionPayment.create({
+            data: {
+              commissionId,
+              stageKey: DELIVERY_STAGE_KEY,
+              stageId: null,
+              mode: PaymentAmountMode.FIXED,
+              value: extra,
+              amount: extra,
+              position: (payments.at(-1)?.position ?? -1) + 1,
+            },
+          });
+          await this.syncPaymentStatus(tx, commissionId);
+        }
+      });
+      return;
+    }
+
     const amounts = resolveAmounts(payments, quote);
     await this.db.$transaction(
       payments
@@ -318,7 +364,6 @@ export class OrderPlanService {
         .filter(
           ({ payment, amount }) =>
             payment.mode === PaymentAmountMode.PERCENT &&
-            payment.paidAt === null &&
             payment.amount !== amount,
         )
         .map(({ payment, amount }) =>
